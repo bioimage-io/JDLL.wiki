@@ -46,13 +46,17 @@ Regard that the method `EngineManagement.installEngineWithArgs(String framework,
 
 If the engine specified does not exist or is not supported an exception will be thrown.
 
+Regard that the method `EngineManagement.installEngineWithArgs(String framework, String version, boolean cpu, boolean gpu)` also exists. The only difference is that this method downloads the engine into a directory called `engines` inside the software directory.
+
 #### `EngineManagement.installEngineInDir(DeepLearningVersion engine, String engineDir)`
 Install an engine of interest providing the parameters that define it.
 * `engine`: `DeepLearningVersion` object that defines a JDLL engine. The class `AvailableEngines` from the package `io.bioimage.modelrunner.versionmanagement` provides several methods that return lists of `DeepLearningVersion` objects filtered by framewoks or OS. For example the method `AvailableEngines.getAll()` reads the JSON file and returns a list containing all the engines supported by JDLL as `DeepLearningVersion` objects. The method 'AvailableEngines.getForCurrentOS()' returns the same but only considering the engines compatible with the OS where JDLL is running.
 * `engineDir`; directory where the engine will be installed. The directory where the engine folder will be downloaded.
 
-Regard that the method `EngineManagement.installEngineWithArgs(String framework, String version, boolean cpu, boolean gpu)` also exists. The only difference is that this method downloads the engine into a directory called `engines` inside the software directory.
+The Java class `DeepLearningVersion` is defined by JDLL. Another useful methods to get available engines as `DeepLearningVersion` objects is `AvailableEngines.getEngineForOsByParams(String framework, String version, boolean cpu, boolean gpu)`. This method retrieves the supported engines that fulfil the arguments. I any of the arguments is `null`, the parameter will not be taken into accout for filtering the engines.
 
+
+### Installing engines for Bioimage.io models
 
 
 
