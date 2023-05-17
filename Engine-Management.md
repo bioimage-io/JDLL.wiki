@@ -40,7 +40,7 @@ Install an engine of interest providing the parameters that define it.
 * `version`: the version of the DL framework we want to install (`2.7.0`, `1.3.0`,...). The supported versions correspond to the tag `pythonVersion` in [this file](https://github.com/bioimage-io/JDLL/blob/main/src/main/resources/availableDLVersions.json)
 * `cpu`: whether the engine supports CPU or not
 * `gpu`: whether the engine supports GPU or not
-* `dir`; directory where the engine will be installed. The directory where the engine folder will be downloaded.
+* `dir`: directory where the engine will be installed. The directory where the engine folder will be downloaded.
 
 Regard that the method `EngineManagement.installEngineWithArgs(String framework, String version, boolean cpu, boolean gpu)` also exists. The only difference is that this method downloads the engine into a directory called `engines` inside the software directory.
 
@@ -51,7 +51,7 @@ Regard that the method `EngineManagement.installEngineWithArgs(String framework,
 #### `EngineManagement.installEngineInDir(DeepLearningVersion engine, String engineDir)`
 Install an engine of interest providing the parameters that define it.
 * `engine`: `DeepLearningVersion` object that defines a JDLL engine. The class `AvailableEngines` from the package `io.bioimage.modelrunner.versionmanagement` provides several methods that return lists of `DeepLearningVersion` objects filtered by framewoks or OS. For example the method `AvailableEngines.getAll()` reads the JSON file and returns a list containing all the engines supported by JDLL as `DeepLearningVersion` objects. The method 'AvailableEngines.getForCurrentOS()' returns the same but only considering the engines compatible with the OS where JDLL is running.
-* `engineDir`; directory where the engine will be installed. The directory where the engine folder will be downloaded.
+* `engineDir`: directory where the engine will be installed. The directory where the engine folder will be downloaded.
 
 The Java class `DeepLearningVersion` is defined by JDLL. Another useful methods to get available engines as `DeepLearningVersion` objects is `AvailableEngines.getEngineForOsByParams(String framework, String version, boolean cpu, boolean gpu)`. This method retrieves the supported engines that fulfil the arguments. I any of the arguments is `null`, the parameter will not be taken into accout for filtering the engines.
 
@@ -66,24 +66,69 @@ There are several methods to install the DL frameworks needed by a Bioimage.io m
 Installs the engines supported by JDLL that are required by the Bioimage.io model, as specified in the `weights`field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file.
 
 * `modelFolder`: folder of the Bioimage.io model. It is the parent directory of the rdf.yaml file
-* `enginesDir`; directory where the engines will be installed
+* `enginesDir`: directory where the engines will be installed
 
 #### `EngineManagement.installEnginesForModelByNameinDir(String modelName, String enginesDir)`
 Installs the engines supported by JDLL that are required by the Bioimage.io model, as specified in the `weights`field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file. The model is identified by its name (the field `name` in the rdf.yaml file).
 
 * `modelName`: name of the model as defined in the field `name` of the rdf.yaml
-* `enginesDir`; directory where the engines will be installed
+* `enginesDir`: directory where the engines will be installed
 
 #### `EngineManagement.installEnginesForModelByIDinDir(String modelID, String enginesDir)`
 Installs the engines supported by JDLL that are required by the Bioimage.io model, as specified in the `weights`field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file. The model is identified by its name (the field `id` in the rdf.yaml file).
 
 * `modelID`: model id of the model as defined in the field `id` of the rdf.yaml
-* `enginesDir`; directory where the engines will be installed
+* `enginesDir`: directory where the engines will be installed
 
 
 JDLL OBJECTS CAN ALSO BE USED.
 
+#### `EngineManagement.installEnginesForModelInDir(ModelDescriptor descriptor, String enginesDir)`
+Installs the engines supported by JDLL that are required by the Bioimage.io model, as specified in the `weights`field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file. The model is identified by the [ModelDescriptor](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io-models#rdfyaml-file-in-jdll) object that contains the rdf.yaml info.
+
+* `descriptor`: [ModelDescriptor](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io-models#rdfyaml-file-in-jdll) object containing all the info of the rdf.yaml file
+* `enginesDir`: directory where the engines will be installed
+
+
+### Trackig the engine download progress
+
+Some of the JDLL engines contain relatively big files (>100MB) that depending on the Internet connection of the user, might take some minutes to be downloaded, making the corresponding method used take some time to finish.
+
+
+In order to enable a good user experience and favour comprehensive and intuitive user interafces, all the methods defined above can take another argument, `DownloadTracker.TwoParameterConsumer<String, Double> consumer`. This argument is a funcitonal interface that tracks the progress of the download of each of the JAR files of the engine. Note that it is not provided or if it is equal to ``null`, it will simply be ignored.
+
+A `DownloadTracker.TwoParameterConsumer<String, Double>` can be created as follows:
+
+```
+DownloadTracker.TwoParameterConsumer<String, Double> consumer = DownloadTracker.createConsumerProgress();
+```
+
+and if it is provided to any of the install engine methods, it can be used in a separate thread to track the progress of the download.
+
+This object contains a `LinkedHashMap<String, Double>` where each key is the complete path in the system to the file that is being downloaded and the value is the progress over 1 of the download. When the download is finished, all the values have to be 1.
+
+In order to get the progress `LinkedHashMap<String, Double>`:
+
+```
+LinkedHashMap<String, Double> progress = consumer.get();
+```
+
+A more detailed example of how to use this object to track downloads can be seen [here](https://github.com/bioimage-io/JDLL/blob/main/src/main/java/io/bioimage/modelrunner/example/ExampleDownloadEngine.java) or [here](https://github.com/bioimage-io/JDLL/blob/main/src/main/java/io/bioimage/modelrunner/example/ExampleDownloadModel.java).
 
 # Supported Deep Learning  frameworks
+
+Currently, the following  engines exist:
+
+| Engine                          | Source code                                                    |
+|---------------------------------|----------------------------------------------------------------|
+| PyTorch                         | https://github.com/bioimage-io/pytorch-java-interface          |
+| Tensorflow 1                    | https://github.com/bioimage-io/tensorflow-1-java-interface     |
+| Tensorflow 2 API 0.2.0          | https://github.com/bioimage-io/tensorflow-2-java-interface-0.2 |
+| Tensorflow 2 all APIs but 0.2.0 | https://github.com/bioimage-io/tensorflow-2-java-interface     |
+| Onnx                            | https://github.com/bioimage-io/onnx-java-interface             |
+
+The information about the engines supported currently by the model runner, for which OS and architectures and which JAR files are required for each of the engines is stored in [this json file](https://github.com/bioimage-io/model-runner-java/blob/main/src/main/resources/availableDLVersions.json).
+
+Note that the model runner will be in **constant development** and that it is open to community collaboration, so **pull requests** to the official repository of the model runner to improve functionality or to add new engines are **very welcomed**.
 
 # Basic engine installation
