@@ -58,6 +58,30 @@ The Java class `DeepLearningVersion` is defined by JDLL. Another useful methods 
 
 ### Installing engines for Bioimage.io models
 
+JDLL is strongly is strongly integrated with the Bioimage.io. JDLL tries to simplify as much as possible running models from the Bioimage.io repository. This implies easying the installation of the required engine by the model.
+
+There are several methods to install the DL frameworks needed by a Bioimage.io model directly:
+
+#### `EngineManagement.installEnginesinDirForModelInFolder(String modelFolder, String enginesDir)`
+Installs the engines supported by JDLL that are required by the Bioimage.io model, as specified in the `weights`field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file.
+
+* `modelFolder`: folder of the Bioimage.io model. It is the parent directory of the rdf.yaml file
+* `enginesDir`; directory where the engines will be installed
+
+#### `EngineManagement.installEnginesForModelByNameinDir(String modelName, String enginesDir)`
+Installs the engines supported by JDLL that are required by the Bioimage.io model, as specified in the `weights`field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file. The model is identified by its name (the field `name` in the rdf.yaml file).
+
+* `modelName`: name of the model as defined in the field `name` of the rdf.yaml
+* `enginesDir`; directory where the engines will be installed
+
+#### `EngineManagement.installEnginesForModelByIDinDir(String modelID, String enginesDir)`
+Installs the engines supported by JDLL that are required by the Bioimage.io model, as specified in the `weights`field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file. The model is identified by its name (the field `id` in the rdf.yaml file).
+
+* `modelID`: model id of the model as defined in the field `id` of the rdf.yaml
+* `enginesDir`; directory where the engines will be installed
+
+
+JDLL OBJECTS CAN ALSO BE USED.
 
 
 # Supported Deep Learning  frameworks
