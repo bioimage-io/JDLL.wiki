@@ -71,7 +71,9 @@ model.runModel(inputTensors, outputTensors);
 // stored in the Tensors of the list ‘outputTensors’ variable
 ```
 
-# Easy way to create Bioimage.io models
+
+
+# Easy way to load Bioimage.io models
 
 Please click [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#load-bioimageio-models) to more information about how to load Bioiamge.io models more easily.
 
