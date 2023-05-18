@@ -152,12 +152,22 @@ REgard that the following methods only work for Bioimage.io models. This is, mod
 Method that creates a Bioimage.io model defined by the path referred by the `bmzModelFolder` arg. The method will look in the engines directory defined by `enginesFolder` to identify if any of the installed engines will be able to load the model weights.
 
 Regard that this method allows compatible versions, which means that if the weights were trained by (for example) Tensorflow 2.4.0, Tensorflow 2.7.0 will be allowed to try to to load it. Also note that this might induce some errors if any of the supported methods of Tensorflow 2.4.0 is not supported in Tensorflow 2.7.0 and it is used in the model of interest. For more information about compatible versions click [here](https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions).
+* `bmzModelFolder`: path to the Bioimage.io model folder
+* `enginesFolder`: path to the directory where the JDLL Deep Learning engines have been installed
 
-#### ``
+#### `Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)`
 
-#### ``
+Method that creates a Bioimage.io model defined by the path referred by the `bmzModelFolder` arg. The method will look in the engines directory defined by `enginesFolder` to identify if any of the installed engines will be able to load the model weights.
 
-#### ``
+Regard that this method only creates the model if the DL engine version is the same as the version of the weigths that were used to train the model, which is specified in the model rdf.yaml file.
+
+Even though this method might increase the complexity and increase the amunt of engines downloaded by the user, it is safer as it makes sure that there will be no conflicts when trying to load and run the model.
+
+compatible versions, which means that if the weights were trained by (for example) Tensorflow 2.4.0, Tensorflow 2.7.0 will be allowed to try to to load it. Also note that this might induce some errors if any of the supported methods of Tensorflow 2.4.0 is not supported in Tensorflow 2.7.0 and it is used in the model of interest. For more information about compatible versions click [here](https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions).
+* `bmzModelFolder`: path to the Bioimage.io model folder
+* `enginesFolder`: path to the directory where the JDLL Deep Learning engines have been installed
+
+## Check if the engine for a model is installed
 
 
 
