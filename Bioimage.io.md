@@ -161,14 +161,28 @@ Method that creates a Bioimage.io model defined by the path referred by the `bmz
 
 Regard that this method only creates the model if the DL engine version is the same as the version of the weigths that were used to train the model, which is specified in the model rdf.yaml file.
 
-Even though this method might increase the complexity and increase the amunt of engines downloaded by the user, it is safer as it makes sure that there will be no conflicts when trying to load and run the model.
+Even though this method might increase the complexity and increase the amunt of engines downloaded by the user, it is safer as it makes sure that there will be no conflicts when trying to load and run the model. For more info about checking if the engines for a Bioimage.io model are installed click [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#check-if-the-engine-for-a-model-is-installed).
 
-compatible versions, which means that if the weights were trained by (for example) Tensorflow 2.4.0, Tensorflow 2.7.0 will be allowed to try to to load it. Also note that this might induce some errors if any of the supported methods of Tensorflow 2.4.0 is not supported in Tensorflow 2.7.0 and it is used in the model of interest. For more information about compatible versions click [here](https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions).
 * `bmzModelFolder`: path to the Bioimage.io model folder
 * `enginesFolder`: path to the directory where the JDLL Deep Learning engines have been installed
+
+### Providing a classloader
+
+In order to load a model and avoid conflicts with other engines, JDLL creates a separate classloader that loads the JARs needed to run the corresponding DL framework. The new classloader is and `URLClassLoader` using the context classloader (`Thread.currentThread().getContextClassLoader()`) as its parent.
+
+However, there are some examples in which the application or software using JDLL might have designed their custom approach to handle classloading. For those cases the methods used to create Deep Learning models can digest one argument more at the end: `ClassLoader classLoader`.
+
+The new call to the method would be the same as in the [begining of the section](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#load-bioimageio-models) but with one more arg:
+```
+Model model = Model.createBioimageioModel(modelFolder , enginesFolder, classloader);
+```
+If `classloader=null`, the method will fallback to the context classloader (as if the argument had not been provided): `Thread.currentThread().getContextClassLoader()`.
+
 
 ## Check if the engine for a model is installed
 
 
 
 https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions
+
+https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#check-if-the-engine-for-a-model-is-installed
