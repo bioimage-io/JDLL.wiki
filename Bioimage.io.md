@@ -181,7 +181,9 @@ If `classloader=null`, the method will fallback to the context classloader (as i
 
 ## Check if the engine for a model is installed
 
+As explained in the [previous section](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#methods-to-create-models) it necessary to know which are the engines installed and which are the engines required to load a model.
 
+This section will explain how to check if any of the engines required to load a model is installed or not.
 
 https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions
 
