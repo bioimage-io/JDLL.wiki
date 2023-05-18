@@ -228,11 +228,12 @@ Notice that in the previous case we are checking for the same exact version as t
 
 However, as mentioned [above](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#modelcreatebioimageiomodelstring-bmzmodelfolder-string-enginesfolder), we do not need the exact same version to load an engine, just a compatible one, if we use the method [`Model.createBioimageioModel(String bmzModelFolder, String enginesFolder)`](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#modelcreatebioimageiomodelstring-bmzmodelfolder-string-enginesfolder).
 
-To check if there exist any compatible version to the one required by the model weights:
+To check if there exist any compatible version to the one required by the model weights we can use the method `InstalledEngines.getMostCompatibleVersionForEngine(String engine, String version, String enginesDir)` which will return `null` if there is no compatible engine or a String containing the version of the most compatible version to the engine version of interest:
 ```
-
+String framework = firstFormat.getWeightsFormat();
+String version = firstFormat.getTrainingVersion();
+String enginesDir = "/path/to/engines/dir";
+String compat = InstalledEngines.getMostCompatibleVersionForEngine(framework, version, String enginesDir);
+boolean installed = compat != null;
 ```
-
-https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions
-
-https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#check-if-the-engine-for-a-model-is-installed
+If `installed == true` we can then proceede to create and load the model with `Model.createBioimageioModel(String bmzModelFolder, String enginesFolder)`.
