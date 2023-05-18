@@ -29,19 +29,19 @@ where `infoMap` contains the path to the url of the rdf.yaml file of a model as 
 Once the `BioimageRepo` has been created, the following methods can be used to download the wanted models.
 
 
-#### br.downloadByName(String name, String modelsDirectory)
+#### `br.downloadByName(String name, String modelsDirectory)`
 Installs the model from the Bioimage.io repo by its name as specified in the `name` field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file.
 * `name`: name of the model that wants to be downloaded. The name has to be exactly the same as the one defined in the `name` field of the rdf.yaml file
 * `modelsDirectory`: directory where the model folder will be downloaded
 
 
-#### br.downloadModelByID(String id, String modelsDirectory)
+#### `br.downloadModelByID(String id, String modelsDirectory)`
 Installs the model from the Bioimage.io repo by its model ID as specified in the `id` field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file.
 * `id`: ID of the model that wants to be downloaded. The model ID has to be exactly the same as the one defined in the `id` field of the rdf.yaml file
 * `modelsDirectory`: directory where the model folder will be downloaded
 
 
-#### br.downloadByRdfSource(String rdfUrl, String modelsDirectory)
+#### `br.downloadByRdfSource(String rdfUrl, String modelsDirectory)`
 Installs the model from the Bioimage.io repo by th url of the rdf.yaml URL. The rdf.yaml URL is specified in the `rdf_source` field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file.
 * `rdfUrl`: URL of the rdf.yaml of the model that wants to be downloaded. The URL has to be exactly the same as the one defined in the `rdf_source` field of the rdf.yaml file
 * `modelsDirectory`: directory where the model folder will be downloaded
@@ -51,7 +51,7 @@ Installs the model from the Bioimage.io repo by th url of the rdf.yaml URL. The 
 There also exist a static method to download models from the Bioimage.io directly.
 
 
-#### BioimageioRepo.downloadModel(ModelDescriptor descriptor, String modelsDirectory)
+#### `BioimageioRepo.downloadModel(ModelDescriptor descriptor, String modelsDirectory)`
 Installs the model from the Bioimage.io repo defined by the information and specs defined in the JDLL object `ModelDescriptor`. The  `ModelDescriptor` of  a Bioimage.io model can be obtained calling the non-static method `br.listAllModels()`.
 * `descriptor`: `ModelDescriptor` containing all the info of the model that wants to be downloaded.
 * `modelsDirectory`: directory where the model folder will be downloaded
@@ -79,7 +79,7 @@ DownloadTracker.TwoParameterConsumer<String, Double> consumer = DownloadTracker.
 
 and if it is provided to any of the download model methods as the last argument, it can be used in a separate thread to track the progress of the download.
 
-This object contains a `LinkedHashMap<String, Double>` where each key is the complete path in the system to the file that is being downloaded and the value is the progress over 1 of the download. When the download is finished, all the values have to be 1.
+This object contains a `LinkedHashMap<String, Double>` where each key is the complete path in the system to the file that is being downloaded and the value is the progress over 1 of the download. When the download is finished, all the values have to be equal to 1.
 
 In order to get the progress `LinkedHashMap<String, Double>`:
 
