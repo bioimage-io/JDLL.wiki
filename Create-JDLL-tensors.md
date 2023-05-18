@@ -43,10 +43,34 @@ Tensor output = Tensor.build("outputName", "bcyx", expectedData);
 
 Once the ImgLib2 `RandomAccessibleInterval` or the ImgLib2 `Img` or `ArrayImg` have been built by the main software
 
-#### `Tensor.build( final String tensorName, final String axes, final RandomAccessibleInterval< T > data )`
+#### `Tensor.build(final String tensorName, final String axes, final RandomAccessibleInterval< T > data)`
 Builds a JDLL tensor using the `tensorName` which is in some DL frameworks used to identify the tensor in the model, the `axes` which are useful to convert the JDLL tensor into the corresponding DL framework tensor and the data stored in the `data` argument.
 * `tensorName`: name of the tensor as given in the model (among the [currently supported DL frameworks](https://github.com/bioimage-io/JDLL/wiki/Engine-Management#supported-deep-learning--frameworks) it is only important for Tensorflow).
 * `axes`: String representing the order of the dimensions (axes) of the tensor. For example `axes = "bcyx"` means that the tensor has for dimensions. The first one, `b` is `batch_size`, `c` means `channels`, `y` means `height` and `x` is `width`. For more info about the axes click [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) and look for the word `axes`. 
 * `data`: data of the tensor as an ImgLib2 `Img`, `ArrayImg`, `RandomAccessibleInterval` or similar.
 
 # Methods to build output tensors
+
+JDLL requires that the information of the output tensors is provided before inference in order to correctly retrieve JDLL tensors from the corresponding DL framework tensors.
+
+The output tensors should be created empty (blank) with or without allocation of memory.
+
+#### Tensor.buildEmptyTensor(final String tensorName, final String axes)
+
+This method creates a completely empty tensor. The backend object that would contain the tensor data is set to `null` and the only information contained by the Tensor created are the name of the tensor and its axes. These two pieces of information are the minimal ones needed to build the output JDLL tensor from the DL framework tensor. This method does not allocate the memory that will be required by the output tensor.
+
+* `tensorName`: name of the tensor as given in the model (among the [currently supported DL frameworks](https://github.com/bioimage-io/JDLL/wiki/Engine-Management#supported-deep-learning--frameworks) it is only important for Tensorflow).
+* `axes`: String representing the order of the dimensions (axes) of the tensor. For example `axes = "bcyx"` means that the tensor has for dimensions. The first one, `b` is `batch_size`, `c` means `channels`, `y` means `height` and `x` is `width`. For more info about the axes click [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) and look for the word `axes`. 
+
+
+#### Tensor.buildEmptyTensorAndAllocateMemory(final String tensorName, final String axes, final long[] shape, final T dtype)
+
+This method creates a blank JDLL tensor. The backend contains an ImgLib2 `RandomAccessible` where all the values are 0, and whicha has the dimensions specified by the argument `shape`. This method **does** allocate the memory needed for the JDLL output tensor.
+
+* `tensorName`: name of the tensor as given in the model (among the [currently supported DL frameworks](https://github.com/bioimage-io/JDLL/wiki/Engine-Management#supported-deep-learning--frameworks) it is only important for Tensorflow).
+
+* `axes`: String representing the order of the dimensions (axes) of the tensor. For example `axes = "bcyx"` means that the tensor has for dimensions. The first one, `b` is `batch_size`, `c` means `channels`, `y` means `height` and `x` is `width`. For more info about the axes click [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) and look for the word `axes`. 
+
+* `shape`: the dimensions of the output tensors. Its lenght must be the same as the number of characters in the `axes` String argument.
+
+* `dtype`: ImgLib2 data type that will be the data type of the tensor
