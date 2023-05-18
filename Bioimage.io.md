@@ -213,6 +213,17 @@ boolean supported =
                                                     firstFormat.getTrainingVersion(), null, null);
 ```
 
+If the engine is installed, we can now check whether it has been already installed. The method used is `InstalledEngines.checkEngineWithArgsInstalled(String engine, String version, Boolean cpu, Boolean gpu, Boolean rosetta, String enginesDir)`, where `rosetta` is only useful for MacOS M (see [here](https://github.com/bioimage-io/JDLL/wiki/Potential-errors#arm64-macos-m-rosetta)) and `enginesDir` refers to the directory where all the engines are installed:
+```
+String framework = firstFormat.getWeightsFormat();
+String version = firstFormat.getTrainingVersion();
+String enginesDir = "/path/to/engines/dir";
+List<DeepLearningVersion> versions = InstalledEngines.checkEngineWithArgsInstalled(framework , version, null, null, enginesDir);
+boolean installed = versions.size() > 0;
+```
+
+If `installed == true` we can then proceede to create and load the model.
+
 https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions
 
 https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#check-if-the-engine-for-a-model-is-installed
