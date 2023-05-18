@@ -81,7 +81,7 @@ Installs the engines supported by JDLL that are required by the Bioimage.io mode
 * `enginesDir`: directory where the engines will be installed
 
 
-JDLL OBJECTS CAN ALSO BE USED.
+Instances of JDLL classes, such as [`ModelDescriptor`](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#rdfyaml-file-in-jdll) can also be used for the sam purpose, as it is explained below.
 
 #### `EngineManagement.installEnginesForModelInDir(ModelDescriptor descriptor, String enginesDir)`
 Installs the engines supported by JDLL that are required by the Bioimage.io model, as specified in the `weights`field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file. The model is identified by the [ModelDescriptor](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io-models#rdfyaml-file-in-jdll) object that contains the rdf.yaml info.
