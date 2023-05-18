@@ -2,6 +2,9 @@ JDLL was first developed to load models from the Bioimage.io in the [Icy Bioimag
 
 The thigh integration with the Bioimage.io model repo allows retrieving the models available there and their information and specifications, an easy download of Bioimage.io models, an easy load of Bioimage.io models and methods to retrieve the specifications of the Bioimage.io models.
 
+
+# Rdf.yaml file in JDLL
+
 # Retrieving information about available Bioimage.io models
 
 # Download Bioimage.io models
@@ -89,8 +92,22 @@ LinkedHashMap<String, Double> progress = consumer.get();
 
 A more detailed example of how to use this object to track downloads can be seen [here](https://github.com/bioimage-io/JDLL/blob/main/src/main/java/io/bioimage/modelrunner/example/ExampleDownloadEngine.java) or [here](https://github.com/bioimage-io/JDLL/blob/main/src/main/java/io/bioimage/modelrunner/example/ExampleDownloadModel.java).
 
-
-
-# Rdf.yaml file in JDLL
-
 # Load Bioimage.io models
+
+The integration of the Bioiamge.io into JDLL easies a lot the process of loading models to be able to make inference with them.
+
+The [standard loading process](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models) implies several steps to define which of the Deep Learing frameworks (engines) needs to be used and some parameters such as the `modelSource` as defined in the `weigths` field of the [rdf.yaml file](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md. However, for Bioimage.io models, all the technical details needed to load the model are contained in the rdf.yaml file that is located inside of the model folder. 
+
+Bioimage.io models can be loaded easily with just one command:
+
+```
+// Folder containing the model. This is the parent directory
+// of the rdf.yaml file that also contains the weights and other files
+String modelFolder = "";
+// Directory where all the engines folders are located
+String enginesFolder = "";
+// Create the model
+Model model = createBioimageioModel(modelFolder , enginesFolder);
+// Load the model
+model.load();
+```
