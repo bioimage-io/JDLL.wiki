@@ -119,13 +119,13 @@ A more detailed example of how to use this object to track downloads can be seen
 
 Currently, the following  engines exist:
 
-| Engine                          | Source code                                                    |
-|---------------------------------|----------------------------------------------------------------|
-| PyTorch                         | https://github.com/bioimage-io/pytorch-java-interface          |
-| Tensorflow 1                    | https://github.com/bioimage-io/tensorflow-1-java-interface     |
-| Tensorflow 2 API 0.2.0          | https://github.com/bioimage-io/tensorflow-2-java-interface-0.2 |
-| Tensorflow 2 all APIs but 0.2.0 | https://github.com/bioimage-io/tensorflow-2-java-interface     |
-| Onnx                            | https://github.com/bioimage-io/onnx-java-interface             |
+| Engine                          | Source code                                                    | Bioimage.io name              |
+|---------------------------------|----------------------------------------------------------------|-------------------------------|
+| PyTorch                         | https://github.com/bioimage-io/pytorch-java-interface          | torchscript                   |
+| Tensorflow 1                    | https://github.com/bioimage-io/tensorflow-1-java-interface     | tensorflow_saved_model_bundle |
+| Tensorflow 2 API 0.2.0          | https://github.com/bioimage-io/tensorflow-2-java-interface-0.2 | tensorflow_saved_model_bundle |
+| Tensorflow 2 all APIs but 0.2.0 | https://github.com/bioimage-io/tensorflow-2-java-interface     | tensorflow_saved_model_bundle |
+| Onnx                            | https://github.com/bioimage-io/onnx-java-interface             | onnx                          |
 
 The information about the engines supported currently by the model runner, for which OS and architectures and which JAR files are required for each of the engines is stored in [this json file](https://github.com/bioimage-io/model-runner-java/blob/main/src/main/resources/availableDLVersions.json).
 
