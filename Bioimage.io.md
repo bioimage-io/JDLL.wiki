@@ -36,6 +36,19 @@ For more information, please read the next sections.
 
 # Retrieving information about available Bioimage.io models
 
+The Bioimage.io repo is an active repo where models are constantly being added. In order to follow the changes, improvements and additions to it, JDLL is able to dinamically load the online information about the models.
+
+The following code 'connects' to the Bioimage.io repo and retrieves all the models with their information:
+
+```
+BioimageioRepo br = BioimageioRepo.connect();
+Map<Path, ModelDescriptor> infoMap = br.listAllModels();
+```
+
+where `infoMap` contains the path to the url of the rdf.yaml file of a model as the key and a `ModelDescriptor` instance containing all the info in the rdf.yaml file as the value. The map contains all the models available in the Bioimage.io repo.
+
+A more detailed and comprehensive explanation of the Bioimage.io connection with JDLL continues below.
+
 # Download Bioimage.io models
 
 Similarly to how JDLL provides [methods to install easily Deep Learning frameworks](https://github.com/bioimage-io/JDLL/wiki/Engine-Management#installation-of-deep-learning-frameworks), it is also equiped with tools to download the models available in the Bioimage.io repo.
