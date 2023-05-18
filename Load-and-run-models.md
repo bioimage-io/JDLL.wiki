@@ -19,7 +19,7 @@ In order to check if a engine version is installed:
 String engine = "tensorflow";
 String version = "1.13.1";
 String enginesDir = "/path/to/engines";
-boolean installed = InstalledEnginescheckEngineVersionInstalled(engine, version, enginesDir);
+boolean installed = InstalledEngines.checkEngineVersionInstalled(engine, version, enginesDir);
 ```
 
 It is also possible to **load an engine version compatible with the wanted one**. Compatible engine versions are those from teh same DL frameworks that share the same major version number. For example Pytorch 1.13.1 and 1.11.0 are compatible but Tensorflow 1.15.0 and Tensorflow 2.7.0 are NOT compatible.
