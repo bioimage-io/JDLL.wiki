@@ -107,7 +107,27 @@ String modelFolder = "";
 // Directory where all the engines folders are located
 String enginesFolder = "";
 // Create the model
-Model model = createBioimageioModel(modelFolder , enginesFolder);
-// Load the model
+Model model = Model.createBioimageioModel(modelFolder , enginesFolder);
+// Load the model in the memory
 model.load();
 ```
+
+Note that if the needed Deep Learning framework (DL framework for which the model has been trained) has not been previously installed, the model will not be created and exception will be thrown by the line:
+```
+Model model = Model.createBioimageioModel(modelFolder , enginesFolder);
+```
+
+The information about the engines the model was trained for is contained in the rdf.yaml file and can be retreived creating an instance of `ModelDescriptor`:
+
+```
+String localRdfYaml = "";
+boolean verbose = false;
+// Create the model descriptor
+ModelDescriptor descriptor = ModelDescriptor.readFromLocalFile(localRdfYaml, verbose);
+// Retreive the weight DL formats in which the model was trained
+ModelWeight weights = descriptor.getWeights();
+for (WeightFormat ww : weights.getSupportedWeights())
+  System.out.println(ww.getWeightsFormat() + " " + ww.getTrainingVersion());
+```
+
+For more info, about the [`ModelDescriptor`](https://github.com/bioimage-io/JDLL/blob/main/src/main/java/io/bioimage/modelrunner/bioimageio/description/ModelDescriptor.java) explore [this section of the wiki](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#rdfyaml-file-in-jdll).
