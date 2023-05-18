@@ -57,6 +57,19 @@ Model model = Model.createDeepLearningModel(modelPath, modelSource, engineInfo);
 The above piece of code would call the corresponding engine instance in a separate classloader and load the model in its corresponding engine. This model can now be used to make inference.
 
 
+## Providing a classloader
+
+In order to load a model and avoid conflicts with other engines, JDLL creates a separate classloader that loads the JARs needed to run the corresponding DL framework. The new classloader is and `URLClassLoader` using the context classloader (`Thread.currentThread().getContextClassLoader()`) as its parent.
+
+However, there are some examples in which the application or software using JDLL might have designed their custom approach to handle classloading. For those cases the methods used to create Deep Learning models can digest one argument more at the end: `ClassLoader classLoader`.
+
+The new call to the method would be the same as in the [begining of the section](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#load-bioimageio-models) but with one more arg:
+```
+Model model = Model.createBioimageioModel(modelFolder , enginesFolder, classloader);
+```
+If `classloader=null`, the method will fallback to the context classloader (as if the argument had not been provided): `Thread.currentThread().getContextClassLoader()`.
+
+
 # Making inference
 
 Once the model and tensors have been defined, everything is ready to make inference.
@@ -76,19 +89,6 @@ model.runModel(inputTensors, outputTensors);
 // The results of applying inference will be 
 // stored in the Tensors of the list ‘outputTensors’ variable
 ```
-
-
-## Providing a classloader
-
-In order to load a model and avoid conflicts with other engines, JDLL creates a separate classloader that loads the JARs needed to run the corresponding DL framework. The new classloader is and `URLClassLoader` using the context classloader (`Thread.currentThread().getContextClassLoader()`) as its parent.
-
-However, there are some examples in which the application or software using JDLL might have designed their custom approach to handle classloading. For those cases the methods used to create Deep Learning models can digest one argument more at the end: `ClassLoader classLoader`.
-
-The new call to the method would be the same as in the [begining of the section](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#load-bioimageio-models) but with one more arg:
-```
-Model model = Model.createBioimageioModel(modelFolder , enginesFolder, classloader);
-```
-If `classloader=null`, the method will fallback to the context classloader (as if the argument had not been provided): `Thread.currentThread().getContextClassLoader()`.
 
 
 
