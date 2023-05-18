@@ -266,6 +266,18 @@ boolean installed = versions.size() > 0;
 
 If `installed == true` we can then proceede to create and load the model.
 
+This code will also work for the same purpose:
+
+```
+String engine = "tensorflow";
+String version = "1.13.1";
+String enginesDir = "/path/to/engines";
+boolean installed = InstalledEngines.checkEngineVersionInstalled(engine, version, enginesDir);
+```
+
+If `installed == true` we can then proceede to create and load the model.
+
+
 Notice that in the previous case we are checking for the same exact version as that one in the weights, this would be the procedure to check if we can create and load a model using [`Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)`](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#modelcreatebioimageiomodelwithexactweigthsstring-bmzmodelfolder-string-enginesfolder).
 
 However, as mentioned [above](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#modelcreatebioimageiomodelstring-bmzmodelfolder-string-enginesfolder), we do not need the exact same version to load an engine, just a compatible one, if we use the method [`Model.createBioimageioModel(String bmzModelFolder, String enginesFolder)`](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#modelcreatebioimageiomodelstring-bmzmodelfolder-string-enginesfolder).
@@ -279,3 +291,4 @@ String compat = InstalledEngines.getMostCompatibleVersionForEngine(framework, ve
 boolean installed = compat != null;
 ```
 If `installed == true` we can then proceede to create and load the model with `Model.createBioimageioModel(String bmzModelFolder, String enginesFolder)`.
+
