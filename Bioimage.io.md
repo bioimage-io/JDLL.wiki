@@ -143,6 +143,22 @@ will be able to load the model as long as a compatible engine version with the m
 For more information about version compatibility, click [here](
 https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions).
 
+## Methods to create models
+
+REgard that the following methods only work for Bioimage.io models. This is, models that have been downloaded from the Bioiamge.io and that contain all the files required for a Bioimage.io model (at least the weigths file and the rdf.yaml file).
+
+#### `Model.createBioimageioModel(String bmzModelFolder, String enginesFolder)`
+
+Method that creates a Bioimage.io model defined by the path referred by the `bmzModelFolder` arg. The method will look in the engines directory defined by `enginesFolder` to identify if any of the installed engines will be able to load the model weights.
+
+Regard that this method allows compatible versions, which means that if the weights were trained by (for example) Tensorflow 2.4.0, Tensorflow 2.7.0 will be allowed to try to to load it. Also note that this might induce some errors if any of the supported methods of Tensorflow 2.4.0 is not supported in Tensorflow 2.7.0 and it is used in the model of interest. For more information about compatible versions click [here](https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions).
+
+#### ``
+
+#### ``
+
+#### ``
+
 
 
 https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions
