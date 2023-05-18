@@ -67,7 +67,9 @@ List<Tensors> outputTensors = new ArrayList<Tensor>();
 inputTensors.add(inputTensor);
 outputTensors.add(outputTensor);
 model.runModel(inputTensors, outputTensors);
-// The results of applying inference will be // stored in the Tensors of the list ‘outputTensors’ variable
+// The results of applying inference will be 
+// stored in the Tensors of the list ‘outputTensors’ variable
+```
 
 # Easy way to create Bioimage.io models
 
