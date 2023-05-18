@@ -224,6 +224,15 @@ boolean installed = versions.size() > 0;
 
 If `installed == true` we can then proceede to create and load the model.
 
+Notice that in the previous case we are checking for the same exact version as that one in the weights, this would be the procedure to check if we can create and load a model using [`Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)`](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#modelcreatebioimageiomodelwithexactweigthsstring-bmzmodelfolder-string-enginesfolder).
+
+However, as mentioned [above](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#modelcreatebioimageiomodelstring-bmzmodelfolder-string-enginesfolder), we do not need the exact same version to load an engine, just a compatible one, if we use the method [`Model.createBioimageioModel(String bmzModelFolder, String enginesFolder)`](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#modelcreatebioimageiomodelstring-bmzmodelfolder-string-enginesfolder).
+
+To check if there exist any compatible version to the one required by the model weights:
+```
+
+```
+
 https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions
 
 https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#check-if-the-engine-for-a-model-is-installed
