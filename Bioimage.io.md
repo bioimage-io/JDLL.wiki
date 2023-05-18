@@ -64,6 +64,32 @@ ModelDescriptor descriptor = BioimageioRepo.retreiveDescriptorFromURL(rdfSource)
 ```
 
 
+### Trackig the engine download progress
+
+Some of the Bioimage.io models contain relatively big files (>500MB) that depending on the Internet connection of the user, might take some minutes to be downloaded, making the corresponding method used take some time to finish.
+
+
+In order to enable a good user experience and favour comprehensive and intuitive user interafces, all the methods defined above can take another argument, `DownloadTracker.TwoParameterConsumer<String, Double> consumer`. This argument is a funcitonal interface that tracks the progress of the download of each of the files of the model. Note that it is not provided or if it is equal to ``null`, it will simply be ignored.
+
+A `DownloadTracker.TwoParameterConsumer<String, Double>` can be created as follows:
+
+```
+DownloadTracker.TwoParameterConsumer<String, Double> consumer = DownloadTracker.createConsumerProgress();
+```
+
+and if it is provided to any of the download model methods as the last argument, it can be used in a separate thread to track the progress of the download.
+
+This object contains a `LinkedHashMap<String, Double>` where each key is the complete path in the system to the file that is being downloaded and the value is the progress over 1 of the download. When the download is finished, all the values have to be 1.
+
+In order to get the progress `LinkedHashMap<String, Double>`:
+
+```
+LinkedHashMap<String, Double> progress = consumer.get();
+```
+
+A more detailed example of how to use this object to track downloads can be seen [here](https://github.com/bioimage-io/JDLL/blob/main/src/main/java/io/bioimage/modelrunner/example/ExampleDownloadEngine.java) or [here](https://github.com/bioimage-io/JDLL/blob/main/src/main/java/io/bioimage/modelrunner/example/ExampleDownloadModel.java).
+
+
 
 # Rdf.yaml file in JDLL
 
