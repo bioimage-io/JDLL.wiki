@@ -103,9 +103,9 @@ Bioimage.io models can be loaded easily with just one command:
 ```
 // Folder containing the model. This is the parent directory
 // of the rdf.yaml file that also contains the weights and other files
-String modelFolder = "";
+String modelFolder = "/path/to/model";
 // Directory where all the engines folders are located
-String enginesFolder = "";
+String enginesFolder = "/path/to/engines";
 // Create the model
 Model model = Model.createBioimageioModel(modelFolder , enginesFolder);
 // Load the model in the memory
@@ -120,7 +120,7 @@ Model model = Model.createBioimageioModel(modelFolder , enginesFolder);
 The information about the engines the model was trained for is contained in the rdf.yaml file and can be retreived creating an instance of `ModelDescriptor`:
 
 ```
-String localRdfYaml = "";
+String localRdfYaml = "/path/to/model/rdf.yaml";
 boolean verbose = false;
 // Create the model descriptor
 ModelDescriptor descriptor = ModelDescriptor.readFromLocalFile(localRdfYaml, verbose);
@@ -184,6 +184,34 @@ If `classloader=null`, the method will fallback to the context classloader (as i
 As explained in the [previous section](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#methods-to-create-models) it necessary to know which are the engines installed and which are the engines required to load a model.
 
 This section will explain how to check if any of the engines required to load a model is installed or not.
+
+First, we need to retrieve the weight formats available in the Bioimage.io model. The weight formats refer to the DL framework and version in which the models were trained. Thus to load a model in certain weight format and version, we need to have installed that engine of that version.
+
+There are several [weight formats available in the Bioimage.io](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/weight_formats_spec_latest.md): `keras_hdf5`, `onnx`, `pytorch_state_dict`, `tensorflow_js`, `tensorflow_saved_model_bundle`, and `torchscript`.
+
+Both `pytorch_state_dict` and `torchscript` are used to load Pytorch models, however JDLL is only compatible with `torchscript` as it is the only one that is compatible with Java. Same with `tensorflow_js` and `tensorflow_saved_model_bundle`, only `tensorflow_saved_model_bundle` is compatible with Java. To see which are the supported engines by JDLL click [here](https://github.com/bioimage-io/JDLL/wiki/Engine-Management#supported-deep-learning--frameworks).
+
+To retrieve the specifications and information about a model from its rdf.yaml file:
+```
+String rdfPath = "/path/to/model/rdf.yaml":
+boolean verbose = false;
+// Create the model descriptor
+ModelDescriptor descriptor = ModelDescriptor.readFromLocalFile(rdfPath , verbose);
+// Retreive the weight DL formats in which the model was trained
+ModelWeight weights = descriptor.getWeights();
+```
+
+Once we have the information about the model and about the weights we can use the method `AvailableEngines.isEngineSupported(String framework, String version, Boolean cpu, Boolean gpu)`. This method filters the engines supported by JDLL and returns `true` if at least one of them matches our search.
+
+Following our example, if we want to check if the first weight format (the weights of a Bioimage.io model can be in one or more formats) supported by the model is allowed by JDLL we can do:
+```
+WeightFormat firstFormat = weights.getSupportedWeights().get(0);
+// We can set the parameters 'cpu' and 'gpu' to null because we do not care
+// about cpu or gpu support right now
+boolean supported = 
+                AvailableEngines.isEngineSupported(firstFormat.getWeightsFormat(), 
+                                                    firstFormat.getTrainingVersion(), null, null);
+```
 
 https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions
 
