@@ -86,12 +86,37 @@ The last option to build an output tensor allocating data is to create a JDLL te
 
 # Set data
 
+JDLL tensors can be modified.
+
 The data contained in the ImgLib2 object inside the JDLL tensors can be modified as long as the new data has the same data type and dimensions as teh original one.
 
 Here is one example that will work:
 ```
+long[] tensorShape = new long[] {1, 2, 512, 512};
+// Create the original tensor
+Tensor<FloatType> outTensor = Tensor.buildEmptyTensorAndAllocateMemory("output0",
+                                                                       "bcyx",
+                                                                       tensorShape,
+                                                                       new FloatType());
+
+// Create teh new ImgLib2 object with the same dims and data type
+final ArrayImgFactory<FloatType> factory = new ArrayImgFactory<>(new FloatType());
+final Img<FloatType> newData = factory.create(tensorShape);
+outTensor.setData(newData);
 ```
 
 Here is one example that will not work:
 ```
+long[] tensorShape = new long[] {1, 2, 512, 512};
+// Create the original tensor
+Tensor<FloatType> outTensor = Tensor.buildEmptyTensorAndAllocateMemory("output0",
+                                                                       "bcyx",
+                                                                       tensorShape,
+                                                                       new FloatType());
+
+// Create teh new ImgLib2 object with the new dims and/or new data type
+long[] newTensorShape = new long[] {1, 3, 256, 256};
+final ArrayImgFactory<IntType> factory = new ArrayImgFactory<>(new IntType());
+final Img<IntType> newData = factory.create(newTensorShape);
+outTensor.setData(newData);
 ```
