@@ -131,3 +131,18 @@ for (WeightFormat ww : weights.getSupportedWeights())
 ```
 
 For more info, about the [`ModelDescriptor`](https://github.com/bioimage-io/JDLL/blob/main/src/main/java/io/bioimage/modelrunner/bioimageio/description/ModelDescriptor.java) explore [this section of the wiki](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#rdfyaml-file-in-jdll).
+
+If any of the required engines is not installed, install it to be able to load the model. For more information about engine management and installation click [here](https://github.com/bioimage-io/JDLL/wiki/Engine-Management).
+
+However, regard that 
+```
+Model model = Model.createBioimageioModel(modelFolder , enginesFolder);
+```
+will be able to load the model as long as a compatible engine version with the model is installed. Compatible versions are defined as engines from the same Deep Learning framework that share the same major version (first number in the version string). For example, Pytorch 1.13.0 and 1.9.1 are compatible, but Tensorflow 1.15.0 and Tensorflow 2.7.0 are not.
+
+For more information about version compatibility, click [here](
+https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions).
+
+
+
+https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions
