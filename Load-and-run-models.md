@@ -8,7 +8,10 @@ The other required parameters are the version of the framework in Python (someti
 With this information an example code snippet would be:
 
 ```java
-EngineInfo engineInfo = EngineInfo.defineDLEngine("pytorch", "1.9.1", "C:\Users\carlos\icy\engines");
+String framework = "pytorch";
+String version = "1.9.1";
+String enginesDir = "C:\Users\carlos\icy\engines";
+EngineInfo engineInfo = EngineInfo.defineDLEngine(framework, version, enginesDir);
 ```
 
 The `engineInfo` object is needed to know which of the engines has to be loaded. **Note that `EngineInfo.defineDLEngine(...)` will only try to load the exact same engine that is specified.** If it is not installed the method will fail when trying to load the engine.
@@ -27,7 +30,10 @@ It is also possible to **load an engine version compatible with the wanted one**
 The following method can be used to try to load a compatible engine version if the particular version does not exist:
 
 ```java
-EngineInfo engineInfo = EngineInfo.defineCompatibleDLEngine("pytorch", "1.9.1", "C:\Users\carlos\icy\engines");
+String framework = "pytorch";
+String version = "1.9.1";
+String enginesDir = "C:\Users\carlos\icy\engines";
+EngineInfo engineInfo = EngineInfo.defineCompatibleDLEngine(framework, version, enginesDir);
 ```
 
 In this case, if Pytorch 1.9.1 is not installed but Pytorch 1.13.1 is, loading the model will load using Pytorch 1.13.1 instead of failing. In order to know which version has been loaded:
