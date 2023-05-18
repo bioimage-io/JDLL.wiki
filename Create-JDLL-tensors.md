@@ -59,6 +59,8 @@ The output tensors should be created empty (blank) with or without allocation of
 
 This method creates a completely empty tensor. The backend object that would contain the tensor data is set to `null` and the only information contained by the Tensor created are the name of the tensor and its axes. These two pieces of information are the minimal ones needed to build the output JDLL tensor from the DL framework tensor. This method does not allocate the memory that will be required by the output tensor.
 
+This output tensor will be able to adapt and digest any ouptut tensor of any size or any data type as long as it fulfils the `axes` contraint of the number of dimensions (it must be the same as the number of characters in the `axes` String).
+
 * `tensorName`: name of the tensor as given in the model (among the [currently supported DL frameworks](https://github.com/bioimage-io/JDLL/wiki/Engine-Management#supported-deep-learning--frameworks) it is only important for Tensorflow).
 * `axes`: String representing the order of the dimensions (axes) of the tensor. For example `axes = "bcyx"` means that the tensor has for dimensions. The first one, `b` is `batch_size`, `c` means `channels`, `y` means `height` and `x` is `width`. For more info about the axes click [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) and look for the word `axes`. 
 
@@ -67,6 +69,8 @@ This method creates a completely empty tensor. The backend object that would con
 
 This method creates a blank JDLL tensor. The backend contains an ImgLib2 `RandomAccessible` where all the values are 0, and whicha has the dimensions specified by the argument `shape`. This method **does** allocate the memory needed for the JDLL output tensor.
 
+The output tensor dimensions have to be equal to `shape` and the data type has to be the same as `dtype`.
+
 * `tensorName`: name of the tensor as given in the model (among the [currently supported DL frameworks](https://github.com/bioimage-io/JDLL/wiki/Engine-Management#supported-deep-learning--frameworks) it is only important for Tensorflow).
 
 * `axes`: String representing the order of the dimensions (axes) of the tensor. For example `axes = "bcyx"` means that the tensor has for dimensions. The first one, `b` is `batch_size`, `c` means `channels`, `y` means `height` and `x` is `width`. For more info about the axes click [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) and look for the word `axes`. 
@@ -74,3 +78,20 @@ This method creates a blank JDLL tensor. The backend contains an ImgLib2 `Random
 * `shape`: the dimensions of the output tensors. Its lenght must be the same as the number of characters in the `axes` String argument.
 
 * `dtype`: ImgLib2 data type that will be the data type of the tensor
+
+#### `Tensor.build(final String tensorName, final String axes, final RandomAccessibleInterval< T > data)`
+
+The last option to build an output tensor allocating data is to create a JDLL tensor using [this method](https://github.com/bioimage-io/JDLL/wiki/Create-JDLL-tensors#tensorbuildfinal-string-tensorname-final-string-axes-final-randomaccessibleinterval-t--data) as long as the input argument `data` has the same dimensions and data type as the actual output tensor.
+
+
+# Set data
+
+The data contained in the ImgLib2 object inside the JDLL tensors can be modified as long as the new data has the same data type and dimensions as teh original one.
+
+Here is one example that will work:
+```
+```
+
+Here is one example that will not work:
+```
+```
