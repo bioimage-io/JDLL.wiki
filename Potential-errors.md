@@ -43,7 +43,29 @@ For more information about loading a model with acompatible installed version or
 
 If you find that loading and running a model fails, one of the approaches to try to solve the error is to try to load the model with the exact version needed for training using either [`EngineInfo.defineDLEngine( String engine, String version, String jarsDirectory, boolean cpu, boolean gpu)`](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models#loading-a-model) or [`Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)`](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#modelcreatebioimageiomodelwithexactweigthsstring-bmzmodelfolder-string-enginesfolder).
 
+On a side note, the degree of compatibility in JDLL depends ontwo factors. First, newer versions are more compatible, and second in importance, closer subversions are more compatible.
+
+For the next set of versions [1.1, 1.12. 1.14, 1.32], if we had to order it wiht respect to the compatibility with version *1.13* from most compatible to least compatible, the result would be: [1.14, 1.32, 1.12, 1.1].
+
+Some methods to retrieve compatible versions:
+
+#### InstalledEngines.getMostCompatibleVersionForEngine(String engine, String version, String enginesDir)
+
+Get the version most compatible among the installed with respect to the DL framework defined by the `engine` argument and the `version`. All the engines evaluated are at the directory defined by `enginesDir`.
+
+#### InstalledEngines.getOrderedListOfCompatibleVesionsForEngine(String engine, String version, String enginesDir)
+
+Get a list of the installed compatible versions with respect to the DL framework defined by the `engine` argument and the `version`. All the engines evaluated are at the directory defined by `enginesDir`. The list is ordered from most compatible to least compatible
+
 # Loading two engine versions in the same session
+
+Another common pitfall, that only happens with Pytorch, is trying to load two different versions of Pytroch in the same session.
+
+If you have tried to load two different models (or the same model twice) using two different versions of Pytorch with `EngineInfo.defineDLEngine( String engine, String version, String jarsDirectory, boolean cpu, boolean gpu)` or `Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)` JDLL will not be able to load the second version of Pytorch. This happens because of some incompatibilites between the native libraries of different Pytorch versions. 
+
+If you want to load two different versions of Pytorch you will need to re-start the JVM. Another option is to just load the latest (and most-backwards compatible version) and load both models with it.
+
+This issue will be addressed in the future with the adoption of interprocessing.
 
 # Possible problems creating and loading a model
 
