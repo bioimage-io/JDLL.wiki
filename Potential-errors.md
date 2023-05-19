@@ -71,5 +71,13 @@ This issue will be addressed in the future with the adoption of interprocessing.
 
 ## Needed engine is missing
 
+If the engine required to load a model have not been installed, the model will not be able to load. In order to be able to load a model, please first install the engine required. For more information, please click [here](https://github.com/bioimage-io/JDLL/wiki/Engine-Management), [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#load-bioimageio-models) or [here](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models).
+
 ## Classloading problem
 
+
+JDLL uses an engineered system of classloaders to avoid conflicts among Deep Learning frameworks. The particular classloader for each engine is an `URLClassloader` that uses the Thread Context ClassLoader as its parent. In some applications, the classloader management might be done in a different way and the classes might not be loaded in the Thread Context ClassLoader. This will cause an error when trying to build the engines.
+
+In order to avoid this problem, JDLL provides an special method that allows setting the parent classloader of the engine classloader. The methods just require an extra argument, which should be a ClassLoader, when creating a model.
+
+For more complete information on how to do this click [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#providing-a-classloader) or [here](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models#providing-a-classloader).
