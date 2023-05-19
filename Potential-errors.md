@@ -26,6 +26,21 @@ Tensorflow 1 Java at the moment remains incompatible with Arm64 chips.
 
 # Compatible versions
 
+The field of Deep Learning is evolving constantly and rapidly, and with it the frameworks used to develop DL networks have to evolve too. In consequence, the functions and methods that worked in previous versions might not work in future versions, and the improvements that appear in futrure versions do not exist in older versions. 
+
+Because of the above mentioned reasons, in order to guarantee the reproducibility of DL methods, we need to know which was the framework and version of the framework used to develop them. The [Bioimage.io rdf.yaml file](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) for example includes a field in which all this information is specified. And in JDLL the class `EngineInfo` needs to be defined for every model in order to be able to load and run them. The objective of these components is to know which is the DL framework and its version in which the model was trained in order to make sure that it will load and run without any problem.
+
+In practice, the criteria is a little bit more flexible. The exact version in which a DL framework was trained is not going to be the only one capable of loading and running the model. The DL frameworks developers design them maximizing the backwards compatibility with respect to the previous versions of the framework. The result is that usually, many of the versions of a framework are able to run the same model, and usually the bigger the version is, the most probable it will run any model because of their backwards compatibility. However, for models that use very rare or specific operations this might not be always true.
+
+In order to ensure the maximum coverage of models running smoothly while trying to be as flexible as possible to improve usability, JDLL introduces the concept of **compatible versions**. Two versions from the same DL framework are considered compatible if the major version (first integer of the version String) is the same.
+
+When trying to load a model which requires Tensorflow 2.7.0, JDLL will look for a compatible version installed and if there is no version installed it will not load the model. This means that as long as there exists any Tensorflow 2 installed, JDLL will try to load the model.
+Same happens with Pytorch 1 or Tensorflow 1. **Note that trying to load it does not guarantee that it will be able to load well**. The only guarantee to load correctly a DL model, is to use the engine of the exact same version as the one it was trained with.
+
+For more information about loading a model with acompatible installed version or with the exact required version please click [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#load-bioimageio-models) or [here](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models#loading-a-model).
+
+The safest approach is always to try to load the models with the exact engine version that was used for training. The next safest approach is to install the most recent version of every framework and major version and run all the models with them. With this the vast majority of models will be covered and the engines installed will be very few, saving memory. JDLL provides methods ready-to-go methods for directly installing the newest engine for every framework and major version. For more info click [here](https://github.com/bioimage-io/JDLL/wiki/Engine-Management#basic-engine-installation).
+
 # Loading two engine versions in the same session
 
 # Possible problems creating and loading a model
