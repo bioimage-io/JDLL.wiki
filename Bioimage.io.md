@@ -109,7 +109,7 @@ ModelDescriptor descriptor = BioimageioRepo.retreiveDescriptorFromURL(rdfSource)
 ```
 
 
-### Trackig the engine download progress
+### Trackig the model download progress
 
 Some of the Bioimage.io models contain relatively big files (>500MB) that depending on the Internet connection of the user, might take some minutes to be downloaded, making the corresponding method used take some time to finish.
 
