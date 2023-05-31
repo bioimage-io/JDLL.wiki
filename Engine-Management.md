@@ -149,7 +149,21 @@ EngineManagement manager = EngineManagement.createManager(installationDir);
 
 Once created, the following methods are available
 
-#### `EngineManagement.basicEngineInstallation()`
+#### `manager.basicEngineInstallation()`
 
-Installs the latest version of each framework (JDLL considers major versions of the same DL frameworks as different) supported by JDLL. At the moment of writing, it will install **Pytorch 1.13.1 for Pytorch 1; Pytorch 2.0.0 for Pytorch 2; Tensorflow 1.15.0 for Tensorflow 2; Tensorflow 2.7.0 for Tensorflow 2 and Onnx 1.12.1 (o`pset 17) for Onnx.**
+Installs the latest version of each framework (JDLL considers major versions of the same DL frameworks as different) supported by JDLL. At the moment of writing, it will install **Pytorch 1.13.1 for Pytorch 1; Pytorch 2.0.0 for Pytorch 2; Tensorflow 1.15.0 for Tensorflow 2; Tensorflow 2.7.0 for Tensorflow 2 and Onnx 1.12.1 (o`pset 17) for Onnx.** If a newer engine or a new framework are added to the *availableDLEngines.json*, the versions installed will be updated, for example if Pytorch 2.1 is added, it will be installed instead of Pytorch 2.0.
 
+Regard that if any of the basic engines has already been installed, it will not be reinstalled.
+
+#### `manager.getBasicEnginesProgress()`
+
+In order to keep track of the installation, this mehtod can be called before `manager.basicEngineInstallation()`. The method will return a map, where each key is the framework name plus the major version of the engine (pytorch1, tensorflow2...) and the value is a `DownloadTracker.TwoParameterConsumer<String, Double>` from the package `io.bioimage.modelrunner.bioimageio.download` that contains another `LinkedHashMap` internally where the key is the directory is the file being installed and the value is the progress of the installation over 1. 
+Regard that the map will only contain the engines that have not been installed, if any of the main engines has already been installed, it will not have a consumer to track its download, as tehre will be no download.
+
+The `Map` of `DownloadTracker.TwoParameterConsumer<String, Double>` can beused to track the download of the different engines in another thread. For more info similar to this, click [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#trackig-the-model-download-progress).
+
+### Auxiliary methods
+
+Another interesting method is `manager.getMissingEngines()` which returns what are the basic minimal engines taht have not yet been installed.
+
+#### `EngineManagement.`
