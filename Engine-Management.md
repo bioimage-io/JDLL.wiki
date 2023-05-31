@@ -138,3 +138,18 @@ Deep Learning is a very rapidly changing field. DL frameworks need to keep up wi
 In practice, the vast majority of models that a user will encounter will be compatible with the latest version of the DL framework used to train it. For the case of JDLL, installing the latest vesion of Tensorflow 1, Tensorflow 2, Pytorch 1, Pytorch 2 and Onnx will allow the user running almost every model supported by JDLL.
 
 Installing a version per one of the frameworks supported (Tensorflow 1, Tensorflow 2, Pytorch 1, Pytorch 2 and Onnx) is what we call the **basic** or minimal **installation** of engines.
+
+In order to avoid the complexity of installing several engines for each particular model, the **basic engine installation** can set up one engine per framework to be compatible with the majority of models, reducing not only complexity for the user, but the amount of disk space used by all the extra engines.
+
+JDLL provides direct methods to install the basic engines with just one or a couple of lines. First, the creation of an `EngineManager` instance from the package `io.bioimage.modelrunner.engine.installation` is necessary. It can be done like the following:
+```
+String installationDir = "/path/where/we/want/to/install/the/engines";
+EngineManagement manager = EngineManagement.createManager(installationDir);
+``` 
+
+Once created, the following methods are available
+
+#### `EngineManagement.basicEngineInstallation()`
+
+Installs the latest version of each framework (JDLL considers major versions of the same DL frameworks as different) supported by JDLL. At the moment of writing, it will install **Pytorch 1.13.1 for Pytorch 1; Pytorch 2.0.0 for Pytorch 2; Tensorflow 1.15.0 for Tensorflow 2; Tensorflow 2.7.0 for Tensorflow 2 and Onnx 1.12.1 (o`pset 17) for Onnx.**
+
