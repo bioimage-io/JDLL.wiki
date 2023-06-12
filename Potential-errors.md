@@ -81,3 +81,10 @@ JDLL uses an engineered system of classloaders to avoid conflicts among Deep Lea
 In order to avoid this problem, JDLL provides an special method that allows setting the parent classloader of the engine classloader. The methods just require an extra argument, which should be a ClassLoader, when creating a model.
 
 For more complete information on how to do this click [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#providing-a-classloader) or [here](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models#providing-a-classloader).
+
+
+# Loading Onnx models
+
+If you get an error trying to load an Onnx model, please review the engine you ahve installed. For older versions of Onnx, if the engine supports GPU, it will not support CPU, so if you do not have a GPU available and the corresponding CUDA installed, you will not be able to run your model on the CPU.
+
+In older versions of Onnx, if you want to execute the model on the CPU, install the CPU only engine.
