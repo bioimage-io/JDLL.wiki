@@ -88,3 +88,12 @@ For more complete information on how to do this click [here](https://github.com/
 If you get an error trying to load an Onnx model, please review the engine you ahve installed. For older versions of Onnx, if the engine supports GPU, it will not support CPU, so if you do not have a GPU available and the corresponding CUDA installed, you will not be able to run your model on the CPU.
 
 In older versions of Onnx, if you want to execute the model on the CPU, install the CPU only engine.
+
+# Loading Pytorch 1 in Windows systems
+If you get an error trying to load a Pytorch 1 model on Windows it is likely that you are missing the installation of Visual Studio redistributables.
+
+JDLL uses [Deep Java Library](https://djl.ai/) as the backend to run Pytorch 1 models. This library requires the installation of Visual Studio redistributables to work. They should be Visual Studio 2019 or later redistributables.
+
+To run Pytorch 1 models with JDLL go to https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022 download the wanted redistributables and install them.
+
+![](https://github.com/bioimage-io/JDLL/blob/a81103d5dc9697e4670009bd54010b8bd4d46ab1/wiki/vs_redist_snapshot.png)
