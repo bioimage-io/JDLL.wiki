@@ -8,7 +8,9 @@ This page is going to provide a step by step guide on how to load a Deep Learnin
 
 ## General description
 
-The `EngineInfo` class encapsulates the essential details required for model loading, encompassing the following information:
+The first step to load a model is to know the Deep Learning framework required to load it. If a model was trained in Pytorch, it cannot be loaded or run with Tensorflow. JDLL requires that the engine information is provided using the `EngineInfo` class.
+
+The `EngineInfo` class encapsulates the essential details required to ensure that a model is loaded with its corresponding engine. It encompasses the following information:
 
 * Engine. the Deep Learning framework tha wants to be used. Currently JDLL supports `torchscript` for Pytorch models, `onnx` or `tensorflow_saved_model_bundle` for Tensorflow models.
 
@@ -24,7 +26,26 @@ The `EngineInfo` class encapsulates the essential details required for model loa
 
 
 ![Image Alt Text](https://github.com/bioimage-io/JDLL/blob/main/wiki/engines_folders.png)
-*Caption: Engines directory.*
+*Engines directory.*
+
+## Static methods
+The main use of the static methods of the `EngineInfo` class is to create an instance of the object.
+
+#### `EngineInfo.defineDLEngine(String engine, String version, boolean cpu, boolean gpu, String enginesDir)`
+
+* engine
+* version
+* cpu (optional)
+* gpu (optional)
+* enginesDir (optional)
+
+####  
+
+# io.bioimage.modelrunner.model.Model
+
+## General description
+
+## Methods
 
 # Loading a model
 
