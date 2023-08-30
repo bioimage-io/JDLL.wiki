@@ -8,7 +8,7 @@ This page is going to provide a step by step guide on how to load a Deep Learnin
 
 ## General description
 
-**Important: for [Bioimage.io models](https://bioimage.io/#/) it is not necessary to create an `EngineInfo` instance to load the model. They can be loaded directly as all the information to do it is contained in the [rdf.yaml file](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#rdfyaml-file-in-jdll) that comes inside the model folder. For more information about loading Bioimage.io models directly click [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#load-bioimageio-models).**
+**Important: for [Bioimage.io models](https://bioimage.io/#/) it is not necessary to create an `EngineInfo` instance to load them. They can be loaded directly as all the information to do it is contained in the [rdf.yaml file](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#rdfyaml-file-in-jdll) that comes inside the model folder. For more information about loading Bioimage.io models directly click [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#load-bioimageio-models).**
 
 The first step to load a model is to know the Deep Learning framework required to load it. If a model was trained in Pytorch, it cannot be loaded or run with Tensorflow. JDLL requires that the engine information is provided using the `EngineInfo` class.
 
@@ -383,6 +383,16 @@ Output:
 ```
 Installed is valid: false
 ```
+
+
+#### EngineInfo.getLoadedVersions(String framework, String version)
+
+For the framework and version selected returns `null` if no compatible version has already been loaded in the process or a String corresponding to the compatible engine version that was previously loaded.
+
+It is usually not possible to load different versions of the same DL framework on the same process, an error will be yield and sometime even the JVM might crash due to different errors such as memory allocation problems (more info [here](https://github.com/bioimage-io/JDLL/wiki/Potential-errors#loading-two-engine-versions-in-the-same-session)). Thanks to this method it is possible to know if any engine from the same framework has already been loaded and avoid the problems related.
+
+* framework: the DL framework of interest
+* version: teh version of the framework of interest
 
 
 
