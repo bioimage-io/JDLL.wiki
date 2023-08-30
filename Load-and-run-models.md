@@ -24,7 +24,7 @@ The `EngineInfo` class encapsulates the essential details required for model loa
 
 
 ![Image Alt Text](https://github.com/bioimage-io/JDLL/blob/main/wiki/engines_folders.png)
-<sup>[1](#footnote1)</sup>
+*Caption: Engines directory.*
 
 # Loading a model
 
@@ -126,6 +126,3 @@ Please click [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#load-bi
 
 **Note that making inference with Bioimage.io models requires the same steps as with standard models.** There is no easier way to do it as with loading.
 
-
-
-<a name="footnote1">1</a>: Engines directory
