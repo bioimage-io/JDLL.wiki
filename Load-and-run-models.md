@@ -1,3 +1,7 @@
+Running a model in JDLL is intended to be simple and generic. The library deals internally with the different Deep Learning frameworks allowing the user to run every model in an uniform manner.
+
+
+
 # Loading a model
 
 In order to load a model, the library needs to know first in which framework the model is going to be loaded, and then where is the model of interest.
