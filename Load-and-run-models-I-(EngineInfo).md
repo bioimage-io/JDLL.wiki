@@ -159,7 +159,77 @@ Supports GPU: false
 
 
 
-####  `EngineInfo.defineCompatibleDLEngine(String engine, String version, String jarsDirectory)`
+#### EngineInfo.defineCompatibleDLEngine(String engine, String version, boolean cpu, boolean gpu, String jarsDirectory )
+Method that creates an instance of the `EngineInfo` class. Unlike with [`EngineInfo.defineDLEngine(...)`](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-I-(EngineInfo)#engineinfodefinedlenginestring-engine-string-version-boolean-cpu-boolean-gpu-string-jarsdirectory), if the DL framework defined by the `engine` and `version` arguments provided is not installed, this method will look among the installed engines for one that is compatible instead of returning `null`. A compatible engine is defined as an engine of the same DL framework with the same major version. For example Pytorch 1.13.1 and Pytorch 1.9.0 are compatible, but Pytorch 1.13.1 and Pytorch 2.0.0 are not. More information [here](https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions). 
+
+
+This definition of version compatiblity is from JDLL, not from the individual Deep Learning frameworks and might not be accurate in some cases. The farther the versions the less likely to actually be compatible two engines are. For example, Pytorch 1.13.1 is more probable to be compatible with 1.12.0 than with 1.5.0. Also note that DL frameworks are more likely to be backwards-compatible than forward-compatible, thus using the latest version available is a good way to maximize the possibilities to run a model smoothly.
+
+
+* engine: the Deep Learning framework tha wants to be used. Currently JDLL supports `torchscript` for Pytorch models, `onnx` or `tensorflow_saved_model_bundle` for Tensorflow models.
+* version: the version of the DL framework that wants to be loaded. Several Deep Learning framework versions can be installed at the same time and this field helps selecting the most adecuate one load the wanted version and avoid errors. The safest version to load a model with is the one that was used for training it. If the selected version is not installed, the method will look for a compatible alternative among the installed engines of the same framework and return the `EngineInfo` instance of it if it is found.
+* cpu: whether the Deep Learning engine wanted has to support CPU inference or not. Normally, all the engines supported by JDLL can be used to run inference on the CPU, without needing a GPU.
+* gpu: whether the Deep Learning engine wanted has to support GPU inference or not. If there is a GPU available, selecting an engine that can run on GPU improves the speed of the model execution.
+* jarsDirectory (optional): directory where all the engines are installed. By default is set to a folder named `engines` in the directory from where the software is being run. However, if there are engines installed in other locations, the engines directory can be changed.
+
+Below there are some examples exploring the use of the method and version compatibility. Note that the examples asume that the engines installed are the ones shown in the picture above.
+
+```
+// Define the information for the wanted engine
+// Note that in order to specify the `pytorch` engine both the `pytorch` and `torchscript` can be used,
+// for tensorflow both `tensorflow` and `tensorflow_saved_model_bundle` work too.
+String engine = "torchscript";
+String enginesDir = "C:\\Users\\carlos\\icy\\engines";
+
+
+// Define first a vesion installed
+String installedVersion = "1.9.1";
+// Define now a version not installed but compatible with the installed ones
+String notInstalledVersion = "1.9.0";
+// Define now a version not installed and not compatible
+String notInstalledVersion = "2.0.0";
+
+
+EngineInfo installedEngineInfo = EngineInfo.defineCompatibleDLEngineCPU(engine, version, enginesDir);
+EngineInfo notInstalledEngineInfo = EngineInfo.defineCompatibleDLEngineCPU(engine, version, enginesDir);
+EngineInfo notCompatibleEngineInfo = EngineInfo.defineCompatibleDLEngineCPU(engine, version, enginesDir);
+boolean isValid = engineInfo != null;
+
+System.out.println("Installed is valid: " + installedEngineInfo != null);
+System.out.println("Compatible is valid: " + notInstalledEngineInfo != null);
+System.out.println("Not compatible is valid: " + notCompatibleEngineInfo != null);
+```
+
+Output:
+```
+Installed is valid: true
+Compatible is valid: true
+Not compatible is valid: false
+```
+As Pytorch 2.0.0 is not installed or compatible with any of the versions installed, the method returns `null`.
+
+Now check the version of the engines in the `EngineInfo` instances created:
+```
+System.out.println("Version for instance created with 1.9.1: " + installedEngineInfo.getVersion());
+System.out.println("Version for instance created with 1.9.0: " + notInstalledEngineInfo.getVersion());
+```
+
+Output:
+```
+Version for instance created with 1.9.1: 1.9.1
+Version for instance created with 1.9.0: 1.9.1
+```
+Note that for both the version used is 1.9.1. For the first case it is obvious because it was the argument to the method, but for the second case it is not the same as the one used as the argument. As it is not installed is the closest compatible one installed.
+
+
+
+
+
+
+
+
+
+####  `EngineInfo.defineCompatibleDLEngineCPU(String engine, String version, String jarsDirectory)`
 Method that creates an instance of the `EngineInfo` class. Unlike with [`EngineInfo.defineDLEngine(...)`](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-I-(EngineInfo)#engineinfodefinedlenginestring-engine-string-version-boolean-cpu-boolean-gpu-string-jarsdirectory), if the DL framework defined by the `engine` and `version` arguments provided is not installed, this method will look among the installed engines for one that is compatible instead of returning `null`. A compatible engine is defined as an engine of the same DL framework with the same major version. For example Pytorch 1.13.1 and Pytorch 1.9.0 are compatible, but Pytorch 1.13.1 and Pytorch 2.0.0 are not. More information [here](https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions). 
 
 
@@ -192,9 +262,9 @@ String notInstalledVersion = "1.9.0";
 String notInstalledVersion = "2.0.0";
 
 
-EngineInfo installedEngineInfo = EngineInfo.defineCompatibleDLEngine(engine, version, enginesDir);
-EngineInfo notInstalledEngineInfo = EngineInfo.defineCompatibleDLEngine(engine, version, enginesDir);
-EngineInfo notCompatibleEngineInfo = EngineInfo.defineCompatibleDLEngine(engine, version, enginesDir);
+EngineInfo installedEngineInfo = EngineInfo.defineCompatibleDLEngineCPU(engine, version, enginesDir);
+EngineInfo notInstalledEngineInfo = EngineInfo.defineCompatibleDLEngineCPU(engine, version, enginesDir);
+EngineInfo notCompatibleEngineInfo = EngineInfo.defineCompatibleDLEngineCPU(engine, version, enginesDir);
 boolean isValid = engineInfo != null;
 
 System.out.println("Installed is valid: " + installedEngineInfo != null);
@@ -222,17 +292,6 @@ Version for instance created with 1.9.1: 1.9.1
 Version for instance created with 1.9.0: 1.9.1
 ```
 Note that for both the version used is 1.9.1. For the first case it is obvious because it was the argument to the method, but for the second case it is not the same as the one used as the argument. As it is not installed is the closest compatible one installed.
-
-
-#### EngineInfo.defineCompatibleDLEngine(String engine, String version, boolean cpu, boolean gpu, String jarsDirectory )
-
-Method that creates an instance of the `EngineInfo` class. The arguments define a unique engine from the available installed ones. If the engine defined does not exist or has not been installed the method will return `null`. For more information about how to know which engines exist and which are installed please [click here](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-(organization)).
-
-* engine: the Deep Learning framework tha wants to be used. Currently JDLL supports `torchscript` for Pytorch models, `onnx` or `tensorflow_saved_model_bundle` for Tensorflow models.
-* version: the version of the DL framework that wants to be loaded. Several Deep Learning framework versions can be installed at the same time and this field helps selecting the most adecuate one load the wanted version and avoid errors. The safest version to load a model with is the one that was used for training it.
-* cpu (optional): whether the Deep Learning engine wanted has to support CPU inference or not. Normally, all the engines supported by JDLL can be used to run inference on the CPU, without needing a GPU.
-* gpu (optional): whether the Deep Learning engine wanted has to support GPU inference or not. If there is a GPU available, selecting an engine that can run on GPU improves the speed of the model execution.
-* jarsDirectory (optional): directory where all the engines are installed. By default is set to a folder named `engines` in the directory from where the software is being run. However, if there are engines installed in other locations, the engines directory can be changed.
 
 
 
