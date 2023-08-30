@@ -160,10 +160,14 @@ Supports GPU: false
 
 
 ####  EngineInfo.defineCompatibleDLEngine(String engine, String version, String jarsDirectory)
-Method that creates an instance of the `EngineInfo` class. The arguments define a unique engine from the available installed ones. If the engine defined does not exist or has not been installed the method will return `null`. For more information about how to know which engines exist and which are installed please [click here](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-(organization)).
+Method that creates an instance of the `EngineInfo` class. Unlike with (`EngineInfo.defineDLEngine(...)`)[https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-I-(EngineInfo)#engineinfodefinedlenginestring-engine-string-version-boolean-cpu-boolean-gpu-string-jarsdirectory], if the DL framework defined by the `engine` and `version` arguments provided is not installed, this method will look among the installed engines for one that is compatible instead of returning `null`. A compatible engine is defined as an engine of the same DL framework with the same major version. For example Pytorch 1.13.1 and Pytorch 1.9.0 are compatible, but Pytorch 1.13.1 and Pytorch 2.0.0 are not. 
+
+
+This definition of version compatiblity is from JDLL, not from the individual Deep Learning frameworks and might not be accurate in some cases. The farther the versions the less likely to actually be compatible two engines are. For example, Pytorch 1.13.1 is more probable to be compatible with 1.12.0 than with 1.5.0. Also note that DL frameworks are more likely to be backwards-compatible than forward-compatible, thus using the latest version available is a good way to maximize the possibilities to run a model smoothly.
+
 
 * engine: the Deep Learning framework tha wants to be used. Currently JDLL supports `torchscript` for Pytorch models, `onnx` or `tensorflow_saved_model_bundle` for Tensorflow models.
-* version: the version of the DL framework that wants to be loaded. Several Deep Learning framework versions can be installed at the same time and this field helps selecting the most adecuate one load the wanted version and avoid errors. The safest version to load a model with is the one that was used for training it.
+* version: the version of the DL framework that wants to be loaded. Several Deep Learning framework versions can be installed at the same time and this field helps selecting the most adecuate one load the wanted version and avoid errors. The safest version to load a model with is the one that was used for training it. If the selected version is not installed, the method will look for a compatible alternative among the installed engines of the same framework and return the `EngineInfo` instance of it if it is found.
 * jarsDirectory (optional): directory where all the engines are installed. By default is set to a folder named `engines` in the directory from where the software is being run. However, if there are engines installed in other locations, the engines directory can be changed.
 
 
