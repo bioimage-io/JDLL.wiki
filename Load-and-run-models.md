@@ -12,7 +12,7 @@ The first step to load a model is to know the Deep Learning framework required t
 
 The `EngineInfo` class encapsulates the essential details required to ensure that a model is loaded with its corresponding engine. It encompasses the following information:
 
-* Engine. the Deep Learning framework tha wants to be used. Currently JDLL supports `torchscript` for Pytorch models, `onnx` or `tensorflow_saved_model_bundle` for Tensorflow models.
+* Engine. The Deep Learning framework tha wants to be used. Currently JDLL supports `torchscript` for Pytorch models, `onnx` or `tensorflow_saved_model_bundle` for Tensorflow models.
 
 * Engine version. The version of the DL framework that wants to be loaded. Several Deep Learning framework versions can be installed at the same time and this field helps selecting the most adecuate one load the wanted version and avoid errors. The safest version to load a model with is the one that was used for training it.
 
@@ -31,13 +31,15 @@ The `EngineInfo` class encapsulates the essential details required to ensure tha
 ## Static methods
 The main use of the static methods of the `EngineInfo` class is to create an instance of the object.
 
-#### `EngineInfo.defineDLEngine(String engine, String version, boolean cpu, boolean gpu, String enginesDir)`
+#### `EngineInfo.defineDLEngine(String engine, String version, boolean cpu, boolean gpu, String jarsDirectory)`
 
-* engine
-* version
-* cpu (optional)
-* gpu (optional)
-* enginesDir (optional)
+Method that creates an instance of the `EngineInfo` class. The arguments define a unique engine from the available installed ones. If the engine defined does not exist or has not been installed the method will return `null`. For more information about how to know which engines exist and which are installed please [click here](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-(organization)).
+
+* engine: the Deep Learning framework tha wants to be used. Currently JDLL supports `torchscript` for Pytorch models, `onnx` or `tensorflow_saved_model_bundle` for Tensorflow models.
+* version: the version of the DL framework that wants to be loaded. Several Deep Learning framework versions can be installed at the same time and this field helps selecting the most adecuate one load the wanted version and avoid errors. The safest version to load a model with is the one that was used for training it.
+* cpu (optional): whether the Deep Learning engine wanted has to support CPU inference or not. Normally, all the engines supported by JDLL can be used to run inference on the CPU, without needing a GPU.
+* gpu (optional): whether the Deep Learning engine wanted has to support GPU inference or not. If there is a GPU available, selecting an engine that can run on GPU improves the speed of the model execution.
+* jarsDirectory (optional): directory where all the engines are installed. By default is set to a folder named `engines` in the directory from where the software is being run. However, if there are engines installed in other locations, the engines directory can be changed.
 
 ####  
 
