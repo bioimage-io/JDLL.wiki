@@ -387,7 +387,7 @@ Installed is valid: false
 ```
 
 
-#### EngineInfo.getLoadedVersions(String framework, String version)
+#### `EngineInfo.getLoadedVersions(String framework, String version)`
 
 For the framework and version selected returns `null` if no compatible version has already been loaded in the process or a String corresponding to the compatible engine version that was previously loaded.
 
@@ -399,6 +399,25 @@ It is usually not possible to load different versions of the same DL framework o
 
 
 
+## Non-static methods
+
+#### `getFramework()`
+Get the framework name of the specific `EngineInfo` instance.
+
+#### `getVersion()`
+Get the version of the framework for the engine defined by the specific `EngineInfo` instance.
+
+#### `getJavaVersion()`
+Get the Java version of the framework for the engine defined by the specific `EngineInfo` instance. The Java version might differ from the version of the framework in Python.
+
+#### `isGPU()`
+Whether the engine defined by the specific `EngineInfo` instance supports GPU or not.
+
+#### `isCPU()`
+Whether the engine defined by the specific `EngineInfo` instance supports CPU or not.
+
+#### `getDeepLearningVersionJarsDirectory()`
+For the `EngineInfo` instance, return its directory of installed engines. The directory where it went to look for the engines.
 
 
 
