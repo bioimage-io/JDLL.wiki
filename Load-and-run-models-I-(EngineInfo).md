@@ -68,7 +68,50 @@ EngineInfo engineInfo = EngineInfo.defineDLEngine(engine, version, cpu, gpu, eng
 boolean isValid = engineInfo != null;
 System.out.println(isValid);
 ```
-Output: true
+Output
+```
+true
+```
+
+Now try to reference to a non installed engine:
+
+```
+// Define the information for the wanted engine
+// Note that in order to specify the `pytorch` engine both the `pytorch` and `torchscript` can be used,
+// for tensorflow both `tensorflow` and `tensorflow_saved_model_bundle` work too.
+String engine = "torchscript";
+// The version 1.13.1 of Pytorch is supported by JDLL but it is not installed
+String version = "1.13.1";
+boolean cpu = true;
+boolean gpu = true;
+String enginesDir = "C:\\Users\\carlos\\icy\\engines";
+EngineInfo engineInfo = EngineInfo.defineDLEngine(engine, version, cpu, gpu, enginesDir);
+boolean isValid = engineInfo != null;
+System.out.println(isValid);
+```
+Output
+```
+false
+```
+
+Or a non existing engine:
+
+```
+// Define the information for the wanted engine
+// The engine 'super_good_and_fast_dl' does not exist
+String engine = "super_good_and_fast_dl";
+String version = "1.9.1";
+boolean cpu = true;
+boolean gpu = true;
+String enginesDir = "C:\\Users\\carlos\\icy\\engines";
+EngineInfo engineInfo = EngineInfo.defineDLEngine(engine, version, cpu, gpu, enginesDir);
+boolean isValid = engineInfo != null;
+System.out.println(isValid);
+```
+Output
+```
+false
+```
 
 
 
