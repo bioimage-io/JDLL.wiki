@@ -41,6 +41,37 @@ Method that creates an instance of the `EngineInfo` class. The arguments define 
 * gpu (optional): whether the Deep Learning engine wanted has to support GPU inference or not. If there is a GPU available, selecting an engine that can run on GPU improves the speed of the model execution.
 * jarsDirectory (optional): directory where all the engines are installed. By default is set to a folder named `engines` in the directory from where the software is being run. However, if there are engines installed in other locations, the engines directory can be changed.
 
+If the method is called without the `cpu` an `gpu` arguments, it will first look for installed engines that support both, then that support only CPU, if no engine exists or is installed that supports CPU it will look for one supporting GPU and if it is not installed or does not exist it will return `null`.
+
+For the following example, it is assumed that the installation directory is the one in the image above. Looking at the picture, the engines installed are:
+- Pytorch 1.4.0 for CPU and GPU
+- Pytorch 1.5.0 for CPU and GPU
+- Pytorch 1.6.0 for CPU and GPU
+- Pytorch 1.7.0 for CPU and GPU
+- Pytorch 1.7.1 for CPU and GPU
+- Pytorch 1.8.1 for CPU and GPU
+- Pytorch 1.9.1 for CPU and GPU
+- Pytorch 1.11.0 for CPU and GPU
+- Tensorflow 1.12.0 for CPU
+- Pytorch 1.15.0 for CPU
+
+```
+// Define the information for the wanted engine
+// Note that in order to specify the `pytorch` engine both the `pytorch` and `torchscript` can be used,
+// for tensorflow both `tensorflow` and `tensorflow_saved_model_bundle` work too.
+String engine = "torchscript";
+String version = "1.9.1";
+boolean cpu = true;
+boolean gpu = true;
+String enginesDir = "C:\\Users\\carlos\\icy\\engines";
+EngineInfo engineInfo = EngineInfo.defineDLEngine(engine, version, cpu, gpu, enginesDir);
+boolean isValid = engineInfo != null;
+System.out.println(isValid);
+```
+Output: true
+
+
+
 ####  
 
 # io.bioimage.modelrunner.model.Model
