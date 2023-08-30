@@ -18,12 +18,13 @@ The `EngineInfo` class encapsulates the essential details required for model loa
 
 * GPU. Whether the Deep Learning engine wanted has to support GPU inference or not. If there is a GPU available, selecting an engine that can run on GPU improves the speed of the model execution.
 
-
+* Engines directory (optional). Directory where all the engines are installed. By default is set to a folder named `engines` in the directory from where the software is being run. However, if there are engines installed in other locations, the engines directory can be changed.
 
 * Path to the model folder in order to define which model is going to be loaded. The model folder is the folder that contains the .pth/.pt file in the case of Pytorch/Torchscript, the folder that contains the .onnx file for Onnx models and the folder that contains the `variables` folder and .pb file for Tensorflow.
 
 
-
+![Image Alt Text](https://github.com/bioimage-io/JDLL/blob/main/wiki/engines_folders.png)
+<sup>[1](#footnote1)</sup>
 
 # Loading a model
 
@@ -124,3 +125,7 @@ model.runModel(inputTensors, outputTensors);
 Please click [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#load-bioimageio-models) to more information about how to load Bioiamge.io models more easily.
 
 **Note that making inference with Bioimage.io models requires the same steps as with standard models.** There is no easier way to do it as with loading.
+
+
+
+<a name="footnote1">1</a>: Engines directory
