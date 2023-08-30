@@ -53,7 +53,7 @@ For the following example, it is assumed that the installation directory is the 
 - Pytorch 1.9.1 for CPU and GPU
 - Pytorch 1.11.0 for CPU and GPU
 - Tensorflow 1.12.0 for CPU
-- Pytorch 1.15.0 for CPU
+- Tensorflow 1.15.0 for CPU
 
 ```
 // Define the information for the wanted engine
@@ -113,7 +113,46 @@ Output
 false
 ```
 
+If the gpu and `cpu` and `gpu` arguments are not provided:
+ 
+For Pytorch, the engine selected will support both GPU and CPU as the installed one does.
+```
+// Define the information for the wanted engine
+// Note that in order to specify the `pytorch` engine both the `pytorch` and `torchscript` can be used,
+// for tensorflow both `tensorflow` and `tensorflow_saved_model_bundle` work too.
+String engine = "torchscript";
+String version = "1.9.1";
 
+String enginesDir = "C:\\Users\\carlos\\icy\\engines";
+EngineInfo engineInfo = EngineInfo.defineDLEngine(engine, version, enginesDir);
+boolean isValid = engineInfo != null;
+System.out.println("Supports CPU: " + engineInfo.isCPU());
+System.out.println("Supports GPU: " + engineInfo.isGPU());
+```
+Output
+```
+Supports CPU: true
+Supports GPU: true
+```
+
+For Tensorflow, the engine selected will support both only CPU as the installed one does. If there was another Tensorflow 1.15.0 installed that supported both CPU and GPU, that would have been the one instanced by the `EngineInfo` object.
+```
+// Define the information for the wanted engine
+// Note that in order to specify the `pytorch` engine both the `pytorch` and `torchscript` can be used,
+// for tensorflow both `tensorflow` and `tensorflow_saved_model_bundle` work too.
+String engine = "tensorflow_saved_model_bundle";
+String version = "1.15.0";
+
+String enginesDir = "C:\\Users\\carlos\\icy\\engines";
+EngineInfo engineInfo = EngineInfo.defineDLEngine(engine, version, enginesDir);
+System.out.println("Supports CPU: " + engineInfo.isCPU());
+System.out.println("Supports GPU: " + engineInfo.isGPU());
+```
+Output
+```
+Supports CPU: true
+Supports GPU: false
+```
 
 ####  
 
