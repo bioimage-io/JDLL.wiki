@@ -102,9 +102,22 @@ The safest option is always to load the exact engine defined for the model. Howe
 
 * bmzModelFolder: path to the folder containing the Bioimage.io model. The Bioimage.io model folder is the directory that hosts the rdf.yaml file and the files that contain the DL model (.pth/.pt file in the case of Pytorch/Torchscript, .onnx file for Onnx models and the `variables` folder and .pb file for Tensorflow).
 
-* enginesFolder: directory where all the engines are installed. In the image below the argument would be "C:\\Users\\carlos\\icy\\engines":
+* enginesFolder: directory where all the engines are installed. In the image below the argument would be `"C:\\Users\\carlos\\icy\\engines"`:
 
 ![Image Alt Text](https://github.com/bioimage-io/JDLL/blob/main/wiki/engines_folders.png)
+
+Example of loading a Bioimage.io model. The model used for this example can be found [here](https://bioimage.io/#/?id=10.5281%2Fzenodo.5874741).
+The `rdf.yaml` file of the model requires Pytorch 1.13.1 to load it. The `enginesDir` of the example is represented by the image above. As it can be seen, Pytorch 1.13.1 is not installed, howeverthere is a compatible Pytorch (Pytorch 1.9.1) which will be able to load the model. Note that the this is not the best practice as Pytorch 1.9.1 is older and several subversions away from 1.13.1. Even though it might work, it is always advisable to have the **latest versions of each DL framework installed**.
+```
+String bmzModelFolder = "C:\\Users\\carlos\\icy\\models\\Neuron Segmentation in EM (Membrane Prediction)";
+String enginesDir = "C:\\Users\\carlos\\icy\\engines";
+
+Model model = Model.createBioimageioModel(bmzModelFolder, enginesDir);
+
+model.load()
+```
+
+Now, an example where the model will not be created as there is no engine compatible. The example uses the [placid-llama](https://bioimage.io/#/?tags=placid-llama&id=10.5281%2Fzenodo.7261974) model from the Bioimage.io.
 
 #### `Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)`
 
