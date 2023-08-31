@@ -96,7 +96,15 @@ model.load()
 #### `Model.createBioimageioModel(String bmzModelFolder, String enginesFolder)`
 Creates a `Model` instance for a Bioimage.io model. This method does not need the previous creation of an `EngineInfo` object because all the information needed to load the model is contained in the `rdf.yaml` file required by the Bioimage.io model format.
 
-For this method, the engine associated to the model is not required to be exactly the same as the one defined in the `rdf.yaml` file. It just needs to be [compatible](https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions). As long as the engine is from the same DL framework and shares the major version the model will be created correctly. If it is required to use the exact same engine defined in the `rdf.yaml` file, use the method `Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)`.
+For this method, the engine associated to the model is not required to be exactly the same as the one defined in the `rdf.yaml` file. It just needs to be [compatible](https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions). As long as the engine is from the same DL framework and shares the major version the model will be created correctly. If it is required to use the exact same engine defined in the `rdf.yaml` file, use the method [`Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)`](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-II-(Model)#modelcreatebioimageiomodelwithexactweigthsstring-bmzmodelfolder-string-enginesfolder).
+
+The safest option is always to load the exact engine defined for the model. However, DL frameworks put a lot of effort in backwards compatiblity, thus using a close version will be ok in the majority of the cases. In addition, loading every model with its exact engine implies having all the engines installed.
+
+* bmzModelFolder: path to the folder containing the Bioimage.io model. The Bioimage.io model folder is the directory that hosts the rdf.yaml file and the files that contain the DL model (.pth/.pt file in the case of Pytorch/Torchscript, .onnx file for Onnx models and the `variables` folder and .pb file for Tensorflow).
+
+* enginesFolder: directory where all the engines are installed. Example in the picture below:
+
+![Image Alt Text](https://github.com/bioimage-io/JDLL/blob/main/wiki/engines_folders.png)
 
 #### `Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)`
 
