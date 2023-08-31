@@ -45,7 +45,7 @@ For more information about the compatibility between CUDA and each DL framework:
 
 After selecting the CUDA version, a compatible CuDNN with CUDA has to be installed too. Further information about CuDNN version compatibility according to the NVIDIA hardware and CUDA versions: https://docs.nvidia.com/deeplearning/cudnn/support-matrix/index.html#abstract
 
-# JDLL engine
+## JDLL engines
 
 Not all the JDLL engines support GPU. Only the engines that recisely specify that they support GPU will be able to load a model and make inference using it.
 
@@ -166,16 +166,15 @@ With these steps, you can install as many CUDA versions as needed.
 # Common problems
 ## GPU connection for PyTorch models.
 
-Having other CUDA versions installed might be a source of conflict. In Windows, if a non-compatible version is installed, the plugin will fail to load the model. [This is a known bug](https://github.com/awslabs/djl/discussions/126). 
+Having incompatible CUDA versions installed might be a source of conflict. In Windows, if a non-compatible version is installed, the plugin will fail to load the model. [This is a known bug](https://github.com/awslabs/djl/discussions/126). For example, if Pytorch 1.13.1 is being used and CUDA 6.0 is installed, JDLL will not be able to load a model. If there is a CUDA version installed, JDLL is not able to fall back to CPU mode if that CUDA version does not work with the Pytorch version.
 
-If you experience this error and DeepImageJ can not execute the PyTorch model:
+If you experience this error:
 - Remove `CUDA_PATH` (if exists) from your system environment variables.
 - Make sure that your PATH does not include any directory or file with the words `Nvidia` or `CUDA`.
   - Go to `Edit the system environment variables` or `Edit environment variables for your account`.
   - Click on `Environment variables`.
   - Check the `Path` and `CUDA_PATH` variables (note that Windows is not case sensitive so they might be written as `PATH` or `path`).
 
-Deep Java Library already supports GPU and CPU computation, so there is no need to update the Java dependency. 
 
 # Limitations
 - Due to a [known bug](https://github.com/tensorflow/tensorflow/issues/37289 and https://github.com/tensorflow/tensorflow/issues/19731), Tensorflow does not free the GPU memory when a model is closed, but when the whole process is terminated. The process will not disappear from the GPU until ImageJ1/ImageJ2/Fiji is closed. In order to avoid possible fails derived from this fact, DeepImageJ also checks how many ImageJ processes are open. Thus if `nvidia-smi` shows that the GPU is being used by a process related to ImageJ before and after loading the model (the `nvidia-smi` output does not change), but there is only one ImageJ1/ImageJ2/Fiji process running on the computer, the plugin will understand that it is indeed using the GPU.
