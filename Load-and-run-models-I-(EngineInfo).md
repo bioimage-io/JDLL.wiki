@@ -24,7 +24,8 @@ The `EngineInfo` class encapsulates the essential details required to ensure tha
 
 * Engines directory (optional). Directory where all the engines are installed. By default is set to a folder named `engines` in the directory from where the software is being run. However, if there are engines installed in other locations, the engines directory can be changed.
 
-* Path to the model folder in order to define which model is going to be loaded. The model folder is the folder that contains the .pth/.pt file in the case of Pytorch/Torchscript, the folder that contains the .onnx file for Onnx models and the folder that contains the `variables` folder and .pb file for Tensorflow.
+
+**ALL THE DL FRAMEWORKS AND VERSIONS SUPPORTED BY JDLL ARE DEFINED IN THE [VERSIONS JSON FILE](https://github.com/bioimage-io/JDLL/blob/main/src/main/resources/availableDLVersions.json).**
 
 
 ![Image Alt Text](https://github.com/bioimage-io/JDLL/blob/main/wiki/engines_folders.png)
