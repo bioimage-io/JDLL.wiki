@@ -34,6 +34,21 @@ Method that creaes a JDLL DL model that can be loaded and run.
 
 Below there is a complete example on how to create a `Model`. The example includes the instantiation of the `EngineInfo` object.
 ```
+// First instantiate the EngineInfo object witht the framework name, the version
+// and the engines directory
+String framework = "torchscript";
+String enginesDir = "C:\\Users\\carlos\\icy\\engines";
+String version = "1.9.0";
+EngineInfo engineInfo = EngineInfo.defineCompatibleDLEngineCPU(framework, version, enginesDir);
+
+// Now define the model
+String modelFolder = "C:\\Users\\carlos\\icy\\models\\pytorch_model";
+String modelSource = "C:\\Users\\carlos\\icy\\models\\pytorch_model\\torchscript-weights.pt";
+
+Model model = Model.createDeepLearningModel(modelFolder, modelSource, engineInfo);
+
+// The model can now be loaded into memory
+model.load()
 ```
 
 #### `Model.createBioimageioModelWithExactWeigths( String modelFolder, String modelSource, EngineInfo engineInfo )`
