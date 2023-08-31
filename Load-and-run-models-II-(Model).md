@@ -2,13 +2,23 @@ Running a model in JDLL is intended to be simple and generic. The library deals 
 
 **Loading** refers to the action of bringing a DL model into computer memory to perform the predictions and **running the model/making inference** is the actual event of making the predictions. Both loading and running the model are time consuming tasks, however once a model has been loaded the model can be run without having to load it again until it is unloaded from memory or another model is loaded.
 
-This page is going to provides a step by step guide on how to load and run a Deep Learning model once the DL engine needed have already been defined in by an `EngineInfo` instance. Unless the model to be loaded is in the [Bioimage.io](https://bioimage.io/#/) format, every model requires an `EngineInfo` instance, so if loading the model of interest needs it and you are not familiar with it, please read first [the Wiki page dedicated to it](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-I-(EngineInfo)). In order to get more information about running a model please click [here](https://github.com/bioimage-io/JDLL/wiki/Running-models).
+This page is going to provides a step by step guide on how to load and run a Deep Learning model. First note that in order to load a model the DL engine needed has to already been defined by an `EngineInfo` instance. Unless the model to be loaded is in the [Bioimage.io](https://bioimage.io/#/) format, every model requires an `EngineInfo` instance, so if loading the model of interest needs it and you are not familiar with it, please read first [the Wiki page dedicated to it](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-I-(EngineInfo)). In order to get more information about running a model please click [here](https://github.com/bioimage-io/JDLL/wiki/Running-models).
 
 
 # `io.bioimage.modelrunner.model.Model`
 
 ## General description
 Once the engine to load the model has been defined by an `EngineInfo` instance the only missing step is to provide the loacation of the model.
+
+The location of the model is used to create an instance of a `Model` object, which can be then used to `load` and `run` it.
+
+The instantiation of a `Model` object requires:
+
+* Path to the model folder. The model folder is the folder that contains the files that define the model of interest. The files vary from one framework to another. The model folder is the folder that contains the .pth/.pt file in the case of Pytorch/Torchscript, the folder that contains the .onnx file for Onnx models and the folder that contains the `variables` folder and .pb file for Tensorflow.
+
+* Path to the model source file. This field is not necessary for Tensorflow models at the moment. It is the path to the exact file that contains the model. In the case of Pytorch is the path to the .pt/.pth file and for Onnx, the path to the .onnx file.
+
+* `EngineInfo` instance. An instance of the `EngineInfo` class that contains the information of a DL framework that can be used to run the DL model. The DL framework needs to be compatible with the model. For more information about the `EngineInfo` class, [click here](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-I-(EngineInfo)).
 
 ## Static methods
 
