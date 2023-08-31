@@ -19,6 +19,8 @@ Class that contains a collection of methods to get information about the already
 #### `List<DeepLearningVersion> InstalledEngines.getAll(String enginesPath)`
 Method that returns a list of all the DL engines installed on the wanted directory. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
 
+The method returns all the engines installed, even if they are not supported by the operating system or the Java version. To return only the engines installed completely compatible use [`InstalledEngines.getDownloadedForOS(String enginesPath)`]().
+
 * enginesPath: directory where the engines are installed.
 
 Below there is an example using the method. The engine installation for the example is the one depicted in the image above:
@@ -35,4 +37,54 @@ Output:
 ```
 pytorch
 1.4.0
+```
+
+
+
+
+#### `List<DeepLearningVersion> InstalledEngines.getDownloadedForOS(String enginesPath)`
+Method that returns a list of all the DL engines installed on the wanted directory. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
+
+* enginesPath: directory where the engines are installed.
+
+Below there is an example using the method. The engine installation for the example is the one depicted in the image above:
+
+```
+String enginesPath = "C:\\Users\\carlos\icy\\engines";
+List<DeepLearningVersions> installedVersions = InstalledEngines.getAll(enginesPath);
+
+System.out.println(installedVersions.get(0).getFramework());
+System.out.println(installedVersions.get(0).getVersion());
+```
+
+Output:
+```
+pytorch
+1.4.0
+```
+
+
+
+
+#### `List<DeepLearningVersion> InstalledEngines.getDownloadedForFramework(String enginesPath, String framework)`
+Method that returns a list of all the DL engines installed on the wanted directory for a specific DL framework. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
+
+* enginesPath: directory where the engines are installed.
+* framework: DL framework for which the engines want to be retrieved
+
+Below there is an example using the method. The engine installation for the example is the one depicted in the image above:
+
+```
+String enginesPath = "C:\\Users\\carlos\icy\\engines";
+String framework = "tensorflow";
+List<DeepLearningVersions> installedVersions = InstalledEngines.getDownloadedForFramework(enginesPath, framework);
+
+System.out.println(installedVersions.get(0).getFramework());
+System.out.println(installedVersions.get(0).getVersion());
+```
+
+Output:
+```
+tensorflow
+1.12.0
 ```
