@@ -1,31 +1,42 @@
+# Introduction
+
+Graphics Processing Units (GPUs) play a crucial role in enhancing the speed and efficiency of neural network calculations. They excel due to their ability to simultaneously manage multiple calculations, making them especially well-matched for tasks involving extensive matrix operations, which are fundamental to neural network processes. In order to harness the benefits GPUs offer to Deep Learning, it's important for JDLL to support GPU utilization. While JDLL functions on a CPU without any configuration, using it with a GPU requires additional setup. The specific steps depend on the deep learning framework you intend to use. For instance, to utilize Pytorch 2.0.0 with a GPU, follow [the provided instructions for Pytorch 2.0.0 GPU integration](https://pytorch.org/get-started/locally/). It's worth noting that these instructions vary across different frameworks and versions.
+
+This page provides information about how to enable GPU computation with JDLL for the different DL frameworks.
+
 # Requirements for the connection with a GPU
 The Java libraries used by DeepImageJ can connect with an installed GPU using [CUDA]. Therefore, the connection can be made as long as the required version of CUDA and CUDnn drivers is installed. 
 
-The version is determined by the Java libraries used to load the models: Deep Java Library (PyTorch) and TensorFlow Java API. 
+The needed version of CUDA depends on the DL framework wanted and its version. **NOTE THAT MACOS SYSTEMS DO NOT SUPPORT GPU COMPUTATION. HOWEVER, NEWER M1-M2 MACOS COMPUTERS PROVIDE HIGH SPEED AND EFFICIENT COMPUTATION, CLOSE TO CONSUMER GPUS, THANKS TO THEIR NEW CHIP ARCHITECTURE (ARM64).**
 
-| Operating system | Supports TensorFlow | Supports PyTorch | Supports GPU connection | GPU computing capability | 
-| --- | --- | --- | --- | --- |
-| Windows | Yes | Yes | Yes | 3.5 |
-| Linux | Yes | Yes | Yes | 6 |
-| iOS (Mac) | Yes | Yes | No* |  |
-
-*The TensorFlow java library for GPU is not supported in iOS (Mac) operating systems.
 
 | Deep Learning library | CUDA versions |
 | --- | --- |
+| TensorFlow 2.10.1 (GPU) | 10.0 |
+| TensorFlow 2.7.1 (GPU) | 10.0 |
+| TensorFlow 2.7.0 (GPU) | 10.0 |
+| TensorFlow 2.4.1 (GPU) | 10.0 |
+| TensorFlow 2.3.1 (GPU) | 10.0 |
 | TensorFlow 1.15 (GPU) | 10.0 |
 | TensorFlow 1.14 (GPU) | 10.0 |
 | TensorFlow 1.13.1 (GPU) | 10.0 |
 | TensorFlow 1.12 (GPU) | 9.0 |
-| PyTorch until 1.10.0 | 10.2 / 11.3 |
-| PyTorch until 1.9.1 | 10.2 / 11.1 |
-| PyTorch until 1.9.0 | 10.2 / 11.1 |
-| PyTorch until 1.8.1 | 10.2 / 11.1 |
-| PyTorch until 1.7.1 | 10.1 / 10.2 / 11.0 |
-| PyTorch until 1.7.0 | 10.1 / 10.2 / 11.0 |
-| PyTorch until 1.6.0 | 10.1 / 10.2 |
-| PyTorch until 1.5.0 | 9.2 / 10.1 / 10.2 |
-| PyTorch until 1.4.0 | 9.2 / 10.1 |
+| PyTorch 2.0.0 | 10.2 / 11.3 |
+| PyTorch 1.13.1 | 10.2 / 11.3 |
+| PyTorch 1.13.0 | 10.2 / 11.3 |
+| PyTorch 1.12.1 | 10.2 / 11.3 |
+| PyTorch 1.11.0 | 10.2 / 11.3 |
+| PyTorch 1.10.0 | 10.2 / 11.3 |
+| PyTorch 1.9.1 | 10.2 / 11.1 |
+| PyTorch 1.9.0 | 10.2 / 11.1 |
+| PyTorch 1.8.1 | 10.2 / 11.1 |
+| PyTorch 1.7.1 | 10.1 / 10.2 / 11.0 |
+| Onnx opset 18 (1.13.1) ||
+| Onnx opset 17 (1.12.1) ||
+| Onnx opset 16 (1.11.0) ||
+| Onnx opset 15 (1.10.0) ||
+| Onnx opset 14 (1.9.0) ||
+| Onnx opset 13 (1.8.1) ||
 
 After selecting the CUDA version, a compatible CuDNN with CUDA has to be installed too. Further information about CuDNN version compatibility according to the NVIDIA hardware and CUDA versions: https://docs.nvidia.com/deeplearning/cudnn/support-matrix/index.html#abstract
 
