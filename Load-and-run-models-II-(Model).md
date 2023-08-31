@@ -190,3 +190,14 @@ IOException: Please install the engines defined by the model weights. The model 
 ```
 
 
+## Non-static methods (Loading a model, running a model and closing the model)
+
+#### `model.load()`
+
+Once the `Model` instance has been created for the wanted model, this method moves the model from storage to memory in order be able to use it to make inference and predictions. Once it has been loaded it can be used several times to make inference as long as it is not closed.
+
+#### `model.runModel( List< Tensor < ? > > inTensors, List< Tensor < ? > > outTensors )`
+
+
+#### `model.closeModel()`
+
