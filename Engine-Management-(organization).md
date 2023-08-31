@@ -19,7 +19,7 @@ Class that contains a collection of methods to get information about the already
 #### `List<DeepLearningVersion> InstalledEngines.getAll(String enginesPath)`
 Method that returns a list of all the DL engines installed on the wanted directory. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
 
-The method returns all the engines installed, even if they are not supported by the operating system or the Java version. To return only the engines installed completely compatible use [`InstalledEngines.getDownloadedForOS(String enginesPath)`]().
+The method returns all the engines installed, even if they are not supported by the operating system or the Java version. To return only the engines installed completely compatible use [`InstalledEngines.getDownloadedForOS(String enginesPath)`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-(organization)#listdeeplearningversion-installedenginesgetdownloadedforosstring-enginespath).
 
 * enginesPath: directory where the engines are installed.
 
