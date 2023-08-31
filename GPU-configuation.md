@@ -21,11 +21,11 @@ The needed version of CUDA depends on the DL framework wanted and its version. *
 | TensorFlow 1.14 | 10.0 |
 | TensorFlow 1.13.1 | 10.0 |
 | TensorFlow 1.12 | 9.0 |
-| PyTorch 2.0.0 | 10.2 / 11.3 |
-| PyTorch 1.13.1 | 10.2 / 11.3 |
-| PyTorch 1.13.0 | 10.2 / 11.3 |
-| PyTorch 1.12.1 | 10.2 / 11.3 |
-| PyTorch 1.11.0 | 10.2 / 11.3 |
+| PyTorch 2.0.0 | 11.8 |
+| PyTorch 1.13.1 | 11.7 |
+| PyTorch 1.13.0 | 11.7 |
+| PyTorch 1.12.1 | 11.6 |
+| PyTorch 1.11.0 | 11.3 |
 | PyTorch 1.10.0 | 10.2 / 11.3 |
 | PyTorch 1.9.1 | 10.2 / 11.1 |
 | PyTorch 1.9.0 | 10.2 / 11.1 |
