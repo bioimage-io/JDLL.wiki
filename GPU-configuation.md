@@ -12,15 +12,15 @@ The needed version of CUDA depends on the DL framework wanted and its version. *
 
 | Deep Learning library | CUDA versions |
 | --- | --- |
-| TensorFlow 2.10.1 (GPU) | 10.0 |
-| TensorFlow 2.7.1 (GPU) | 10.0 |
-| TensorFlow 2.7.0 (GPU) | 10.0 |
-| TensorFlow 2.4.1 (GPU) | 10.0 |
-| TensorFlow 2.3.1 (GPU) | 10.0 |
-| TensorFlow 1.15 (GPU) | 10.0 |
-| TensorFlow 1.14 (GPU) | 10.0 |
-| TensorFlow 1.13.1 (GPU) | 10.0 |
-| TensorFlow 1.12 (GPU) | 9.0 |
+| TensorFlow 2.10.1 | 11.2 |
+| TensorFlow 2.7.1 | 11.2 |
+| TensorFlow 2.7.0 | 11.2 |
+| TensorFlow 2.4.1 | 11.0 |
+| TensorFlow 2.3.1 | 10.1 |
+| TensorFlow 1.15  10.0 |
+| TensorFlow 1.14 | 10.0 |
+| TensorFlow 1.13.1 | 10.0 |
+| TensorFlow 1.12 | 9.0 |
 | PyTorch 2.0.0 | 10.2 / 11.3 |
 | PyTorch 1.13.1 | 10.2 / 11.3 |
 | PyTorch 1.13.0 | 10.2 / 11.3 |
@@ -31,12 +31,17 @@ The needed version of CUDA depends on the DL framework wanted and its version. *
 | PyTorch 1.9.0 | 10.2 / 11.1 |
 | PyTorch 1.8.1 | 10.2 / 11.1 |
 | PyTorch 1.7.1 | 10.1 / 10.2 / 11.0 |
-| Onnx opset 18 (1.13.1) ||
-| Onnx opset 17 (1.12.1) ||
-| Onnx opset 16 (1.11.0) ||
-| Onnx opset 15 (1.10.0) ||
-| Onnx opset 14 (1.9.0) ||
-| Onnx opset 13 (1.8.1) ||
+| Onnx opset 18 (1.13.1) | 11.6 |
+| Onnx opset 17 (1.12.1) | 11.4 |
+| Onnx opset 16 (1.11.0) | 11.4 |
+| Onnx opset 15 (1.10.0) | 11.4 |
+| Onnx opset 14 (1.9.0) | 11.4 |
+| Onnx opset 13 (1.8.1) | 11.0.3 |
+
+For more information about the compatibility between CUDA and each DL framework:
+ * Onnx: https://onnxruntime.ai/docs/execution-providers/CUDA-ExecutionProvider.html
+ * Tensorflow: https://www.tensorflow.org/install/source?hl=es-419#gpu
+ * Pytorch: https://pytorch.org/get-started/locally/
 
 After selecting the CUDA version, a compatible CuDNN with CUDA has to be installed too. Further information about CuDNN version compatibility according to the NVIDIA hardware and CUDA versions: https://docs.nvidia.com/deeplearning/cudnn/support-matrix/index.html#abstract
 
