@@ -43,7 +43,7 @@ pytorch
 
 
 #### `List<DeepLearningVersion> InstalledEngines.getDownloadedForOS(String enginesPath)`
-Method that returns a list of all the DL engines installed on the wanted directory. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
+Method that returns a list of all the DL engines installed on the wanted directory for the OS and Java version used. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
 
 * enginesPath: directory where the engines are installed.
 
@@ -87,4 +87,53 @@ Output:
 ```
 tensorflow
 1.12.0
+```
+
+#### `List<String> InstalledEngines.getDownloadedPythonVersionsForFramework(String enginesPath, String framework)`
+Method that returns a list of the versions installed for the engine of teh corresponding framework. The output is a `List` of `String`.
+
+* enginesPath: directory where the engines are installed.
+* framework: DL framework for which the engines want to be retrieved
+
+Below there is an example using the method. The engine installation for the example is the one depicted in the image above:
+
+```
+String enginesPath = "C:\\Users\\carlos\icy\\engines";
+String framework = "tensorflow";
+List<String> installedVersions = InstalledEngines.getDownloadedPythonVersionsForFramework(enginesPath, framework);
+
+System.out.println(installedVersions);
+```
+
+Output:
+```
+[1.12.0, 1.15.0]
+```
+
+#### `boolean InstalledEngines.checkFrameworkVersionInstalled(String framework, String version, String enginesDir)`
+Method that searches if a DL engine from the wanted DL framework and version has been installed or not and returns `true` if it has or `false` otherwise.
+
+* framework: DL framework of interest
+* version: version of the DL framework of interest
+* enginesDir: directory where the engines are installed.
+
+Below there is an example using the method. The engine installation for the example is the one depicted in the image above:
+
+```
+String enginesPath = "C:\\Users\\carlos\icy\\engines";
+String framework = "tensorflow";
+String version = "1.15.0";
+boolean installed = InstalledEngines.checkFrameworkVersionInstalled(framework, version, enginesPath);
+
+String notInstalledVersion = "2.0.0";
+boolean notInstalled = InstalledEngines.checkFrameworkVersionInstalled(framework, notInstalledVersion, enginesPath);
+
+System.out.println(installed);
+System.out.println(notInstalled);
+```
+
+Output:
+```
+true
+false
 ```
