@@ -93,15 +93,12 @@ model.load()
 
 
 
+#### `Model.createBioimageioModel(String bmzModelFolder, String enginesFolder)`
+Creates a `Model` instance for a Bioimage.io model. This method does not need the previous creation of an `EngineInfo` object because all the information needed to load the model is contained in the `rdf.yaml` file required by the Bioimage.io model format.
 
+For this method, the engine associated to the model is not required to be exactly the same as the one defined in the `rdf.yaml` file. It just needs to be [compatible](https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions). As long as the engine is from the same DL framework and shares the major version the model will be created correctly. If it is required to use the exact same engine defined in the `rdf.yaml` file, use the method `Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)`.
 
-
-
-
-
-#### `Model.createBioimageioModelWithExactWeigths( String modelFolder, String modelSource, EngineInfo engineInfo )`
-
-#### `Model.createDeepLearningModel( String modelFolder, String modelSource, EngineInfo engineInfo )`
+#### `Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)`
 
 #### `Model.createDeepLearningModel( String modelFolder, String modelSource, EngineInfo engineInfo )`
 
