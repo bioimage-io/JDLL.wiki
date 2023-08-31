@@ -97,3 +97,16 @@ JDLL uses [Deep Java Library](https://djl.ai/) as the backend to run Pytorch 1 m
 To run Pytorch 1 models with JDLL go to https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022 download the wanted redistributables and install them.
 
 ![](https://github.com/bioimage-io/JDLL/blob/a81103d5dc9697e4670009bd54010b8bd4d46ab1/wiki/vs_redist_snapshot.png)
+
+# Loading Pytorch models with CUDA installed
+
+## GPU connection for PyTorch models.
+
+Having incompatible CUDA versions installed might be a source of conflict. In Windows, if a non-compatible version is installed, the plugin will fail to load the model. [This is a known bug](https://github.com/awslabs/djl/discussions/126). For example, if Pytorch 1.13.1 is being used and CUDA 6.0 is installed, JDLL will not be able to load a model. If there is a CUDA version installed, JDLL is not able to fall back to CPU mode if that CUDA version does not work with the Pytorch version.
+
+If you experience this error:
+- Remove `CUDA_PATH` (if exists) from your system environment variables.
+- Make sure that your PATH does not include any directory or file with the words `Nvidia` or `CUDA`.
+  - Go to `Edit the system environment variables` or `Edit environment variables for your account`.
+  - Click on `Environment variables`.
+  - Check the `Path` and `CUDA_PATH` variables (note that Windows is not case sensitive so they might be written as `PATH` or `path`).
