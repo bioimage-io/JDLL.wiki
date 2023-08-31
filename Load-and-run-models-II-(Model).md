@@ -4,10 +4,21 @@ Running a model in JDLL is intended to be simple and generic. The library deals 
 
 This page is going to provides a step by step guide on how to load a Deep Learning model once the DL engine needed have already been defined in by an `EngineInfo` instance. Unless the model to be loaded is in the [Bioimage.io](https://bioimage.io/#/) format, every model requires an `EngineInfo` instance, so if loading the model of interest needs it and you are not familiar with it, please read first [the Wiki page dedicated to it](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-I-(EngineInfo)). In order to get more information about running a model please click [here](https://github.com/bioimage-io/JDLL/wiki/Running-models).
 
-# Introduction
 
-# io.bioimage.modelrunner.model.Model
+# `io.bioimage.modelrunner.model.Model`
 
 ## General description
+Once the engine to load the model has been defined by an `EngineInfo` instance the only missing step is to provide the loacation of the model.
 
-## Methods
+## Static methods
+
+#### `Model.createDeepLearningModel( String modelFolder, String modelSource, EngineInfo engineInfo )`
+
+#### `Model.createBioimageioModelWithExactWeigths( String modelFolder, String modelSource, EngineInfo engineInfo )`
+
+#### `Model.createDeepLearningModel( String modelFolder, String modelSource, EngineInfo engineInfo )`
+
+#### `Model.createDeepLearningModel( String modelFolder, String modelSource, EngineInfo engineInfo )`
+
+#### `Model.createDeepLearningModel( String modelFolder, String modelSource, EngineInfo engineInfo )`
+
