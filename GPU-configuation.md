@@ -45,6 +45,15 @@ For more information about the compatibility between CUDA and each DL framework:
 
 After selecting the CUDA version, a compatible CuDNN with CUDA has to be installed too. Further information about CuDNN version compatibility according to the NVIDIA hardware and CUDA versions: https://docs.nvidia.com/deeplearning/cudnn/support-matrix/index.html#abstract
 
+# JDLL engine
+
+Not all the JDLL engines support GPU. Only the engines that recisely specify that they support GPU will be able to load a model and make inference using it.
+
+The engines that support GPU explicitly indicate `gpu: true` in the [engines json file](https://github.com/bioimage-io/JDLL/blob/c619552ca1f33eb2571b765bbaa74660bd891a1e/src/main/resources/availableDLVersions.json#L766). When installing locally, if an engine supports GPU acceleration, the folder name housing it must include the **GPU** tag.. In the example below it can be observed how all the installed Pytorch engines support GPU, but none of the Tensorflow ones do:
+
+![Image Alt Text](https://github.com/bioimage-io/JDLL/blob/main/wiki/engines_folders.png)
+
+*Installed Pytorch engines support GPU (it says it on their name), whereas the installed Tensorflow engines do not (the name only specifies GPU).*
 
 
 # CUDA installation
