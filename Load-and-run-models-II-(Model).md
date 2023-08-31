@@ -118,7 +118,7 @@ The safest option is always to load the exact engine defined for the model. Howe
 ![Image Alt Text](https://github.com/bioimage-io/JDLL/blob/main/wiki/engines_folders.png)
 
 Example of loading a Bioimage.io model. The model used for this example can be found [here](https://bioimage.io/#/?id=10.5281%2Fzenodo.5874741).
-The `rdf.yaml` file of the model requires Pytorch 1.13.1 to load it. The `enginesDir` of the example is represented by the image above. As it can be seen, Pytorch 1.13.1 is not installed, howeverthere is a compatible Pytorch (Pytorch 1.9.1) which will be able to load the model. Note that the this is not the best practice as Pytorch 1.9.1 is older and several subversions away from 1.13.1. Even though it might work, it is always advisable to have the **latest versions of each DL framework installed**.
+The `rdf.yaml` file of the model requires Pytorch 1.13.1 to load it. The `enginesDir` of the example is represented by the image above. As it can be seen, Pytorch 1.13.1 is not installed, however, there is a compatible Pytorch (Pytorch 1.9.1) which will be able to load the model. Note that the this is not the best practice as Pytorch 1.9.1 is older and several subversions away from 1.13.1. Even though it might work, it is always advisable to have the **latest versions of each DL framework installed**.
 ```
 String bmzModelFolder = "C:\\Users\\carlos\\icy\\models\\Neuron Segmentation in EM (Membrane Prediction)";
 String enginesDir = "C:\\Users\\carlos\\icy\\engines";
@@ -148,8 +148,45 @@ IOException: Please install a compatible engine with the model weights. To be co
 ```
 
 #### `Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)`
+Similar to [`Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)`](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-II-(Model)#modelcreatebioimageiomodelstring-bmzmodelfolder-string-enginesfolder), this method creates a `Model` instance from a Bioimage.io model without needing to instantiate an `EngineInfo` object to define the needed engine to load the model.
 
-#### `Model.createDeepLearningModel( String modelFolder, String modelSource, EngineInfo engineInfo )`
+The only difference is that this method will only load the model with an engine that has been defined in its `rdf.yaml` file. If none of the exact engines (same DL framework, same version) are installed, the method will throw an exception. Thus, if the exact engine is not installed or if a [previous engine that blocks loading the new engine](https://github.com/bioimage-io/JDLL/wiki/Potential-errors#loading-two-engine-versions-in-the-same-session) has previously been loaded, and error will occur.
 
-#### `Model.createDeepLearningModel( String modelFolder, String modelSource, EngineInfo engineInfo )`
+* bmzModelFolder: path to the folder containing the Bioimage.io model. The Bioimage.io model folder is the directory that hosts the rdf.yaml file and the files that contain the DL model (.pth/.pt file in the case of Pytorch/Torchscript, .onnx file for Onnx models and the `variables` folder and .pb file for Tensorflow).
+
+* enginesFolder: directory where all the engines are installed. In the image below the argument would be `"C:\\Users\\carlos\\icy\\engines"`:
+
+![Image Alt Text](https://github.com/bioimage-io/JDLL/blob/main/wiki/engines_folders.png)
+
+Example of loading a Bioimage.io model with exact weights. The model used for this example can be found [here](https://bioimage.io/#/?id=10.5281%2Fzenodo.5817052).
+The `rdf.yaml` file of the model requires Tensorflow 1.15 to load it. The `enginesDir` of the example is represented by the image above. As it can be seen, Tensorflow 1.15 is installed, so it should work.
+```
+String bmzModelFolder = "C:\\Users\\carlos\\icy\\models\\Neuron Segmentation in 2D EM (Membrane)";
+String enginesDir = "C:\\Users\\carlos\\icy\\engines";
+
+Model model = Model.createBioimageioModelWithExactWeigths(bmzModelFolder, enginesDir);
+
+model.load()
+System.out.println("Great success!");
+```
+
+Output:
+```
+Great success!
+```
+
+Example of not being able to load a Bioimage.io model because the exact weigths are not installed. The model used for this example can be found [here](https://bioimage.io/#/?id=10.5281%2Fzenodo.5874741).
+The `rdf.yaml` file of the model requires Pytorch 1.13.1 to load it. The `enginesDir` of the example is represented by the image above. As it can be seen, Pytorch 1.13.1 is not installed, thus trying to load this model with `Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, Sting enginesDir)` will throw an exception.
+```
+String bmzModelFolder = "C:\\Users\\carlos\\icy\\models\\Neuron Segmentation in EM (Membrane Prediction)";
+String enginesDir = "C:\\Users\\carlos\\icy\\engines";
+
+Model model = Model.createBioimageioModelWithExactWeigths(bmzModelFolder, enginesDir);
+```
+
+Output:
+```
+IOException: Please install the engines defined by the model weights. The model weights are: torchscript 1.13.1
+```
+
 
