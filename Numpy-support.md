@@ -28,3 +28,8 @@ Class enables conversion of Numpy arrays saved as `.npy` files into ImgLib2 imag
 Convert a Numpy array stored in the `.npy` file defined by the `path` argument into an ImgLib2 `RandomAccessibleInterval`.
 
 * path: path to the `.npy` file of interest.
+
+```
+String npyFile = "example.npy";
+RandomAccessibleInterval img =  DecodeNumpy.retrieveImgLib2FromNpy(npyFile);
+```
