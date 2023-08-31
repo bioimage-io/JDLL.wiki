@@ -176,10 +176,14 @@ If you experience this error:
   - Check the `Path` and `CUDA_PATH` variables (note that Windows is not case sensitive so they might be written as `PATH` or `path`).
 
 
-# Limitations
-- Due to a [known bug](https://github.com/tensorflow/tensorflow/issues/37289 and https://github.com/tensorflow/tensorflow/issues/19731), Tensorflow does not free the GPU memory when a model is closed, but when the whole process is terminated. The process will not disappear from the GPU until ImageJ1/ImageJ2/Fiji is closed. In order to avoid possible fails derived from this fact, DeepImageJ also checks how many ImageJ processes are open. Thus if `nvidia-smi` shows that the GPU is being used by a process related to ImageJ before and after loading the model (the `nvidia-smi` output does not change), but there is only one ImageJ1/ImageJ2/Fiji process running on the computer, the plugin will understand that it is indeed using the GPU.
+# How to know the GPU is being used
+Unfortunately, JDLL does not provide any tool to confirm whether a model has been loaded on the GPU or if the inference is being performed with it.
 
-Furthermore, loading a process in the GPU does not mean that the model inference is going to be executed on the GPU. There are at least two cases for this:
+The best way to know whether the GU is being used is to use the `nvidia-smi` command on the terminal. For more information, [click here](https://developer.nvidia.com/nvidia-system-management-interface).
+
+It is important to use this command because sometimes, it is tricky to know whethet the GPU is being used or not.
+
+Furthermore, loading a model on the GPU does not mean that the model inference is going to be executed on the GPU. There are at least two cases for this:
 - If the CUDnn libraries have not been correctly installed or there is a missing environment variable, the model will be loaded and executed in the GPU but its execution will not be enhanced.
 - If the compute capability is lower than required, the process will be shown in the `nvidia-smi` command as loaded but it will fall back to CPU. The latter can be checked by running `nvidia-smi` during model inference and checking that the GPU is using memory.
 
