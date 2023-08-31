@@ -30,7 +30,7 @@ Method that creaes a JDLL DL model that can be loaded and run.
 * modelFolder: path to the  directory housing the files containing the desired DL model. The model folder is the folder that contains the .pth/.pt file in the case of Pytorch/Torchscript, the folder that contains the .onnx file for Onnx models and the folder that contains the `variables` folder and .pb file for Tensorflow.
 * modelSource: path to the file that contains the DL model. Not relevant for Tensorflow. In the case of Pytorch is the path to the .pt/.pth file and for Onnx, the path to the .onnx file.
 
-*engineInfo: instance of the `EngineInfo` class that contains the information about the engine that is going to be used to load and run the model. The engine needs to be compatible with the model. For more info about `EngineInfo` [click here](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-I-(EngineInfo)).
+* engineInfo: instance of the `EngineInfo` class that contains the information about the engine that is going to be used to load and run the model. The engine needs to be compatible with the model. For more info about `EngineInfo` [click here](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-I-(EngineInfo)).
 
 Below there is a complete example on how to create a `Model`. The example includes the instantiation of the `EngineInfo` object.
 ```
@@ -50,6 +50,54 @@ Model model = Model.createDeepLearningModel(modelFolder, modelSource, engineInfo
 // The model can now be loaded into memory
 model.load()
 ```
+
+
+
+
+
+#### `Model.createDeepLearningModel( String modelFolder, String modelSource, EngineInfo engineInfo, ClassLoader classloader)`
+
+Almost the same method as [`Model.createDeepLearningModel( String modelFolder, String modelSource, EngineInfo engineInfo)`](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-II-(Model)#modelcreatedeeplearningmodel-string-modelfolder-string-modelsource-engineinfo-engineinfo-). Th only difference is that this method can choose the parent `ClassLoader` for engine. JDLL creates a separate `ChildFirst-ParentLast CustomClassLoader` for each of the engines loaded to avoid conflicts between them. In order to have access to the classes of the main `ClassLoader` the `ChildFirst-ParentLast CustomClassLoader`  needs a parent. If no `classloader` argument is provided the parent `ClassLoader` will be the `Thread's context ClassLoader` (`Thread.currentThread().getContextClassLoader()`).
+
+The `classloader` argument is usually not needed, but for some softwares such as [Icy](https://icy.bioimageanalysis.org/), that have a custom management of ClassLoaders it is necessary.
+
+
+* modelFolder: path to the  directory housing the files containing the desired DL model. The model folder is the folder that contains the .pth/.pt file in the case of Pytorch/Torchscript, the folder that contains the .onnx file for Onnx models and the folder that contains the `variables` folder and .pb file for Tensorflow.
+* modelSource: path to the file that contains the DL model. Not relevant for Tensorflow. In the case of Pytorch is the path to the .pt/.pth file and for Onnx, the path to the .onnx file.
+
+* engineInfo: instance of the `EngineInfo` class that contains the information about the engine that is going to be used to load and run the model. The engine needs to be compatible with the model. For more info about `EngineInfo` [click here](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-I-(EngineInfo)).
+
+* classloader: `ClassLoader` that needs to be used as the parent ClassLoader to load the wanted engine. It is usually the `ClassLoader` where the ImgLib2 class has been loaded.
+
+Below there is a complete example on how to create a `Model`. The example includes the instantiation of the `EngineInfo` object.
+```
+// First instantiate the EngineInfo object witht the framework name, the version
+// and the engines directory
+String framework = "torchscript";
+String enginesDir = "C:\\Users\\carlos\\icy\\engines";
+String version = "1.9.0";
+EngineInfo engineInfo = EngineInfo.defineCompatibleDLEngineCPU(framework, version, enginesDir);
+
+// Now define the model
+String modelFolder = "C:\\Users\\carlos\\icy\\models\\pytorch_model";
+String modelSource = "C:\\Users\\carlos\\icy\\models\\pytorch_model\\torchscript-weights.pt";
+
+Model model = Model.createDeepLearningModel(modelFolder, modelSource, engineInfo, Thread.currentThread().getContextClassLoader());
+
+// The model can now be loaded into memory
+model.load()
+```
+
+
+
+
+
+
+
+
+
+
+
 
 #### `Model.createBioimageioModelWithExactWeigths( String modelFolder, String modelSource, EngineInfo engineInfo )`
 
