@@ -198,6 +198,14 @@ Once the `Model` instance has been created for the wanted model, this method mov
 
 #### `model.runModel( List< Tensor < ? > > inTensors, List< Tensor < ? > > outTensors )`
 
+Once the model has been loaded, it can be used to run inference on JDLL tensors. If the model has been closed (unloaded) this method cannot be used.
+For more information about ow to create JDLL tensors, [click here](https://github.com/bioimage-io/JDLL/wiki/Create-JDLL-tensors).
+
+* inTensors: list of input tensors.
+* outTensors: list of output tensors, they can be empty or not.
+
 
 #### `model.closeModel()`
+
+Unload the model from the memory and free the resources allocated by it. Once it has been closed, the model needs to be loaded again to be used.
 
