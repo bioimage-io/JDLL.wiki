@@ -30,6 +30,6 @@ Convert a Numpy array stored in the `.npy` file defined by the `path` argument i
 * path: path to the `.npy` file of interest.
 
 ```
-String npyFile = "example.npy";
+String npyFile = "/path/to/example.npy";
 RandomAccessibleInterval img =  DecodeNumpy.retrieveImgLib2FromNpy(npyFile);
 ```
