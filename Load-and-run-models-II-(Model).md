@@ -102,7 +102,7 @@ The safest option is always to load the exact engine defined for the model. Howe
 
 * bmzModelFolder: path to the folder containing the Bioimage.io model. The Bioimage.io model folder is the directory that hosts the rdf.yaml file and the files that contain the DL model (.pth/.pt file in the case of Pytorch/Torchscript, .onnx file for Onnx models and the `variables` folder and .pb file for Tensorflow).
 
-* enginesFolder: directory where all the engines are installed. Example in the picture below:
+* enginesFolder: directory where all the engines are installed. In the image below the argument would be "C:\\Users\\carlos\\icy\\engines":
 
 ![Image Alt Text](https://github.com/bioimage-io/JDLL/blob/main/wiki/engines_folders.png)
 
