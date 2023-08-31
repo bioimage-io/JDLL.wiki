@@ -4,7 +4,7 @@ Running a model in JDLL is intended to be simple and generic. The library deals 
 
 This page is going to provide a step by step guide on how to load a Deep Learning model from scratch. In order to get more information about running a model please click [here](https://github.com/bioimage-io/JDLL/wiki/Running-models).
 
-# io.bioimage.modelrunner.engine.EngineInfo
+# `io.bioimage.modelrunner.engine.EngineInfo`
 
 ## General description
 
