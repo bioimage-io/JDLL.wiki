@@ -17,7 +17,7 @@ The needed version of CUDA depends on the DL framework wanted and its version. *
 | TensorFlow 2.7.0 | 11.2 |
 | TensorFlow 2.4.1 | 11.0 |
 | TensorFlow 2.3.1 | 10.1 |
-| TensorFlow 1.15  10.0 |
+| TensorFlow 1.15 | 10.0 |
 | TensorFlow 1.14 | 10.0 |
 | TensorFlow 1.13.1 | 10.0 |
 | TensorFlow 1.12 | 9.0 |
@@ -45,44 +45,7 @@ For more information about the compatibility between CUDA and each DL framework:
 
 After selecting the CUDA version, a compatible CuDNN with CUDA has to be installed too. Further information about CuDNN version compatibility according to the NVIDIA hardware and CUDA versions: https://docs.nvidia.com/deeplearning/cudnn/support-matrix/index.html#abstract
 
-## GPU connection for PyTorch models.
 
-Having other CUDA versions installed might be a source of conflict. In Windows, if a non-compatible version is installed, the plugin will fail to load the model. [This is a known bug](https://github.com/awslabs/djl/discussions/126). 
-
-If you experience this error and DeepImageJ can not execute the PyTorch model:
-- Remove `CUDA_PATH` (if exists) from your system environment variables.
-- Make sure that your PATH does not include any directory or file with the words `Nvidia` or `CUDA`.
-  - Go to `Edit the system environment variables` or `Edit environment variables for your account`.
-  - Click on `Environment variables`.
-  - Check the `Path` and `CUDA_PATH` variables (note that Windows is not case sensitive so they might be written as `PATH` or `path`).
-
-Deep Java Library already supports GPU and CPU computation, so there is no need to update the Java dependency. 
-
-## GPU connection for TensorFlow models.
-
-* TensorFlow 1.12: CUDA 9.0 and corresponding CUDnn and drivers. 
-* TensorFlow 1.15: CUDA 10.0 and corresponding CUDnn and drivers.
-
-Further information about [Tensorflow-CUDA and Pytorch-CUDA correspondences](https://www.tensorflow.org/install/source#tested_build_configurations).
-
-### Update TensorFlow version to support GPU processing
-In ImageJ1, the installation of Tensorflow-GPU versions has to be done manually:
-
-- Delete the `libtensorflow-X.X.X.jar` and  `libtensorflow_jni-X.X.X.jar` (where `X.X.X` is the version number) from the `jars` folder inside ImageJ directory. **Make sure that there are no other TensorFlow dependencies in ImageJ folders.**
-- Go to https://mvnrepository.com/artifact/org.tensorflow/libtensorflow and select the Tensorflow version that you require.
-- Go to https://mvnrepository.com/artifact/org.tensorflow/libtensorflow_jni_gpu and select the .jar executable from the same version selected in the previous step.
-- Copy both .jar executables into the same folder where the previous .jars were located (`jars`)
-
-In ImageJ2 or Fiji, the version update can be done automatically with the TensorFlow version manager. In ImageJ2/Fiji installation:
-- Go to `Edit>Options>Tensorflow` and select the required Tensorflow-GPU version.
-
-   ![](https://github.com/deepimagej/deepimagej-plugin/raw/master/wiki/tf-manager.png)
-
-- Restart ImageJ/Fiji and the installation of the selected GPU version will be finished.
-
-Further information can be found at:
-- https://github.com/CSBDeep/CSBDeep_website/wiki/CSBDeep-in-Fiji-%E2%80%93-Installation
-- https://github.com/tensorflow/tensorflow/issues/16660
 
 # CUDA installation
 ## CUDA and GPU requirements
@@ -191,23 +154,21 @@ To have CUDA accelerated Deep Neural Networks, the installation of another packa
 With these steps, you can install as many CUDA versions as needed.
 
 
-# DeepImageJ GPU management (experimental)
+# Common problems
+## GPU connection for PyTorch models.
 
-Tensoflow Java does not provide a way to know if the model is being used by a GPU. The most common way used to know if your program is being used by the GPU is calling the command
-```
-nvidia-smi
-``` 
-which informs about the works loaded in a GPU and the current usage of the GPU. 
+Having other CUDA versions installed might be a source of conflict. In Windows, if a non-compatible version is installed, the plugin will fail to load the model. [This is a known bug](https://github.com/awslabs/djl/discussions/126). 
 
-To ease the looking-out of GPU usage, DeepImageJ aims to inform the user whether it is connected to a GPU or not.
-It performs several checks for the GPU usage:
-- Check if there are environment variables in the system that corresponds to a CUDA installation.
-- Check that the CUDA version found is compatible with the Tensorflow or Pytorch version being used.
-- Call internally the command `nvidia-smi` immediately before and after loading the model. A new process should appear in the console output if the plugin is using the GPU. The console output should also inform that the new process corresponds to an instance of ImageJ.
+If you experience this error and DeepImageJ can not execute the PyTorch model:
+- Remove `CUDA_PATH` (if exists) from your system environment variables.
+- Make sure that your PATH does not include any directory or file with the words `Nvidia` or `CUDA`.
+  - Go to `Edit the system environment variables` or `Edit environment variables for your account`.
+  - Click on `Environment variables`.
+  - Check the `Path` and `CUDA_PATH` variables (note that Windows is not case sensitive so they might be written as `PATH` or `path`).
 
-On the other hand, for DJL Pytorch it is possible to know whether the model is loaded on the GPU or not, thus the information given by the plugin on this issue will be more reliable.
+Deep Java Library already supports GPU and CPU computation, so there is no need to update the Java dependency. 
 
-## Limitations
+# Limitations
 - Due to a [known bug](https://github.com/tensorflow/tensorflow/issues/37289 and https://github.com/tensorflow/tensorflow/issues/19731), Tensorflow does not free the GPU memory when a model is closed, but when the whole process is terminated. The process will not disappear from the GPU until ImageJ1/ImageJ2/Fiji is closed. In order to avoid possible fails derived from this fact, DeepImageJ also checks how many ImageJ processes are open. Thus if `nvidia-smi` shows that the GPU is being used by a process related to ImageJ before and after loading the model (the `nvidia-smi` output does not change), but there is only one ImageJ1/ImageJ2/Fiji process running on the computer, the plugin will understand that it is indeed using the GPU.
 
 Furthermore, loading a process in the GPU does not mean that the model inference is going to be executed on the GPU. There are at least two cases for this:
