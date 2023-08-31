@@ -20,6 +20,8 @@ The instantiation of a `Model` object requires:
 
 * `EngineInfo` instance. An instance of the `EngineInfo` class that contains the information of a DL framework that can be used to run the DL model. The DL framework needs to be compatible with the model. For more information about the `EngineInfo` class, [click here](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-I-(EngineInfo)).
 
+Regar that if the model of interest adheres to the [**Bioimage.io**](https://bioimage.io/#/) format (contains an [`rdf.yaml`](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#rdfyaml-file-in-jdll) in the model folder) creating a `Model` instance is much easier. No information about the source file or engine (no `EngineInfo` instance) is needed as all that information is expected to be in the `rdf.yaml` file. ***For Bioimage.io models the only argument needed is the model folder, which should contain the model files and `the rdf.yaml` file**.
+
 ## Static methods
 
 #### `Model.createDeepLearningModel( String modelFolder, String modelSource, EngineInfo engineInfo )`
