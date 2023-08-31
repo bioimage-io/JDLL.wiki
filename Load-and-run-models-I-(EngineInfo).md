@@ -25,6 +25,13 @@ The `EngineInfo` class encapsulates the essential details required to ensure tha
 * Engines directory (optional). Directory where all the engines are installed. By default is set to a folder named `engines` in the directory from where the software is being run. However, if there are engines installed in other locations, the engines directory can be changed.
 
 
+The framework Strings that can be used to create an `EngineInfo` instance are:
+- `torchscript` or `pytorch` for Pytorch
+- `tensorflow_saved_model_bundle` or `tensorflow` for Tensorflow
+- `onnx` for Onnx
+
+Note that 2 different tags are equivalent for Pytorch and Tensorflow, this is because one is `torchscript` and `tensorflow_saved_model_bundle` were adopted from the [Bioimage.io weight tags](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/weight_formats_spec_0_4.md) to make its integration in JDLL easier.
+
 **ALL THE DL FRAMEWORKS AND VERSIONS SUPPORTED BY JDLL ARE DEFINED IN THE [VERSIONS JSON FILE](https://github.com/bioimage-io/JDLL/blob/main/src/main/resources/availableDLVersions.json).**
 
 
