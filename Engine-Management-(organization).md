@@ -137,3 +137,14 @@ Output:
 true
 false
 ```
+
+
+#### `List<DeepLearningVersion> InstalledEngines.checkEngineWithArgsInstalled(String framework, String version, Boolean cpu, Boolean gpu, Boolean rosetta, Integer minJavaVersion, String enginesDir)`
+
+Method to find and engine among the ones installed by setting the wanted parameters.
+
+* framework: name of the DL framework, if `null` it will look for any DL framework
+* version: version of the DL framework of interest, if `null` it will look for any version
+* cpu: whether it supports CPU or not, if `null` it will look for both
+* gpu: whether it supports GPU or not, if `null` it will look for both
+* rosetta: special parameter for ARM64 chips........FILL HEREEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEe
