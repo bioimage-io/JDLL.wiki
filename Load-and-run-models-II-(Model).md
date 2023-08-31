@@ -20,11 +20,21 @@ The instantiation of a `Model` object requires:
 
 * `EngineInfo` instance. An instance of the `EngineInfo` class that contains the information of a DL framework that can be used to run the DL model. The DL framework needs to be compatible with the model. For more information about the `EngineInfo` class, [click here](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-I-(EngineInfo)).
 
-Regar that if the model of interest adheres to the [**Bioimage.io**](https://bioimage.io/#/) format (contains an [`rdf.yaml`](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#rdfyaml-file-in-jdll) in the model folder) creating a `Model` instance is much easier. No information about the source file or engine (no `EngineInfo` instance) is needed as all that information is expected to be in the `rdf.yaml` file. ***For Bioimage.io models the only argument needed is the model folder, which should contain the model files and `the rdf.yaml` file**.
+Regar that if the model of interest adheres to the [**Bioimage.io**](https://bioimage.io/#/) format (contains an [`rdf.yaml`](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#rdfyaml-file-in-jdll) in the model folder) creating a `Model` instance is much easier. No information about the source file or engine (no `EngineInfo` instance) is needed as all that information is expected to be in the `rdf.yaml` file. **For Bioimage.io models the only argument needed is the model folder, which should contain the model files and `the rdf.yaml` file**.
 
 ## Static methods
 
 #### `Model.createDeepLearningModel( String modelFolder, String modelSource, EngineInfo engineInfo )`
+
+Method that creaes a JDLL DL model that can be loaded and run. 
+* modelFolder: path to the  directory housing the files containing the desired DL model. The model folder is the folder that contains the .pth/.pt file in the case of Pytorch/Torchscript, the folder that contains the .onnx file for Onnx models and the folder that contains the `variables` folder and .pb file for Tensorflow.
+* modelSource: path to the file that contains the DL model. Not relevant for Tensorflow. In the case of Pytorch is the path to the .pt/.pth file and for Onnx, the path to the .onnx file.
+
+*engineInfo: instance of the `EngineInfo` class that contains the information about the engine that is going to be used to load and run the model. The engine needs to be compatible with the model. For more info about `EngineInfo` [click here](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-I-(EngineInfo)).
+
+Below there is a complete example on how to create a `Model`. The example includes the instantiation of the `EngineInfo` object.
+```
+```
 
 #### `Model.createBioimageioModelWithExactWeigths( String modelFolder, String modelSource, EngineInfo engineInfo )`
 
