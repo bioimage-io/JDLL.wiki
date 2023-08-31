@@ -49,6 +49,11 @@ Model model = Model.createDeepLearningModel(modelFolder, modelSource, engineInfo
 
 // The model can now be loaded into memory
 model.load()
+System.out.println("Great success!");
+```
+Output:
+```
+Great success!
 ```
 
 
@@ -86,6 +91,12 @@ Model model = Model.createDeepLearningModel(modelFolder, modelSource, engineInfo
 
 // The model can now be loaded into memory
 model.load()
+System.out.println("Great success!");
+```
+
+Output:
+```
+Great success!
 ```
 
 
@@ -115,9 +126,26 @@ String enginesDir = "C:\\Users\\carlos\\icy\\engines";
 Model model = Model.createBioimageioModel(bmzModelFolder, enginesDir);
 
 model.load()
+System.out.println("Great success!");
 ```
 
-Now, an example where the model will not be created as there is no engine compatible. The example uses the [placid-llama](https://bioimage.io/#/?tags=placid-llama&id=10.5281%2Fzenodo.7261974) model from the Bioimage.io.
+Output:
+```
+Great success!
+```
+
+Now, an example where the model will not be created and an exception will be thrown as there is no compatible engine with the model installed. The example uses the [`placid-llama`](https://bioimage.io/#/?tags=placid-llama&id=10.5281%2Fzenodo.7261974) model from the Bioimage.io. The selected model requires Tensorflow 2, and by the image above, there is no engine compatible with Tensorflow 2 installed, only Pytorch and Tensorflow 1, which is not compatible because of different major version.
+```
+String bmzModelFolder = "C:\\Users\\carlos\\icy\\models\\B. Sutilist bacteria segmentation - Widefield microscopy - 2D UNet";
+String enginesDir = "C:\\Users\\carlos\\icy\\engines";
+
+Model model = Model.createBioimageioModel(bmzModelFolder, enginesDir);
+```
+
+Output:
+```
+IOException: Please install a compatible engine with the model weights. To be compatible the engine has to be of the same framework and the major version needs to be the same. The model weights are: [tensorflow 2.11.0, keras 2.11.0]
+```
 
 #### `Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)`
 
