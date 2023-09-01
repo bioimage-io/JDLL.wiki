@@ -77,7 +77,7 @@ The output is a `List` of instances of [`DeepLearningVersion`](https://github.co
 Below there is an example using the method. First all the engines are retrieved, then they are filtered for a specific version, framework and GPU compatibility. At the end, it can be seen that only one engine is returned and that the engine is for the current OS.
 
 ```
-List<DeepLearningVersion> allVersions = AvailableEngines.getAll();
+List<DeepLearningVersion> allVersions = AvailableEngines.getForCurrentOS();
 List<DeepLearningVersion> versions = allVersions.stream.filter(v -> v.getFramework().equals("tensorflow") 
                                                                      & v.getVersion().equals("1.12.0")
                                                                      & v.getGPU() == false)
@@ -97,26 +97,26 @@ windows-x86_64
 
 #### `List<DeepLearningVersion> AvailableEngines.filterByFrameworkForOS(String framework)`
 
-Method that returns a list of all the DL engines that are supported by JDLL on the OS where the software is running.
+Method that returns a list of all the DL engines that are supported by JDLL on the OS where the software is running. This method also filter the engines that are not compatible with the Java version of the JVM. In addition, in the case the computer is using [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) the engines that do not support it are filtered too.
 
 The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
 
-* framework: name of the DL framework of interest. The list of possible frameworks can be found [here]().
+* framework: name of the DL framework of interest. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines).
 
 
-Below there is an example using the method. First all the engines are retrieved, then they are filtered for a specific version, framework and GPU compatibility. At the end, it can be seen that only one engine is returned and that the engine is for the current OS.
+Below there is an example using the method.
 
 ```
-List<DeepLearningVersion> allVersions = AvailableEngines.getAll();
-List<DeepLearningVersion> versions = allVersions.stream.filter(v -> v.getFramework().equals("tensorflow") 
-                                                                     & v.getVersion().equals("1.12.0")
-                                                                     & v.getGPU() == false)
-                                                        .collect(Collectors.toList());
-for (DeepLearningVersion vv : versions)
-   System.out.println(vv.getOS());
+String framework = "tensorflow";
+List<DeepLearningVersion> allVersions = AvailableEngines.filterByFrameworkForOS();
+
+System.out.println(allVersions .get(0).getFramework());
+System.out.println(allVersions.size());
 ```
 
-Output:
+Output (retrieve all the tensorflow engines for Windows):
 ```
-windows-x86_64
+tensorflow
+14
 ```
+
