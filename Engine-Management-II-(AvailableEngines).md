@@ -44,7 +44,7 @@ Method that returns a list of all the DL engines that are supported by JDLL. A p
 
 The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
 
-To return only the engines compatible with the OS where the software is runnnig use [`AvailableEngines.getForCurrentOS()`]().
+To return only the engines compatible with the OS where the software is runnnig use [`AvailableEngines.getForCurrentOS()`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-II-(AvailableEngines)#listdeeplearningversion-availableenginesgetforcurrentos).
 
 Below there is an example using the method. First all the engines are retrieved, then they are filtered for a specific version, framework and GPU compatibility. At the end, it can be seen how three engines for three different os are retrieved, while the actual DL engine is the same (Tensorflow 1.12.0 CPU).
 
@@ -69,9 +69,39 @@ macosx-x86_64
 
 #### `List<DeepLearningVersion> AvailableEngines.getForCurrentOS()`
 
+Method that returns a list of all the DL engines that are supported by JDLL on the OS where the software is running. This method also filter the engines that are not compatible with the Java version of the JVM. In addition, in the case the computer is using [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) the engines that do not support it are filtered too.
+
+The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
+
+
+Below there is an example using the method. First all the engines are retrieved, then they are filtered for a specific version, framework and GPU compatibility. At the end, it can be seen that only one engine is returned and that the engine is for the current OS.
+
+```
+List<DeepLearningVersion> allVersions = AvailableEngines.getAll();
+List<DeepLearningVersion> versions = allVersions.stream.filter(v -> v.getFramework().equals("tensorflow") 
+                                                                     & v.getVersion().equals("1.12.0")
+                                                                     & v.getGPU() == false)
+                                                        .collect(Collectors.toList());
+for (DeepLearningVersion vv : versions)
+   System.out.println(vv.getOS());
+```
+
+Output:
+```
+windows-x86_64
+```
+
+
+
+
+
+#### `List<DeepLearningVersion> AvailableEngines.filterByFrameworkForOS(String framework)`
+
 Method that returns a list of all the DL engines that are supported by JDLL on the OS where the software is running.
 
 The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
+
+* framework: name of the DL framework of interest. The list of possible frameworks can be found [here]().
 
 
 Below there is an example using the method. First all the engines are retrieved, then they are filtered for a specific version, framework and GPU compatibility. At the end, it can be seen that only one engine is returned and that the engine is for the current OS.
