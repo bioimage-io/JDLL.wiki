@@ -147,5 +147,31 @@ Method to find and engine among the ones installed by setting the wanted paramet
 * version: version of the DL framework of interest, if `null` it will look for any version
 * cpu: whether it supports CPU or not, if `null` it will look for both
 * gpu: whether it supports GPU or not, if `null` it will look for both
-* rosetta: special parameter for ARM64 chips. Java only has full support for ARM64 chips after from version 11 and onwards. If a computer with this chip tries to launch a Java program using Java 8 for example, a x86_64 chip will be simulated synthetically to avoid crashes. This translation process is called Rosetta (for more info [click here](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment)). For JDLL, some engines work with Rosetta and others do not. This method allows filtering engines that support Rosetta by setting `rosetta=true`. If the `rosetta=null` the paramter will be ignored and not used for filtering engines. However, not that this parameter at the moment is only useful for MacOS systems (M1 and M2 Macs) and a few Linux computers.
-* minJavaVersion: the minimum Java version an engine requires to run on. If a software is running on Java 17, it will be able to run every engine that has a minimum Java version of 17 or older. However, if the program uses Java 8, it will not be able to use engines that require a minimum Java version of 11 for example. If this argument is set to `null`, it will be ignored for filtering.
+* rosetta: special parameter for ARM64 chips. Java only has full support for ARM64 chips after from version 11 and onwards. If a computer with this chip tries to launch a Java program using Java 8 for example, a x86_64 chip will be simulated synthetically to avoid crashes. This translation process is called Rosetta (for more info [click here](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment)). For JDLL, some engines work with Rosetta and others do not. This method allows filtering engines that support Rosetta by setting `rosetta=true`. If the `rosetta=null` the paramter will be ignored and not used for filtering engines. However, not that this parameter at the moment is only useful for MacOS systems (M1 and M2 Macs) and a few Linux computers. Whether an engine is compatible with Rosetta or not can be seen in the [engines json file](https://github.com/bioimage-io/JDLL/blob/a3a2c77bd717bbbdb7079f50356875e7c27d6346/src/main/resources/availableDLVersions.json#L44).
+* minJavaVersion: the minimum Java version an engine requires to run on. If a software is running on Java 17, it will be able to run every engine that has a minimum Java version of 17 or older. However, if the program uses Java 8, it will not be able to use engines that require a minimum Java version of 11 for example. If this argument is set to `null`, it will be ignored for filtering. The minimum required Java version for an engine is describe with the field `java` in the [engines json file](https://github.com/bioimage-io/JDLL/blob/a3a2c77bd717bbbdb7079f50356875e7c27d6346/src/main/resources/availableDLVersions.json#L45).
+
+Below there are several examples on how the method works using the image above as the installation directory.
+
+In this example, all the engines that support both CPU and GPU computation are retrieved.
+
+```
+String enginesDir = "C:\\Users\\carlos\\icy\engines";
+Boolean cpu = true;
+Boolean gpu = true;
+
+// The rest of parameters are set to null because there is not interest in them
+String framework = null;
+String version = null;
+Boolean rosetta = null;
+Integer minJavaVersion = null;
+
+List<DeepLearningVersion> engines = InstalledEngines.checkEngineWithArgsInstalled(framework, version, cpu, gpu, rosetta, minJavaVersion, enginesDir);
+
+System.out.println(engines.size());
+System.out.println(engines.get(0).getFramework());
+```
+Output (looking at the example image above, only 8 engines out of 10 support CPU and GPU, and all of them are for pytorch):
+```
+8
+pytorch
+```
