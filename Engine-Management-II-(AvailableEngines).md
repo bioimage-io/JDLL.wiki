@@ -120,3 +120,61 @@ tensorflow
 14
 ```
 
+
+#### `boolean AvailableEngines.isEngineSupportedInOS(String framework, String version, Boolean cpu, Boolean gpu)`
+
+Method that finds whether the engine defined by the input arguments is supported in the OS where the software is running. The method also requires that the engine is compatible with the Java version of the system and with the Rosetta, if the computer is using it.
+
+The method [`AvailableEngines.getEnginesForOsByParams(String framework, String version, Boolean cpu, Boolean gpu)`]() is very similar to this one , but instead of returning whether the engine of interest exists or not, it returns a list with the engines that satisfy the conditions.
+
+* framework: name of the DL framework of interest. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines). If `framework=null`, the argument is ignored in the filtering process.
+* version: the version of the DL framework. If `version=null`, the argument is ignored in the filtering process.
+* cpu: whether the engine needs to support CPU or no. If `cpu=null`, the argument is ignored in the filtering process.
+* gpu: whether the engine needs to support GPU or no. If `gpu=null`, the argument is ignored in the filtering process.
+
+In the example below, all the arguments are set to `null`. It is equivalent to ask whether there is any engine supported in the system OS, with the JVM Java version and the Rosetta status. If the JVM Java version was 7 or lower, the result would have been `false`, because all the engines require at least Java 8.
+
+Note how `Boolean` and `Integer` are used instead of `boolean` and `int`, this happens because the first ones allow setting the values to `null`.
+```
+String framework = null;
+String version = null;
+Boolean cpu = null;
+Boolean gpu = null;
+boolean exist = AvailableEngines.isEngineSupportedInOS(framework, version, cpu, gpu);
+System.out.println(exist);
+```
+Output:
+```
+true
+```
+
+Another example to show the method can be used to see if a specific engine exists.
+```
+String framework = "tensorflow";
+String version = "1.13.0";
+Boolean cpu = true;
+Boolean gpu = true;
+boolean exist = AvailableEngines.isEngineSupportedInOS(framework, version, cpu, gpu);
+System.out.println(exist);
+```
+Output:
+```
+true
+```
+
+Or to see if there is GPU support for a certain DL framework. In this example we do not care about CPU support or the version.
+```
+String framework = "tensorflow";
+String version = null;
+Boolean cpu = null;
+Boolean gpu = true;
+boolean exist = AvailableEngines.isEngineSupportedInOS(framework, version, cpu, gpu);
+System.out.println(exist);
+```
+Output:
+```
+true
+```
+
+
+#### `AvailableEngines.getEnginesForOsByParams(String framework, String version, Boolean cpu, Boolean gpu)`
