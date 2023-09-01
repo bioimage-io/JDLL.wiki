@@ -266,6 +266,49 @@ Output (no engine satistisfies the criteria):
 0
 ```
 
+
+The next example shows teh behaviour of the minimum Java version argument. First try with a new Java version (17) when all the engines installed require a Java version of at least 8:
+```
+String enginesDir = "C:\\Users\\carlos\\icy\engines";
+Integer minJavaVersion = 17;
+
+// Everything else is set to null
+Boolean cpu = null;
+Boolean rosetta = null;
+String framework = null;
+String version = null;
+Boolean gpu = null;
+
+List<DeepLearningVersion> engines = InstalledEngines.checkEngineWithArgsInstalled(framework, version, cpu, gpu, rosetta, minJavaVersion, enginesDir);
+
+System.out.println(engines.size());
+```
+Output (all the engines are retrieved because 17 is higher than 8, all the engines will be able to run on a Java 17 system because they require at least 8):
+```
+10
+```
+
+However using an older Java version, 5:
+```
+String enginesDir = "C:\\Users\\carlos\\icy\engines";
+Integer minJavaVersion = 5;
+
+// Everything else is set to null
+Boolean cpu = null;
+Boolean rosetta = null;
+String framework = null;
+String version = null;
+Boolean gpu = null;
+
+List<DeepLearningVersion> engines = InstalledEngines.checkEngineWithArgsInstalled(framework, version, cpu, gpu, rosetta, minJavaVersion, enginesDir);
+
+System.out.println(engines.size());
+```
+Output (no engine is retrieved because all the engines require at least Java 8, thus Java 5 is insufficient):
+```
+0
+```
+
 #### `List<DeepLearningVersion> InstalledEngines.checkEngineWithArgsInstalledForOS(String framework, String version, Boolean cpu, Boolean gpu, String enginesDir)`
 
 Method similar to [`InstalledEngines.checkEngineWithArgsInstalled(String framework, String version, Boolean cpu, Boolean gpu, Boolean rosetta, Integer minJavaVersion, String enginesDir)`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-III-(InstalledEngines)#listdeeplearningversion-installedenginescheckenginewithargsinstalledstring-framework-string-version-boolean-cpu-boolean-gpu-boolean-rosetta-integer-minjavaversion-string-enginesdir). The difference is that this method has the arguments defining the system (`rosetta` and `minJavaVersion`) set automatically. They cannot be set to `null` or any other value, their value will be the value of the system that is running the software. Thus this method will be equivalent to the other when the values for the arguments `rosetta` and `minJavaVersion` align with the reality of the process. For example, in a process where Rosetta is being used and the Java version of the JVM is 8, `InstalledEngines.checkEngineWithArgsInstalledForOS(null, null, null, null, enginesDir)` and `InstalledEngines.checkEngineWithArgsInstalled(null, null, null, null, true, 8, enginesDir)` are equivalent.
@@ -275,3 +318,110 @@ Method similar to [`InstalledEngines.checkEngineWithArgsInstalled(String framewo
 * cpu: whether it supports CPU or not, if `null` it will look for both
 * gpu: whether it supports GPU or not, if `null` it will look for both
 * enginesDir: directory where the engines are installed
+
+
+
+Below there are several examples on how the method works using the image above as the installation directory.
+
+In this example, all the engines that support both CPU and GPU computation are retrieved. **Note how `Boolean` and `Integer` are used instead of `boolean` and `int`, this happens because the first ones allow setting the values to `null`.**
+
+```
+String enginesDir = "C:\\Users\\carlos\\icy\engines";
+Boolean cpu = true;
+Boolean gpu = true;
+
+// The rest of parameters are set to null because there is not interest in them
+String framework = null;
+String version = null;
+
+List<DeepLearningVersion> engines = InstalledEngines.checkEngineWithArgsInstalledForOS(framework, version, cpu, gpu, enginesDir);
+
+System.out.println(engines.size());
+System.out.println(engines.get(0).getFramework());
+```
+Output (looking at the example image above, only 8 engines out of 10 support CPU and GPU, and all of them are for pytorch):
+```
+8
+pytorch
+```
+
+If all the parameters are set to `null`, all the installed engines are retrieved:
+```
+String enginesDir = "C:\\Users\\carlos\\icy\engines";
+Boolean cpu = null;
+Boolean gpu = null;
+String framework = null;
+String version = null;
+
+List<DeepLearningVersion> engines = InstalledEngines.checkEngineWithArgsInstalledForOS(framework, version, cpu, gpu, enginesDir);
+
+System.out.println(engines.size());
+```
+Output (looking at the example image above, 10 engines are installed):
+```
+10
+```
+
+Now look for Tensorflow engines, no more constraints:
+```
+String enginesDir = "C:\\Users\\carlos\\icy\engines";
+// Note that the tag 'tensorflow_saved_model_bundled' would be equivalent
+String framework = "tensorflow";
+
+// Everything else is set to null
+Boolean cpu = null;
+Boolean gpu = null;
+String version = null;
+
+List<DeepLearningVersion> engines = InstalledEngines.checkEngineWithArgsInstalledForOS(framework, version, cpu, gpu, enginesDir);
+
+System.out.println(engines.size());
+System.out.println(engines.get(0).getFramework());
+```
+Output:
+```
+2
+tensorflow
+```
+
+Filter for Tensorflow version 1.15.0, no more constraints:
+```
+String enginesDir = "C:\\Users\\carlos\\icy\engines";
+// Note that the tag 'tensorflow_saved_model_bundled' would be equivalent
+String framework = "tensorflow";
+String version = 1.15.0;
+
+// Everything else is set to null
+Boolean cpu = null;
+Boolean gpu = null;
+
+List<DeepLearningVersion> engines = InstalledEngines.checkEngineWithArgsInstalledForOS(framework, version, cpu, gpu, enginesDir);
+
+System.out.println(engines.size());
+System.out.println(engines.get(0).getVersion());
+```
+Output:
+```
+1
+1.15.0
+```
+
+This example looks for a tensorfow 1.15.0 engine that supports GPU computation:
+```
+String enginesDir = "C:\\Users\\carlos\\icy\engines";
+// Note that the tag 'tensorflow_saved_model_bundled' would be equivalent
+String framework = "tensorflow";
+String version = 1.15.0;
+Boolean gpu = true;
+
+// Everything else is set to null
+Boolean cpu = null;
+
+List<DeepLearningVersion> engines = InstalledEngines.checkEngineWithArgsInstalledForOS(framework, version, cpu, gpu, enginesDir);
+
+System.out.println(engines.size());
+```
+Output (no engine satistisfies the criteria):
+```
+0
+```
