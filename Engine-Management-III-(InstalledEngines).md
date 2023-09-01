@@ -78,7 +78,7 @@ pytorch
 Method that returns a list of all the DL engines installed on the wanted directory for a specific DL framework for the OS and Java version used. In addition, in the case the computer is using [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) the engines that do not support it are filtered too. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
 
 * enginesPath: directory where the engines are installed.
-* framework: DL framework for which the engines want to be retrieved
+* framework: DL framework for which the engines want to be retrieved. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines).
 
 Below there is an example using the method. The engine installation for the example is the one depicted in the image above:
 
@@ -121,7 +121,7 @@ Output:
 #### `boolean InstalledEngines.checkFrameworkVersionInstalled(String framework, String version, String enginesDir)`
 Method that searches if a DL engine from the wanted DL framework and version has been installed or not and returns `true` if it has or `false` otherwise. note that this method only looks for engines compatible with the OS and Java version used. In addition, in the case the computer is using [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) the engines that do not support it are filtered too.
 
-* framework: DL framework of interest
+* framework: DL framework of interest. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines).
 * version: version of the DL framework of interest
 * enginesDir: directory where the engines are installed.
 
@@ -151,7 +151,7 @@ false
 
 Method to find and engine among the ones installed by setting the wanted parameters. The engines filtered are only the ones from the system OS (either Windows, Linux or MacOS).
 
-* framework: name of the DL framework, if `null` it will look for any DL framework
+* framework: name of the DL framework, if `null` it will look for any DL framework. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines).
 * version: version of the DL framework of interest, if `null` it will look for any version
 * cpu: whether it supports CPU or not, if `null` it will look for both
 * gpu: whether it supports GPU or not, if `null` it will look for both
@@ -321,7 +321,7 @@ Output (no engine is retrieved because all the engines require at least Java 8, 
 
 Method similar to [`InstalledEngines.checkEngineWithArgsInstalled(String framework, String version, Boolean cpu, Boolean gpu, Boolean rosetta, Integer minJavaVersion, String enginesDir)`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-III-(InstalledEngines)#listdeeplearningversion-installedenginescheckenginewithargsinstalledstring-framework-string-version-boolean-cpu-boolean-gpu-boolean-rosetta-integer-minjavaversion-string-enginesdir). The difference is that this method has the arguments defining the system (`rosetta` and `minJavaVersion`) set automatically. They cannot be set to `null` or any other value, their value will be the value of the system that is running the software. Thus this method will be equivalent to the other when the values for the arguments `rosetta` and `minJavaVersion` align with the reality of the process. For example, in a process where Rosetta is being used and the Java version of the JVM is 8, `InstalledEngines.checkEngineWithArgsInstalledForOS(null, null, null, null, enginesDir)` and `InstalledEngines.checkEngineWithArgsInstalled(null, null, null, null, true, 8, enginesDir)` are equivalent.
 
-* framework: name of the DL framework, if `null` it will look for any DL framework
+* framework: name of the DL framework, if `null` it will look for any DL framework. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines).
 * version: version of the DL framework of interest, if `null` it will look for any version
 * cpu: whether it supports CPU or not, if `null` it will look for both
 * gpu: whether it supports GPU or not, if `null` it will look for both
