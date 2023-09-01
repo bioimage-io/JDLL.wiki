@@ -6,6 +6,8 @@ Each model might need a different DL framework and version, thus for several mod
 
 These tools are separted in two classes, one helps understanding which engines have already been installed: `io.bioimage.modelrunner.versionmanagement.InstalledEngines` and the other one provides information about the engines that can be installed: `io.bioimage.modelrunner.versionmanagement.AvailableEngines`.
 
+In this page the class `io.bioimage.modelrunner.versionmanagement.InstalledEngines` to help users understand how they can retrieve information about the engines they have installed.
+
 # `io.bioimage.modelrunner.versionmanagement.InstalledEngines`
 
 ## General description
