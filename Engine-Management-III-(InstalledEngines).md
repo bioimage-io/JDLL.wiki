@@ -18,6 +18,8 @@ Class that contains a collection of methods to get information about the already
 
 *Example of locally installed engines*
 
+## Static methods
+
 #### `List<DeepLearningVersion> InstalledEngines.getAll(String enginesPath)`
 Method that returns a list of all the DL engines installed on the wanted directory. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
 
