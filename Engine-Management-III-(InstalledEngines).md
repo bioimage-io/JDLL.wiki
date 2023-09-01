@@ -152,7 +152,7 @@ Method to find and engine among the ones installed by setting the wanted paramet
 
 Below there are several examples on how the method works using the image above as the installation directory.
 
-In this example, all the engines that support both CPU and GPU computation are retrieved.
+In this example, all the engines that support both CPU and GPU computation are retrieved. **Note how `Boolean` and `Integer` are used instead of `boolean` and `int`, this happens because the first ones allow setting the values to `null`.**
 
 ```
 String enginesDir = "C:\\Users\\carlos\\icy\engines";
@@ -174,4 +174,93 @@ Output (looking at the example image above, only 8 engines out of 10 support CPU
 ```
 8
 pytorch
+```
+
+If all the parameters are set to `null`, all the installed engines are retrieved:
+```
+String enginesDir = "C:\\Users\\carlos\\icy\engines";
+Boolean cpu = null;
+Boolean gpu = null;
+String framework = null;
+String version = null;
+Boolean rosetta = null;
+Integer minJavaVersion = null;
+
+List<DeepLearningVersion> engines = InstalledEngines.checkEngineWithArgsInstalled(framework, version, cpu, gpu, rosetta, minJavaVersion, enginesDir);
+
+System.out.println(engines.size());
+```
+Output (looking at the example image above, 10 engines are installed):
+```
+10
+```
+
+Now look for Tensorflow engines, no more constraints:
+```
+String enginesDir = "C:\\Users\\carlos\\icy\engines";
+// Note that the tag 'tensorflow_saved_model_bundled' would be equivalent
+String framework = "tensorflow";
+
+// Everything else is set to null
+Boolean cpu = null;
+Boolean gpu = null;
+String version = null;
+Boolean rosetta = null;
+Integer minJavaVersion = null;
+
+List<DeepLearningVersion> engines = InstalledEngines.checkEngineWithArgsInstalled(framework, version, cpu, gpu, rosetta, minJavaVersion, enginesDir);
+
+System.out.println(engines.size());
+System.out.println(engines.get(0).getFramework());
+```
+Output:
+```
+2
+tensorflow
+```
+
+Filter for Tensorflow version 1.15.0, no more constraints:
+```
+String enginesDir = "C:\\Users\\carlos\\icy\engines";
+// Note that the tag 'tensorflow_saved_model_bundled' would be equivalent
+String framework = "tensorflow";
+String version = 1.15.0;
+
+// Everything else is set to null
+Boolean cpu = null;
+Boolean gpu = null;
+Boolean rosetta = null;
+Integer minJavaVersion = null;
+
+List<DeepLearningVersion> engines = InstalledEngines.checkEngineWithArgsInstalled(framework, version, cpu, gpu, rosetta, minJavaVersion, enginesDir);
+
+System.out.println(engines.size());
+System.out.println(engines.get(0).getVersion());
+```
+Output:
+```
+1
+1.15.0
+```
+
+This example looks for a tensorfow 1.15.0 engine that supports GPU computation:
+```
+String enginesDir = "C:\\Users\\carlos\\icy\engines";
+// Note that the tag 'tensorflow_saved_model_bundled' would be equivalent
+String framework = "tensorflow";
+String version = 1.15.0;
+Boolean gpu = true;
+
+// Everything else is set to null
+Boolean cpu = null;
+Boolean rosetta = null;
+Integer minJavaVersion = null;
+
+List<DeepLearningVersion> engines = InstalledEngines.checkEngineWithArgsInstalled(framework, version, cpu, gpu, rosetta, minJavaVersion, enginesDir);
+
+System.out.println(engines.size());
+```
+Output (no engine satistisfies the criteria):
+```
+0
 ```
