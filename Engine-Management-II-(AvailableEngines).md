@@ -19,5 +19,23 @@ All the information about the engines supported by JDLL can be found in the [eng
 The information of each of the engines can be instantiated as a `DeepLearningVersion` object to easily access each of its fields. This is better described in the JDLL Wiki page [Engine Management I (DeepLearningVersion)](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-I-(DeepLearningVersion)).
 
 
+## Constructor
+The `AvailableEngines` object can be instantiated by reading the [engines JSON file](https://github.com/bioimage-io/JDLL/blob/main/src/main/resources/availableDLVersions.json). The follwwing code snippet creates an `AvailableEngines` instance:
+```
+BufferedReader br = new BufferedReader(new InputStreamReader(
+                AvailableEngines.class.getClassLoader().getResourceAsStream("availableDLVersions.json")));
+Gson g = new Gson();
+AvailableEngines availableEngines = g.fromJson(br, AvailableEngines.class);
+```
+
+All the versions present in the JSON file can be retrieved by:
+```
+availableEngines.getVersions();
+```
+
+The two snippets of code above together is exactly what the method [`AvailableEngines.getAll()`]() does. Note that the code above is relatively low level compared to the simple method call `AvailableEngines.getAll()`. It is easier to use the static methods that are going to be detailed below for simple tasks. However, it is always useful to understand how the low level object works in case the user wants to implement a more complex logic.
+
 
 ## Static methos
+
+#### `AvailableEngines AvailableEngines.getAll()`
