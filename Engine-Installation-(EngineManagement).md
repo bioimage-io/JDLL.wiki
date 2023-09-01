@@ -31,6 +31,7 @@ The installation of engines can be done manually, creating the corresponding fol
 
 
 ## Methods to install an engine
+### `io.bioimage.modelrunner.engine.installation.EngineManagement`
 
 The class `EngineManagement` from the package `io.bioimage.modelrunner.engine.installation` contains several static methods to install easily a Deep Learning framework and track its download.
 
@@ -166,4 +167,3 @@ The `Map` of `DownloadTracker.TwoParameterConsumer<String, Double>` can beused t
 
 Another interesting method is `manager.getMissingEngines()` which returns what are the basic minimal engines taht have not yet been installed.
 
-#### `EngineManagement.`
