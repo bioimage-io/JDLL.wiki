@@ -125,7 +125,7 @@ tensorflow
 
 Method that finds whether the engine defined by the input arguments is supported in the OS where the software is running. The method also requires that the engine is compatible with the Java version of the system and with the Rosetta, if the computer is using it.
 
-The method [`AvailableEngines.getEnginesForOsByParams(String framework, String version, Boolean cpu, Boolean gpu)`]() is very similar to this one , but instead of returning whether the engine of interest exists or not, it returns a list with the engines that satisfy the conditions.
+The method [`AvailableEngines.getEnginesForOsByParams(String framework, String version, Boolean cpu, Boolean gpu)`](`AvailableEngines.getEnginesForOsByParams(String framework, String version, Boolean cpu, Boolean gpu)`) is very similar to this one , but instead of returning whether the engine of interest exists or not, it returns a list with the engines that satisfy the conditions.
 
 * framework: name of the DL framework of interest. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines). If `framework=null`, the argument is ignored in the filtering process.
 * version: the version of the DL framework. If `version=null`, the argument is ignored in the filtering process.
@@ -178,3 +178,56 @@ true
 
 
 #### `AvailableEngines.getEnginesForOsByParams(String framework, String version, Boolean cpu, Boolean gpu)`
+
+Method that finds the JDLL supported engines defined by the input arguments in the OS where the software is running. The method also requires that the engine is compatible with the Java version of the system and with the Rosetta, if the computer is using it.
+
+The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
+
+* framework: name of the DL framework of interest. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines). If `framework=null`, the argument is ignored in the filtering process.
+* version: the version of the DL framework. If `version=null`, the argument is ignored in the filtering process.
+* cpu: whether the engine needs to support CPU or no. If `cpu=null`, the argument is ignored in the filtering process.
+* gpu: whether the engine needs to support GPU or no. If `gpu=null`, the argument is ignored in the filtering process.
+
+In the example below, all the arguments are set to `null`. It is equivalent to the method [`AvailableEngines.getForCurrentOS()`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-II-(AvailableEngines)#listdeeplearningversion-availableenginesgetforcurrentos). If the JVM Java version was 7 or lower, the result would have been `false`, because all the engines require at least Java 8.
+
+Note how `Boolean` and `Integer` are used instead of `boolean` and `int`, this happens because the first ones allow setting the values to `null`.
+```
+String framework = null;
+String version = null;
+Boolean cpu = null;
+Boolean gpu = null;
+List<DeepLearningVersion> list = AvailableEngines.isEngineSupportedInOS(framework, version, cpu, gpu);
+System.out.println(list.size());
+```
+Output:
+```
+33
+```
+
+Another example to show the method can be used to look for a specific engine.
+```
+String framework = "tensorflow";
+String version = "1.13.0";
+Boolean cpu = true;
+Boolean gpu = true;
+List<DeepLearningVersion> engineList = AvailableEngines.isEngineSupportedInOS(framework, version, cpu, gpu);
+System.out.println(engineList.size());
+```
+Output:
+```
+1
+```
+
+Or to retrieve all the engines that support GPU for a certain framework. In this example we do not care about CPU support or the version.
+```
+String framework = "tensorflow";
+String version = null;
+Boolean cpu = null;
+Boolean gpu = true;
+List<DeepLearningVersion> gpuList = AvailableEngines.isEngineSupportedInOS(framework, version, cpu, gpu);
+System.out.println(gpuList.size());
+```
+Output:
+```
+16
+```
