@@ -151,6 +151,8 @@ false
 
 Method to find and engine among the ones installed by setting the wanted parameters. The engines filtered are only the ones from the system OS (either Windows, Linux or MacOS).
 
+The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
+
 * framework: name of the DL framework, if `null` it will look for any DL framework. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines).
 * version: version of the DL framework of interest, if `null` it will look for any version
 * cpu: whether it supports CPU or not, if `null` it will look for both
@@ -320,6 +322,8 @@ Output (no engine is retrieved because all the engines require at least Java 8, 
 #### `List<DeepLearningVersion> InstalledEngines.checkEngineWithArgsInstalledForOS(String framework, String version, Boolean cpu, Boolean gpu, String enginesDir)`
 
 Method similar to [`InstalledEngines.checkEngineWithArgsInstalled(String framework, String version, Boolean cpu, Boolean gpu, Boolean rosetta, Integer minJavaVersion, String enginesDir)`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-III-(InstalledEngines)#listdeeplearningversion-installedenginescheckenginewithargsinstalledstring-framework-string-version-boolean-cpu-boolean-gpu-boolean-rosetta-integer-minjavaversion-string-enginesdir). The difference is that this method has the arguments defining the system (`rosetta` and `minJavaVersion`) set automatically. They cannot be set to `null` or any other value, their value will be the value of the system that is running the software. Thus this method will be equivalent to the other when the values for the arguments `rosetta` and `minJavaVersion` align with the reality of the process. For example, in a process where Rosetta is being used and the Java version of the JVM is 8, `InstalledEngines.checkEngineWithArgsInstalledForOS(null, null, null, null, enginesDir)` and `InstalledEngines.checkEngineWithArgsInstalled(null, null, null, null, true, 8, enginesDir)` are equivalent.
+
+The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
 
 * framework: name of the DL framework, if `null` it will look for any DL framework. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines).
 * version: version of the DL framework of interest, if `null` it will look for any version
