@@ -149,6 +149,7 @@ Method to find and engine among the ones installed by setting the wanted paramet
 * gpu: whether it supports GPU or not, if `null` it will look for both
 * rosetta: special parameter for ARM64 chips. Java only has full support for ARM64 chips after from version 11 and onwards. If a computer with this chip tries to launch a Java program using Java 8 for example, a x86_64 chip will be simulated synthetically to avoid crashes. This translation process is called Rosetta (for more info [click here](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment)). For JDLL, some engines work with Rosetta and others do not. This method allows filtering engines that support Rosetta by setting `rosetta=true`. If the `rosetta=null` the paramter will be ignored and not used for filtering engines. However, not that this parameter at the moment is only useful for MacOS systems (M1 and M2 Macs) and a few Linux computers. Whether an engine is compatible with Rosetta or not can be seen in the [engines json file](https://github.com/bioimage-io/JDLL/blob/a3a2c77bd717bbbdb7079f50356875e7c27d6346/src/main/resources/availableDLVersions.json#L44).
 * minJavaVersion: the minimum Java version an engine requires to run on. If a software is running on Java 17, it will be able to run every engine that has a minimum Java version of 17 or older. However, if the program uses Java 8, it will not be able to use engines that require a minimum Java version of 11 for example. If this argument is set to `null`, it will be ignored for filtering. The minimum required Java version for an engine is describe with the field `java` in the [engines json file](https://github.com/bioimage-io/JDLL/blob/a3a2c77bd717bbbdb7079f50356875e7c27d6346/src/main/resources/availableDLVersions.json#L45).
+* enginesDir: directory where the engines are installed
 
 Below there are several examples on how the method works using the image above as the installation directory.
 
@@ -264,3 +265,13 @@ Output (no engine satistisfies the criteria):
 ```
 0
 ```
+
+#### `List<DeepLearningVersion> InstalledEngines.checkEngineWithArgsInstalledForOS(String framework, String version, Boolean cpu, Boolean gpu, String enginesDir)`
+
+Method similar to [`InstalledEngines.checkEngineWithArgsInstalled(String framework, String version, Boolean cpu, Boolean gpu, Boolean rosetta, Integer minJavaVersion, String enginesDir)`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-III-(InstalledEngines)#listdeeplearningversion-installedenginescheckenginewithargsinstalledstring-framework-string-version-boolean-cpu-boolean-gpu-boolean-rosetta-integer-minjavaversion-string-enginesdir). The difference is that this method has the arguments defining the system (`rosetta` and `minJavaVersion`) set automatically. They cannot be set to `null` or any other value, their value will be the value of the system that is running the software. Thus this method will be equivalent to the other when the values for the arguments `rosetta` and `minJavaVersion` align with the reality of the process. For example, in a process where Rosetta is being used and the Java version of the JVM is 8, `InstalledEngines.checkEngineWithArgsInstalledForOS(null, null, null, null, enginesDir)` and `InstalledEngines.checkEngineWithArgsInstalled(null, null, null, null, true, 8, enginesDir)` are equivalent.
+
+* framework: name of the DL framework, if `null` it will look for any DL framework
+* version: version of the DL framework of interest, if `null` it will look for any version
+* cpu: whether it supports CPU or not, if `null` it will look for both
+* gpu: whether it supports GPU or not, if `null` it will look for both
+* enginesDir: directory where the engines are installed
