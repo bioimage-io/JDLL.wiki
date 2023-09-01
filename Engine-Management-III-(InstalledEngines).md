@@ -51,7 +51,7 @@ pytorch
 
 
 #### `List<DeepLearningVersion> InstalledEngines.getDownloadedForOS(String enginesPath)`
-Method that returns a list of all the DL engines installed on the wanted directory for the OS and Java version used. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
+Method that returns a list of all the DL engines installed on the wanted directory for the OS and Java version used. In addition, in the case the computer is using [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) the engines that do not support it are filtered too. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
 
 * enginesPath: directory where the engines are installed.
 
@@ -75,7 +75,7 @@ pytorch
 
 
 #### `List<DeepLearningVersion> InstalledEngines.getDownloadedForFramework(String enginesPath, String framework)`
-Method that returns a list of all the DL engines installed on the wanted directory for a specific DL framework. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
+Method that returns a list of all the DL engines installed on the wanted directory for a specific DL framework for the OS and Java version used. In addition, in the case the computer is using [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) the engines that do not support it are filtered too. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
 
 * enginesPath: directory where the engines are installed.
 * framework: DL framework for which the engines want to be retrieved
@@ -119,7 +119,7 @@ Output:
 ```
 
 #### `boolean InstalledEngines.checkFrameworkVersionInstalled(String framework, String version, String enginesDir)`
-Method that searches if a DL engine from the wanted DL framework and version has been installed or not and returns `true` if it has or `false` otherwise.
+Method that searches if a DL engine from the wanted DL framework and version has been installed or not and returns `true` if it has or `false` otherwise. note that this method only looks for engines compatible with the OS and Java version used. In addition, in the case the computer is using [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) the engines that do not support it are filtered too.
 
 * framework: DL framework of interest
 * version: version of the DL framework of interest
@@ -149,7 +149,7 @@ false
 
 #### `List<DeepLearningVersion> InstalledEngines.checkEngineWithArgsInstalled(String framework, String version, Boolean cpu, Boolean gpu, Boolean rosetta, Integer minJavaVersion, String enginesDir)`
 
-Method to find and engine among the ones installed by setting the wanted parameters.
+Method to find and engine among the ones installed by setting the wanted parameters. The engines filtered are only the ones from the system OS (either Windows, Linux or MacOS).
 
 * framework: name of the DL framework, if `null` it will look for any DL framework
 * version: version of the DL framework of interest, if `null` it will look for any version
