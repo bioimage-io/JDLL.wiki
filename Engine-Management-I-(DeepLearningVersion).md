@@ -17,14 +17,34 @@ Each of the engines is characterized by several fields:
 - [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment). This field is only relevant for systems based on ARM64 chips. Rosetta is a translation process that allows users to run apps that contain x86_64 instructions on Apple silicon. Apple silicon and ARM64 chips are only supported after Java 11, older Java versions use Rosetta to be able to run. However, not all the softwares work well in ARM64, even with Rosetta. Thus, if `rosetta=true` the engine will be able to run on oler Java versions, and no if not. Again, this is only relevant for Apple silicon systems and a few Linux machines.
 - JARs. List of JAR files that the engine needs to work.
 
-In this page the class `io.bioimage.modelrunner.versionmanagement.AvailableEngines` and its methods are going to be detailed to help users understand how they can retrieve the information about the engines that can be installed and used from JDLL.
+In order to simplify version management and installation, JDLL comes with the `io.bioimage.modelrunner.versionmanagement.DeepLearningVersion` class. Instances of `DeepLearningVersion` contain all the information listed above in an organised manner. They provide concise methods that help retrieving the wanted information from each field.
 
-# `io.bioimage.modelrunner.versionmanagement.AvailableEngines`
+This page is going to detail how to handle the instances of `DeepLearningVersion` to help developing an efficient management of the DL engines.
+
+# `io.bioimage.modelrunner.versionmanagement.DeepLearningVersion`
 
 ## General description
 
-The class comprises various methods for obtaining information about engines compatible with JDLL, which, in turn, aids in improving engine management. 
+The class allows creating objects containing all the information required to handle JDLL Deep Learing engines. 
 
 All the information about the engines supported by JDLL can be found in the [engines JSON file](https://github.com/bioimage-io/JDLL/blob/main/src/main/resources/availableDLVersions.json). This file enumerates all the engines available in JDLL together with the name of their DL framework, the version number in Python, the version number in Java, the operating system that supports it, the minimum Java version required to use it, whether it supports GPU or not, whether it supports CPU or not, whether it supports [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) or not and all the JAR files that are needed to run the engine.
 
-The information of each of the engines can be instantiated as a `DeepLearningVersion` object to easily access each of its fields. This is better described in the JDLL Wiki page [Engine Management I (DeepLearningVersion)](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-I-(DeepLearningVersion)).
+
+## Constructors
+
+DL engines have completely fixed features. The details of each of the engines is predefined by JDLL and new engines cannot be created. This is why to create a `DeepLearningVersion` instance, either the [engines JSON file](https://github.com/bioimage-io/JDLL/blob/main/src/main/resources/availableDLVersions.json) has to be parsed or one of the already installed engines has to be used as reference.
+
+The [engines JSON file](https://github.com/bioimage-io/JDLL/blob/main/src/main/resources/availableDLVersions.json) can be parsed with the following code snippet:
+```
+BufferedReader br = new BufferedReader(new InputStreamReader(
+                AvailableEngines.class.getClassLoader().getResourceAsStream("availableDLVersions.json")));
+Gson g = new Gson();
+AvailableEngines availableEngines = g.fromJson(br, AvailableEngines.class);
+List<DeepLearningVersion> enginesList = availableEngines.getVersions();
+```
+
+The `enginesList` variable will contain a `List` of all the engines that JDLL supports. However, the classes  [`io.bioimage.modelrunner.versionmanagement.AvailableEngines`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-II-(AvailableEngines)) or [`io.bioimage.modelrunner.versionmanagement.InstalledEngines`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-III-(InstalledEngines)) beter helpful methods to get the engines supported by JDLL and installed in the system respectively. These methods allow retrieving lists of `DeepLearningVesion` instances filtered by certain fields using methods such as [`InstalledEngines.checkEngineWithArgsInstalled(String framework, String version, Boolean cpu, Boolean gpu, Boolean rosetta, Integer minJavaVersion, String enginesDir)`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-III-(InstalledEngines)).
+
+The other way to create a `DeepLearningVersion` object is to use a method from its class [`DeepLearningVersion.fromFile(File engineDir)`]().
+
+#### DeepLearningVersion DeepLearningVersion.fromFile(File engineDir)
