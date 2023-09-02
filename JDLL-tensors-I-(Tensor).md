@@ -14,3 +14,14 @@ ImgLib2 was chosen after trying many other frameworks. The reason is because it 
 Tensor management is controlled by one class in JDLL: `io.bioimage.modelrunner.tensor.Tensor`. This class and its methods are going to be detailed in this Wiki page.
 
 # `io.bioimage.modelrunner.tensor.Tensor`
+
+## General description
+This class provides the methods to create, close and manage JDLL tensors.
+
+JDLL tensors are based in ImgLib2 images and have 3 key parts:
+
+- Tensor name. The name given to each tensor. It has to be unique. It is important for Tensorflow tensors, because it is used to identify the inputs and ouputs of the model, but not important for Onnx or Pytorch.
+
+- Tensor axes order. The order of the dimensions of the tensor. The possible dimensions are: `batch` or `b`, `depth` or `z`, `witdh` or `x`, `height` or `y` and `channels` or `c`. One possible tensor axes order for a 4D tensor is `bcyx`. This parameter is equivalent to the one described in the Bioimage.io rdf.yaml file, find another explanation for it [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md).
+
+- Tensor data. The actual numeric values of each of the positions of the tensor. This information is stored as an ImgLib2 image.
