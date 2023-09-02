@@ -25,3 +25,35 @@ JDLL tensors are based in ImgLib2 images and have 3 key parts:
 - Tensor axes order. The order of the dimensions of the tensor. The possible dimensions are: `batch` or `b`, `depth` or `z`, `witdh` or `x`, `height` or `y` and `channels` or `c`. One possible tensor axes order for a 4D tensor is `bcyx`. This parameter is equivalent to the one described in the Bioimage.io rdf.yaml file, find another explanation for it [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md).
 
 - Tensor data. The actual numeric values of each of the positions of the tensor. This information is stored as an ImgLib2 image.
+
+
+## Create a `Tensor` (Constructors)
+
+Tensors can be created with the data inside or empty. 
+
+Input tensors need to be created with the actual tensor data (ImgLib2 image) that is going to be processed by the DL model.
+
+On the other hand, output tensors can be created "empty". JDLL requires that the input and output JDLL tensors [have been declared in advanced](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-II-(Model)#modelrunmodel-list-tensor-----intensors-list-tensor-----outtensors-). But it is impossible to have the data (ImgLib2 image) for the output tensor before making inference with the model on the input tensors. This is why JDLL allows creating "empty tensors" where only the name and the axes order have already been defined.
+
+
+#### `Tensor Tensor.build( final String tensorName, final String axes, final RandomAccessibleInterval data )`
+
+Method that creates a JDLL tensor from an ImgLib2 `RandomAccessibleInterval`. The number of dimensions of the `RandomAccessibleInterval` has to be equal to the length of the `axes` String.
+
+This method is used to create input tensors (the `data` parameter might represent an image that wants to be processed), but it can also be used to create the output empty `Tensor` by using a `RandomAccessibleInterval` of the dimensions, shape and data type of the expected model output tensor.
+
+* tensorName: name of the tensor, has to be unique.
+* axes: String representing the axes order of the tensor. The possible dimensions are: `batch` or `b`, `depth` or `z`, `witdh` or `x`, `height` or `y` and `channels` or `c`. One possible tensor axes order for a 4D tensor is `bcyx`. This parameter is equivalent to the one described in the Bioimage.io rdf.yaml file, find another explanation for it [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md).
+* data: `RandomAccessibleInterval` containing the actual data of the tensor. The actual numeric values of each of the positions of the tensor.
+
+In the example below, create a tensor:
+```
+final ImgFactory< FloatType > imgFactory = new ArrayImgFactory<>( new FloatType() );
+final Img< FloatType > img1 = imgFactory.create( 1, 512, 512, 1 );
+Tensor tensor = Tensor.build("name", "bcyx", data);
+System.out.println("Great success!")
+```
+Output:
+```
+Great success!
+```
