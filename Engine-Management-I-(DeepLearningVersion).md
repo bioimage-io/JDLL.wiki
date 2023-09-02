@@ -58,14 +58,14 @@ With that name, the features of the engine can be parsed into the `DeepLearningI
 
 **NOTE THAT THIS METHOD WORKS EVEN IF THE ENGINE AT THE ENGINE PATH IS NOT INSTALLED.**
 
-* engineDir: path to an engine folder. The path to the folder is not required to exist, the name of he engine just needs to be correct. In the image below, one valid `engineDir` argument would be "C:\\Users\\carlos\\icy\\engines\\Pytorch-1.11.0-1.11.0-windows_x86-64-CPU-GPU"
+* engineDir: path to an engine folder. The path to the folder is not required to exist, the name of he engine just needs to be correct. In the image below, one valid `engineDir` argument would be "C:\\Users\\carlos\\icy\\engines\\Pytorch-1.11.0-1.11.0-windows-x86_64-CPU-GPU"
 
 
 ![Image Alt Text](https://github.com/bioimage-io/JDLL/blob/main/wiki/engines_folders.png)
 
 Here is an example of how to use the method correctly:
 ```
-String enginesDir = "C:\\Users\\carlos\\icy\\engines\\Pytorch-1.11.0-1.11.0-windows_x86-64-CPU-GPU";
+String enginesDir = "C:\\Users\\carlos\\icy\\engines\\Pytorch-1.11.0-1.11.0-windows-x86_64-CPU-GPU";
 DeepLearningVersion engine = DeepLearningVersion.fromFile(enginesDir);
 System.out.println(engine.getFramework());
 System.out.println(engine.getMinJavaVersion());
@@ -94,7 +94,7 @@ IllegalArgumentException: The name of the engine does not follow the engine name
 
 And this is what would happen if the engine folder does not exist:
 ```
-String enginesDir = "/invented/path/to/folder/Pytorch-1.11.0-1.11.0-windows_x86-64-CPU-GPU";
+String enginesDir = "/invented/path/to/folder/Pytorch-1.11.0-1.11.0-windows-x86_64-CPU-GPU";
 DeepLearningVersion engine = DeepLearningVersion.fromFile(enginesDir);
 System.out.println(engine.getFramework());
 System.out.println(engine.getMinJavaVersion());
@@ -109,7 +109,7 @@ true
 ```
 
 ```
-String enginesDir = "Pytorch-1.11.0-1.11.0-windows_x86-64-CPU-GPU";
+String enginesDir = "Pytorch-1.11.0-1.11.0-windows-x86_64-CPU-GPU";
 DeepLearningVersion engine = DeepLearningVersion.fromFile(enginesDir);
 System.out.println(engine.getFramework());
 System.out.println(engine.getMinJavaVersion());
@@ -123,10 +123,10 @@ pytorch
 true
 ```
 
-If the engine does not exist, another exception will be thrown:
+If the engine does not exist, another exception will be thrown. In the example below, he version 10000 doe snot exist for pytorch:
 
 ```
-String enginesDir = "C:\\Users\\carlos\\icy\\engines\\Pytorch-10000-10000-windows_x86-64-CPU-GPU";
+String enginesDir = "C:\\Users\\carlos\\icy\\engines\\Pytorch-10000-10000-windows-x86_64-CPU-GPU";
 DeepLearningVersion engine = DeepLearningVersion.fromFile(enginesDir);
 ```
 
@@ -134,5 +134,41 @@ Output:
 ```
 Exception: There should only one engine in the resources engine specs file 
 'https://raw.githubusercontent.com/bioimage-io/JDLL/main/src/main/resources/availableDLVersions.yml' 
-that corresponds to the engine defined by: Pytorch-10000-10000-windows_x86-64-CPU-GPU
+that corresponds to the engine defined by: Pytorch-10000-10000-windows-x86_64-CPU-GPU
 ```
+
+## Non static methods
+
+#### `List<String> checkMissingJars()`
+
+Method that returns all the missing jars of an installed engine. If the `DeepLearningVersion` instance was created with the [`DeepLearningVersion.fromFile(File engineDir)`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-I-(DeepLearningVersion)#deeplearningversion-deeplearningversionfromfilefile-enginedir) method and `engineDir` argument did not exist, all the jars will be undestood as missing JARs.
+
+However, if the engine referenced by the object is correctly installed, an empty list will be returned.
+
+#### `String folderName()`
+MEthod that returns the folder name that would be used to call the engine if installed.
+
+The name has to follow a certain naming convention that specifies the enigne features:
+
+<DL_framework_name>-<version_of_the _DL_framework_Python_API>-<version_of_the _DL_framework_Java_API>-<os_where_the_engine_works>-<CPU_if_the_engine_supports_CPU>-<GPU_if_the_engine_supports_GPU>
+
+
+#### `String getFramework()`
+Get the name of the DL framework of the enigne. The currently supported DL frameworks are defined here: https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines
+
+#### `String getPythonVersion()`
+Get the version of the DL framework Python API
+#### `String getVersion()`
+Get the version of the DL framework JAva API
+#### `String getOs()`
+Get the OS for which the engine works. The possible OS are: `windows-x86_64`, `linux-x86_64`, `macosx-x86_64`, `linux-arm64` and `macosx-arm64`.
+#### `String getCPU()`
+Get whether the engine works on CPU or not
+#### `String getGPU()`
+Get whether the engine works on CPU or not
+#### `String getMinJavaVersion()`
+Get the minimum Java version required to run the engine. Usually 8, although the newer ones might require Java 11
+#### `String getRosetta()`
+Get whether the engine supports Rosetta mode or not. This should only be a concern for Apple Silicon and a few Linux systems that use ARM64 chips
+#### `List<String> getJars()`
+Get a list of strings that correspond to all the JAR files required to run the engine
