@@ -45,6 +45,18 @@ List<DeepLearningVersion> enginesList = availableEngines.getVersions();
 
 The `enginesList` variable will contain a `List` of all the engines that JDLL supports. However, the classes  [`io.bioimage.modelrunner.versionmanagement.AvailableEngines`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-II-(AvailableEngines)) or [`io.bioimage.modelrunner.versionmanagement.InstalledEngines`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-III-(InstalledEngines)) beter helpful methods to get the engines supported by JDLL and installed in the system respectively. These methods allow retrieving lists of `DeepLearningVesion` instances filtered by certain fields using methods such as [`InstalledEngines.checkEngineWithArgsInstalled(String framework, String version, Boolean cpu, Boolean gpu, Boolean rosetta, Integer minJavaVersion, String enginesDir)`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-III-(InstalledEngines)).
 
-The other way to create a `DeepLearningVersion` object is to use a method from its class [`DeepLearningVersion.fromFile(File engineDir)`]().
+The other way to create a `DeepLearningVersion` object is to use a method from its class [`DeepLearningVersion.fromFile(File engineDir)`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-I-(DeepLearningVersion)#deeplearningversion-deeplearningversionfromfilefile-enginedir).
 
-#### DeepLearningVersion DeepLearningVersion.fromFile(File engineDir)
+#### `DeepLearningVersion DeepLearningVersion.fromFile(File engineDir)`
+Method that creates a `DeepLearningVesion` instance contain all the information about an engine from its folder name when installed.
+
+Engines installed b JDLL should follow a naming protocol: 
+
+<DL_framework_name>-<version_of_the _DL_framework_Python_API>-<version_of_the _DL_framework_Java_API>-<os_where_the_engine_works>-<CPU_if_the_engine_supports_CPU>-<GPU_if_the_engine_supports_GPU>
+
+With that name, the features of the engine can be parsed into the `DeepLearningInstance`. However, if a String that does not correspond to an engine folder, an exception will be thrown. Also, if any of the required JAR files is not present, thus the engine is incomplete, another exception will be thrown.
+
+* engineDir: path to an engine folder. In the image below, one valid `engineDir` argument would be "C:\\Users\\carlos\\icy\\engines\\Pytorch-1.11.0-1.11.0-windows_x86-64-CPU-GPU"
+
+
+![Image Alt Text](https://github.com/bioimage-io/JDLL/blob/main/wiki/engines_folders.png)
