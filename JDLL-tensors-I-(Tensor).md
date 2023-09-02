@@ -46,7 +46,7 @@ This method is used to create input tensors (the `data` parameter might represen
 * axes: String representing the axes order of the tensor. The possible dimensions are: `batch` or `b`, `depth` or `z`, `witdh` or `x`, `height` or `y` and `channels` or `c`. One possible tensor axes order for a 4D tensor is `bcyx`. This parameter is equivalent to the one described in the Bioimage.io rdf.yaml file, find another explanation for it [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md).
 * data: `RandomAccessibleInterval` containing the actual data of the tensor. The actual numeric values of each of the positions of the tensor.
 
-In the example below, create a tensor:
+In the example below, create a tensor. Note that as `Img` extends `RandomAccessibleInterval`, it can be used as an argument for the method:
 ```
 final ImgFactory< FloatType > imgFactory = new ArrayImgFactory<>( new FloatType() );
 final Img< FloatType > img1 = imgFactory.create( 1, 512, 512, 1 );
