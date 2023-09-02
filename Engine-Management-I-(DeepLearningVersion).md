@@ -50,13 +50,89 @@ The other way to create a `DeepLearningVersion` object is to use a method from i
 #### `DeepLearningVersion DeepLearningVersion.fromFile(File engineDir)`
 Method that creates a `DeepLearningVesion` instance contain all the information about an engine from its folder name when installed.
 
-Engines installed b JDLL should follow a naming protocol: 
+Engines installed by JDLL should follow a naming protocol: 
 
 <DL_framework_name>-<version_of_the _DL_framework_Python_API>-<version_of_the _DL_framework_Java_API>-<os_where_the_engine_works>-<CPU_if_the_engine_supports_CPU>-<GPU_if_the_engine_supports_GPU>
 
-With that name, the features of the engine can be parsed into the `DeepLearningInstance`. However, if a String that does not correspond to an engine folder, an exception will be thrown. Also, if any of the required JAR files is not present, thus the engine is incomplete, another exception will be thrown.
+With that name, the features of the engine can be parsed into the `DeepLearningInstance`. However, if a String that does not correspond to an engine folder, an exception will be thrown.
 
-* engineDir: path to an engine folder. In the image below, one valid `engineDir` argument would be "C:\\Users\\carlos\\icy\\engines\\Pytorch-1.11.0-1.11.0-windows_x86-64-CPU-GPU"
+**NOTE THAT THIS METHOD WORKS EVEN IF THE ENGINE AT THE ENGINE PATH IS NOT INSTALLED.**
+
+* engineDir: path to an engine folder. The path to the folder is not required to exist, the name of he engine just needs to be correct. In the image below, one valid `engineDir` argument would be "C:\\Users\\carlos\\icy\\engines\\Pytorch-1.11.0-1.11.0-windows_x86-64-CPU-GPU"
 
 
 ![Image Alt Text](https://github.com/bioimage-io/JDLL/blob/main/wiki/engines_folders.png)
+
+Here is an example of how to use the method correctly:
+```
+String enginesDir = "C:\\Users\\carlos\\icy\\engines\\Pytorch-1.11.0-1.11.0-windows_x86-64-CPU-GPU";
+DeepLearningVersion engine = DeepLearningVersion.fromFile(enginesDir);
+System.out.println(engine.getFramework());
+System.out.println(engine.getMinJavaVersion());
+System.out.println(engine.getRosetta());
+```
+
+Output: 
+```
+pytorch
+8
+true
+```
+
+
+Here is an example of how to use the method incorrectly:
+```
+String enginesDir = "/path/to/random/not/related/folder";
+DeepLearningVersion engine = DeepLearningVersion.fromFile(enginesDir);
+```
+
+Output: 
+```
+IllegalArgumentException: The name of the engine does not follow the engine name convention followed by DeepIcy: <name_of_the_engine>-<engine_python_version>-<engine_java_version>-<os>-<cpu_if_supported>-<gpu_if_supported>.
+```
+
+
+And this is what would happen if the engine folder does not exist:
+```
+String enginesDir = "/invented/path/to/folder/Pytorch-1.11.0-1.11.0-windows_x86-64-CPU-GPU";
+DeepLearningVersion engine = DeepLearningVersion.fromFile(enginesDir);
+System.out.println(engine.getFramework());
+System.out.println(engine.getMinJavaVersion());
+System.out.println(engine.getRosetta());
+```
+
+Output: 
+```
+pytorch
+8
+true
+```
+
+```
+String enginesDir = "Pytorch-1.11.0-1.11.0-windows_x86-64-CPU-GPU";
+DeepLearningVersion engine = DeepLearningVersion.fromFile(enginesDir);
+System.out.println(engine.getFramework());
+System.out.println(engine.getMinJavaVersion());
+System.out.println(engine.getRosetta());
+```
+
+Output: 
+```
+pytorch
+8
+true
+```
+
+If the engine does not exist, another exception will be thrown:
+
+```
+String enginesDir = "C:\\Users\\carlos\\icy\\engines\\Pytorch-10000-10000-windows_x86-64-CPU-GPU";
+DeepLearningVersion engine = DeepLearningVersion.fromFile(enginesDir);
+```
+
+Output: 
+```
+Exception: There should only one engine in the resources engine specs file 
+'https://raw.githubusercontent.com/bioimage-io/JDLL/main/src/main/resources/availableDLVersions.yml' 
+that corresponds to the engine defined by: Pytorch-10000-10000-windows_x86-64-CPU-GPU
+```
