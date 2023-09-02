@@ -5,6 +5,8 @@ Each model might need a different DL framework and version, thus for several mod
 
 These tools are separted in two classes, one helps understanding which engines have already been installed: `io.bioimage.modelrunner.versionmanagement.InstalledEngines` and the other one provides information about the engines that can be installed: `io.bioimage.modelrunner.versionmanagement.AvailableEngines`.
 
+It is important to understand that JDLL supports many enignes and depending on the model the system or the needs one or another engined might be preferred.
+
 Each of the engines is characterized by several fields:
 
 - Framework name. The name of the Deep Learning framework of the engine.
@@ -16,6 +18,8 @@ Each of the engines is characterized by several fields:
 - Minumum Java version. Minimum required Java version that the engine needs to work.
 - [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment). This field is only relevant for systems based on ARM64 chips. Rosetta is a translation process that allows users to run apps that contain x86_64 instructions on Apple silicon. Apple silicon and ARM64 chips are only supported after Java 11, older Java versions use Rosetta to be able to run. However, not all the softwares work well in ARM64, even with Rosetta. Thus, if `rosetta=true` the engine will be able to run on oler Java versions, and no if not. Again, this is only relevant for Apple silicon systems and a few Linux machines.
 - JARs. List of JAR files that the engine needs to work.
+
+All the above information for each of the engines is stored in the [JDLL engines JSON file](https://github.com/bioimage-io/JDLL/blob/main/src/main/resources/availableDLVersions.json).
 
 In order to simplify version management and installation, JDLL comes with the `io.bioimage.modelrunner.versionmanagement.DeepLearningVersion` class. Instances of `DeepLearningVersion` contain all the information listed above in an organised manner. They provide concise methods that help retrieving the wanted information from each field.
 
