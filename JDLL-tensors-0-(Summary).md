@@ -26,10 +26,8 @@ Output tensors can be created as empty tensors and only contain the name and axe
 // Without allocation of memory
 Tensor.buildEmptyTensor("outputName", "bcyx");
 // Allocating memory
-Tensor<FloatType> outTensor = Tensor.buildEmptyTensorAndAllocateMemory("output0",
-                                                                       "bcyx",
-                                                                       new long[] {1, 2, 512, 512},
-                                                                       new FloatType());
+Tensor<FloatType> outTensor = Tensor.buildBlankTensor("output0", "bcyx", 
+                                         new long[] {1, 2, 512, 512}, new FloatType());
 ```
 
 Or can be constructed with an ImgLib2 object with the expected shape and data type of the output to allocate memory prior to execution.
@@ -65,7 +63,7 @@ This output tensor will be able to adapt and digest any ouptut tensor of any siz
 * `axes`: String representing the order of the dimensions (axes) of the tensor. For example `axes = "bcyx"` means that the tensor has for dimensions. The first one, `b` is `batch_size`, `c` means `channels`, `y` means `height` and `x` is `width`. For more info about the axes click [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) and look for the word `axes`. 
 
 
-#### Tensor.buildEmptyTensorAndAllocateMemory(final String tensorName, final String axes, final long[] shape, final T dtype)
+#### Tensor.buildBlankTensor(final String tensorName, final String axes, final long[] shape, final T dtype)
 
 This method creates a blank JDLL tensor. The backend contains an ImgLib2 `RandomAccessible` where all the values are 0, and whicha has the dimensions specified by the argument `shape`. This method **does** allocate the memory needed for the JDLL output tensor.
 
@@ -94,10 +92,8 @@ Here is one example that will work:
 ```
 long[] tensorShape = new long[] {1, 2, 512, 512};
 // Create the original tensor
-Tensor<FloatType> outTensor = Tensor.buildEmptyTensorAndAllocateMemory("output0",
-                                                                       "bcyx",
-                                                                       tensorShape,
-                                                                       new FloatType());
+Tensor<FloatType> outTensor = Tensor.buildBlankTensor("output0", "bcyx", 
+                                                    tensorShape, new FloatType());
 
 // Create teh new ImgLib2 object with the same dims and data type
 final ArrayImgFactory<FloatType> factory = new ArrayImgFactory<>(new FloatType());
@@ -109,10 +105,8 @@ Here is one example that will not work:
 ```
 long[] tensorShape = new long[] {1, 2, 512, 512};
 // Create the original tensor
-Tensor<FloatType> outTensor = Tensor.buildEmptyTensorAndAllocateMemory("output0",
-                                                                       "bcyx",
-                                                                       tensorShape,
-                                                                       new FloatType());
+Tensor<FloatType> outTensor = Tensor.buildBlankTensor("output0", "bcyx",
+                                                    tensorShape, new FloatType());
 
 // Create teh new ImgLib2 object with the new dims and/or new data type
 long[] newTensorShape = new long[] {1, 3, 256, 256};
