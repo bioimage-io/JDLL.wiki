@@ -69,15 +69,58 @@ Once the model is executed, the JDLL tensor is "filled" with the model output us
 * tensorName: name of the tensor, has to be unique.
 * axes: String representing the axes order of the tensor. The possible dimensions are: `batch` or `b`, `depth` or `z`, `witdh` or `x`, `height` or `y` and `channels` or `c`. One possible tensor axes order for a 4D tensor is `bcyx`. This parameter is equivalent to the one described in the Bioimage.io rdf.yaml file, find another explanation for it [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md).
 
+In the example below, create an empty tensor first and then the tensor is filled with the wanted ImgLib2 `RandomAccessibleInterval`. Note that the tensor created with `Tensor Tensor.buildEmptyTensor( final String tensorName, final String axes )` can be filled after with any ImgLib2 `RandomAccessibleInterval` without any restriction.
+```
+Tensor tensor = Tensor.buildEmptyTensor("name", "bcyx");
+System.out.println("Great success!")
+final ImgFactory< FloatType > imgFactory = new ArrayImgFactory<>( new FloatType() );
+final Img< FloatType > img1 = imgFactory.create( 1, 512, 512, 1 );
+tensor.setData(img1);
+System.out.println("Great success 2!");
+tensor.close();
+```
+Output:
+```
+Great success!
+Great success 2!
+```
 
-#### `Tensor Tensor.buildEmptyTensorAndAllocateMemory( final String tensorName, final String axes, final long[] shape, final T dtype)`
-Method that builds an empty tensor but pre-allocates the memory that the tensor is expected to need.
+
+
+#### `Tensor Tensor.buildBlankTensor( final String tensorName, final String axes, final long[] shape, final T dtype)`
+Method that builds a blank tensor pre-allocating the memory that the tensor is expected to need. A blank tensor is a tensor of the shape and size of the wanted tensor but all the entries of it are 0
 
 The reasoning behind this method is the same as for [`Tensor Tensor.buildEmptyTensor( final String tensorName, final String axes )`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#tensor-tensorbuildemptytensor-final-string-tensorname-final-string-axes-). It is useful to pre define the outputs of a DL model.
 * tensorName: name of the tensor, has to be unique.
 * axes: String representing the axes order of the tensor. The possible dimensions are: `batch` or `b`, `depth` or `z`, `witdh` or `x`, `height` or `y` and `channels` or `c`. One possible tensor axes order for a 4D tensor is `bcyx`. This parameter is equivalent to the one described in the Bioimage.io rdf.yaml file, find another explanation for it [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md).
 ** shape: dimensions of the tensor. The length of the shape must be the same as the length of the axes string.
 * dtype: data type of the tensor
+
+In the example below, create a blank tensor. Note that the tensor created will always need to have the same data type and dimensions.
+```
+Tensor tensor = Tensor.buildBlankTensor("output0", "bcyx", new long[] {1, 1, 512, 512}, new Float());
+System.out.println("Great success!");
+tensor.close();
+```
+Output:
+```
+Great success!
+```
+
+Trying to set another image as the data of the tensor results in an error if the dimensions are not the same:
+```
+Tensor tensor = Tensor.buildBlankTensor("output0", "bcyx", new long[] {1, 1, 512, 512}, new Float());
+
+final ImgFactory< FloatType > imgFactory = new ArrayImgFactory<>( new FloatType() );
+final Img< FloatType > img1 = imgFactory.create( 1, 3, 512, 512 );
+
+tensor.setData(img1);
+```
+Output:
+```
+IllegalArgumentException: Trying to set an array as the backend of the Tensor with a 
+different shape than the Tensor. Tensor shape is: [1, 1, 512, 512] and array shape is: [1, 3, 512, 512]
+```
 
 
 ## Static methods
@@ -92,6 +135,11 @@ Creates a copy of the input `RandomAccessibleInterval` in the data type of inter
 ** input: ImgLib2 `RandomAccessibleInterval` that wants to be copied in another datatype
 ** type: target data type
 
+#### `Tensor Tensor.getTensorByNameFromList( final List< Tensor< ? > > lTensors, final String name )`
+Method to get a specific tensor by its unique name from a list of the input tensors to a model.
+* lTensors: list of tensors that shuold be either the input or output list of tensors of a DL model.
+* name: the name of the tensor that is wanted.
+
 ## Non static methods
 
 #### `void setData( final RandomAccessibleInterval data )`
@@ -105,53 +153,65 @@ On the other hand, if the method [`tensor.isEmpty()`]() returns `false` the data
 
 Example below on how to use the method properly after the tensor is created with [`Tensor Tensor.buildEmptyTensor( final String tensorName, final String axes )`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#tensor-tensorbuildemptytensor-final-string-tensorname-final-string-axes-):
 ```
-F
-F
-F
-F
-F
-F
-F
-F
-F
-
-F
-F
-F
-
+Tensor tensor = Tensor.buildEmptyTensor("name", "bcyx");
+System.out.println("Great success!")
+final ImgFactory< FloatType > imgFactory = new ArrayImgFactory<>( new FloatType() );
+final Img< FloatType > img1 = imgFactory.create( 1, 512, 512, 1 );
+tensor.setData(img1);
+System.out.println("Great success 2!");
+tensor.close();
+```
+Output:
+```
+Great success!
+Great success 2!
 ```
 
 Another example showing how to use the method when the tensor is not empty:
 ```
-J
-J
-J
-J
-J
 
-J
-J
-J
+final ImgFactory< FloatType > imgFactory = new ArrayImgFactory<>( new FloatType() );
+final Img< FloatType > img1 = imgFactory.create( 1, 3, 512, 512 );
+Tensor tensor = Tensor.build("output0", "bcyx", img1);
+
+final Img< FloatType > img2 = imgFactory.create( 1, 3, 512, 512 );
+
+tensor.setData(img2);
+tensor.close();
+System.out.println("Great success!");
+```
+Output:
+```
+Great success!
 ```
 
 MEthod showing th error caused if the tensor is not empty and the dimensions are different. Same happens if the datatype is not the same:
 ```
-L
-L
-L
+Tensor tensor = Tensor.buildBlankTensor("output0", "bcyx", new long[] {1, 1, 512, 512}, new Float());
 
-L
-L
-l
+final ImgFactory< FloatType > imgFactory = new ArrayImgFactory<>( new FloatType() );
+final Img< FloatType > img1 = imgFactory.create( 1, 3, 512, 512 );
+
+tensor.setData(img1);
+```
+Output:
+```
+IllegalArgumentException: Trying to set an array as the backend of the Tensor with a 
+different shape than the Tensor. Tensor shape is: [1, 1, 512, 512] and array shape is: [1, 3, 512, 512]
 ```
 ```
-L
-L
-L
+final ImgFactory< FloatType > imgFactory = new ArrayImgFactory<>( new FloatType() );
+final Img< FloatType > img1 = imgFactory.create( 1, 3, 512, 512 );
+Tensor tensor = Tensor.build("output0", "bcyx", img1);
 
-L
-L
-l
+final ImgFactory< IntType > imgIntFactory = new ArrayImgFactory<>( new IntType() );
+final Img< IntType > imgInt = imgIntFactory.create( 1, 3, 512, 512 );
+tensor.setData(imgInt);
+```
+Output:
+```
+IllegalArgumentException: Trying to set an array as the backend of the Tensor with a different
+data type than the Tensor. Tensor data type is: float32 and array data type is: int32
 ```
 
 
@@ -186,11 +246,30 @@ Set whether the tensor is representing an image or other object. When `Tensor`s 
 #### `boolean isEmpty()`
 Whether a tensor has memory allocated for the tensor of a given dimensions or not. Empty tensors are created with [`Tensor Tensor.buildEmptyTensor( final String tensorName, final String axes )`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#tensor-tensorbuildemptytensor-final-string-tensorname-final-string-axes-). 
 
-The methods [`Tensor.build( final String tensorName, final String axes, final RandomAccessibleInterval data )`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#tensor-tensorbuild-final-string-tensorname-final-string-axes-final-randomaccessibleinterval-data-) and [`Tensor.buildEmptyTensorAndAllocateMemory( final String tensorName, final String axes, final long[] shape, final T dtype)`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#tensor-tensorbuildemptytensorandallocatememory-final-string-tensorname-final-string-axes-final-long-shape-final-t-dtype) both create non-empty tensors and allocate the memory needed for a tensor of certain dimensions and a certain data type.
+The methods [`Tensor.build( final String tensorName, final String axes, final RandomAccessibleInterval data )`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#tensor-tensorbuild-final-string-tensorname-final-string-axes-final-randomaccessibleinterval-data-) and [`Tensor.buildBlankTensor( final String tensorName, final String axes, final long[] shape, final T dtype)`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#tensor-buildBlankTensor-final-string-tensorname-final-string-axes-final-long-shape-final-t-dtype) both create non-empty tensors and allocate the memory needed for a tensor of certain dimensions and a certain data type.
 
 Here are a couple examples of empty and non-empty tensors:
 
 ```
+final ImgFactory< FloatType > imgFactory = new ArrayImgFactory<>( new FloatType() );
+final Img< FloatType > img1 = imgFactory.create( 1, 3, 512, 512 );
+Tensor inputTensor = Tensor.build("input0", "bcyx", img1);
+
+Tensor emptyTensor = Tensor.buildEmptyTensor("output0", "bcyx");
+
+Tensor blankTensor = Tensor.buildBlankTensor("output1", "bcyx", new long[] {1, 1, 512, 512}, new Float());
+
+System.out.println("Input tensor is empty: " + inputTensor.isEmpty());
+System.out.println("Empty tensor is empty: " + emptyTensor.isEmpty());
+System.out.println("Blank tensor is empty: " + blankTensor.isEmpty());
+
+inputTensor.close();
+emptyTensor.close();
+blankTensor.close();
 ```
+Output:
 ```
+Input tensor is empty: false
+Empty tensor is empty: true
+Blank tensor is empty: false
 ```
