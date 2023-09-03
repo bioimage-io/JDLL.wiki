@@ -64,7 +64,7 @@ Method that creates an empty JDLL tensor. Empty referes that it does not contain
 
 When running a DL model in JDLL, the information (name and axes order) required to reconstruct tensors need to be predefined in advance, both for inputs and outputs. This method was developed to allow the creation JDLL tensors witht he information required to retrieve the output but without contianing the actual DL tensor output.
 
-Once the model is executed, the JDLL tensor is "filled" with the model output using [`tensor.setData(RandomAccessibleInterval data)`]().
+Once the model is executed, the JDLL tensor is "filled" with the model output using [`tensor.setData(RandomAccessibleInterval data)`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#void-setdata-final-randomaccessibleinterval-data-).
 
 * tensorName: name of the tensor, has to be unique.
 * axes: String representing the axes order of the tensor. The possible dimensions are: `batch` or `b`, `depth` or `z`, `witdh` or `x`, `height` or `y` and `channels` or `c`. One possible tensor axes order for a 4D tensor is `bcyx`. This parameter is equivalent to the one described in the Bioimage.io rdf.yaml file, find another explanation for it [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md).
@@ -73,7 +73,7 @@ Once the model is executed, the JDLL tensor is "filled" with the model output us
 #### `Tensor Tensor.buildEmptyTensorAndAllocateMemory( final String tensorName, final String axes, final long[] shape, final T dtype)`
 Method that builds an empty tensor but pre-allocates the memory that the tensor is expected to need.
 
-The reasoning behind this method is the same as for [`Tensor Tensor.buildEmptyTensor( final String tensorName, final String axes )`](). It is useful to pre define the outputs of a DL model.
+The reasoning behind this method is the same as for [`Tensor Tensor.buildEmptyTensor( final String tensorName, final String axes )`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#tensor-tensorbuildemptytensor-final-string-tensorname-final-string-axes-). It is useful to pre define the outputs of a DL model.
 
 
 ## Static methods
