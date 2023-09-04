@@ -83,6 +83,8 @@ Currently, the following `engine_name-interface` engines exist:
 
 The information about the engines supported currently by the model runner, for which OS and architectures and which JAR files are required for each of the engines is stored in [this json file](https://github.com/bioimage-io/model-runner-java/blob/main/src/main/resources/availableDLVersions.json).
 
+A full list of all the available engines in JDLL can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines).
+
 Note that the model runner will be in **constant development** and that it is open to community collaboration, so **pull requests** to the official repository of the model runner to improve functionality or to add new engines are **very welcomed**.
 
 
