@@ -15,5 +15,5 @@ Currently JDLL supports 3 Deep Learning frameworks:
 |Pytorch| `pytorch` or `torchscript` | 1.7.1, 1.8.1, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.1, 1.13.0, 1.13.1, 2.0.0 | 1.7.1, 1.8.1, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.1, 1.13.0, 1.13.1, 2.0.0 | 1.7.1, 1.8.1, 1.9.0, 1.9.1, 1.10.0, 1.11.0, 1.12.1, 1.13.0, 1.13.1, 2.0.0 | 1.11.0, 1.12.1, 1.13.0, 1.13.1, 2.0.0 | 1.11.0, 1.12.1, 1.13.0, 1.13.1, 2.0.0 |
 |Onnx*| `onnx` | 8(1.3.1), 9(1.4.0), 10(1.5.2), 11(1.6.0), 12(1.7.0), 13(1.8.1), 14(1.9.0), 15(1.10.0), 16(1.11.0), 17(1.12.1), 18(1.13.1) | 8(1.3.1), 9(1.4.0), 10(1.5.2), 11(1.6.0), 12(1.7.0), 13(1.8.1), 14(1.9.0), 15(1.10.0), 16(1.11.0), 17(1.12.1), 18(1.13.1) | 8(1.3.1), 9(1.4.0), 10(1.5.2), 11(1.6.0), 12(1.7.0), 13(1.8.1), 14(1.9.0), 15(1.10.0), 16(1.11.0), 17(1.12.1), 18(1.13.1) |  17(1.12.1), 18(1.13.1) |  17(1.12.1), 18(1.13.1) |
 
-**For teh Onnx version the number not in parenthesis refers to the opset version (used in the Bioimage.io rdf.yaml) and the number in parenthesis represents the actual version.*
+**For the versions column in Onnx, the number not in parenthesis refers to the opset version (used in the Bioimage.io rdf.yaml) and the number in parenthesis represents the actual version.*
 
