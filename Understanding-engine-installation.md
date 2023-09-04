@@ -71,7 +71,7 @@ Certain pairs of DL frameworks cannot be loaded in the same classloader due to s
 
 ### Supported engines
 
-Currently, the following `engine_name-interface` engines exist:
+Currently, the following DLframeworks are supported:
 
 | Framework                          | Source code                                                    |
 |---------------------------------|----------------------------------------------------------------|
