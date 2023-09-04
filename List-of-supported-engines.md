@@ -17,3 +17,5 @@ Currently JDLL supports 3 Deep Learning frameworks:
 
 **For the versions column in Onnx, the number not in parenthesis refers to the opset version (used in the Bioimage.io rdf.yaml) and the number in parenthesis represents the actual version.*
 
+
+MacOS systems do not support GPU acceleration, although arm64 chips in newer Macs accelerate greatly the computation. On the other hand, for Windows and Linux-x86_64, for every DL framework and version there is an engine that supports GPU.
