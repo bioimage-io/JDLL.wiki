@@ -118,9 +118,17 @@ A more detailed example of how to use this object to track downloads can be seen
 
 # Supported Deep Learning  frameworks
 
-Currently, the following  engines exist:
+Currently, the following  DL frameworks are supported:
+| Framework                       | Source code                                                    | Tag used in JDLL to refer to the framework     | Bioimage.io tag |
+|---------------------------------|----------------------------------------------------------------|------------------------------------------------|-----------------------|
+| PyTorch                         | https://github.com/bioimage-io/pytorch-java-interface          | `pytorch` or `torchscript`                      | `torchscript` |
+| Tensorflow 1                    | https://github.com/bioimage-io/tensorflow-1-java-interface     | `tensorflow` or `tensorflow_saved_model_bundle` | `tensorflow_saved_model_bundle` |
+| Tensorflow 2 API 0.2.0          | https://github.com/bioimage-io/tensorflow-2-java-interface-0.2.0 | `tensorflow` or `tensorflow_saved_model_bundle` |`tensorflow_saved_model_bundle` |
+| Tensorflow 2 API 0.3-0.4 | https://github.com/bioimage-io/tensorflow-2-java-interface     | `tensorflow` or `tensorflow_saved_model_bundle` |`tensorflow_saved_model_bundle` |
+| Tensorflow 2 API 0.5.0 | https://github.com/bioimage-io/tensorflow-2-java-interface-0.5.0 | `tensorflow` or `tensorflow_saved_model_bundle` |`tensorflow_saved_model_bundle` |
+| Onnx                            | https://github.com/bioimage-io/onnx-java-interface             | `onnx`                                         | `onnx` |
 
-| Engine                          | Source code                                                    | Bioimage.io name              |
+| Framework                       | Source code                                                    | Bioimage.io name              |
 |---------------------------------|----------------------------------------------------------------|-------------------------------|
 | PyTorch                         | https://github.com/bioimage-io/pytorch-java-interface          | torchscript                   |
 | Tensorflow 1                    | https://github.com/bioimage-io/tensorflow-1-java-interface     | tensorflow_saved_model_bundle |
