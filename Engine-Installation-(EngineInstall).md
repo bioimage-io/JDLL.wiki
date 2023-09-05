@@ -31,11 +31,11 @@ The installation of engines can be done manually, creating the corresponding fol
 
 
 ## Methods to install an engine
-### `io.bioimage.modelrunner.engine.installation.EngineManagement`
+### `io.bioimage.modelrunner.engine.installation.EngineInstall`
 
-The class `EngineManagement` from the package `io.bioimage.modelrunner.engine.installation` contains several static methods to install easily a Deep Learning framework and track its download.
+The class `EngineInstall` from the package `io.bioimage.modelrunner.engine.installation` contains several static methods to install easily a Deep Learning framework and track its download.
 
-#### `EngineManagement.installEngineWithArgsInDir(String framework, String version, boolean cpu, boolean gpu, String dir)`
+#### `EngineInstall.installEngineWithArgsInDir(String framework, String version, boolean cpu, boolean gpu, String dir)`
 Install an engine of interest providing the parameters that define it.
 * `framework`: the DL framework of intererst (`pytorch`, `tensorflow`, `onnx`)
 * `version`: the version of the DL framework we want to install (`2.7.0`, `1.3.0`,...). The supported versions correspond to the tag `pythonVersion` in [this file](https://github.com/bioimage-io/JDLL/blob/main/src/main/resources/availableDLVersions.json)
@@ -43,13 +43,13 @@ Install an engine of interest providing the parameters that define it.
 * `gpu`: whether the engine supports GPU or not
 * `dir`: directory where the engine will be installed. The directory where the engine folder will be downloaded.
 
-Regard that the method `EngineManagement.installEngineWithArgs(String framework, String version, boolean cpu, boolean gpu)` also exists. The only difference is that this method downloads the engine into a directory called `engines` inside the software directory.
+Regard that the method `EngineInstall.installEngineWithArgs(String framework, String version, boolean cpu, boolean gpu)` also exists. The only difference is that this method downloads the engine into a directory called `engines` inside the software directory.
 
 If the engine specified does not exist or is not supported an exception will be thrown.
 
-Regard that the method `EngineManagement.installEngineWithArgs(String framework, String version, boolean cpu, boolean gpu)` also exists. The only difference is that this method downloads the engine into a directory called `engines` inside the software directory.
+Regard that the method `EngineInstall.installEngineWithArgs(String framework, String version, boolean cpu, boolean gpu)` also exists. The only difference is that this method downloads the engine into a directory called `engines` inside the software directory.
 
-#### `EngineManagement.installEngineInDir(DeepLearningVersion engine, String engineDir)`
+#### `EngineInstall.installEngineInDir(DeepLearningVersion engine, String engineDir)`
 Install an engine of interest providing the parameters that define it.
 * `engine`: `DeepLearningVersion` object that defines a JDLL engine. The class `AvailableEngines` from the package `io.bioimage.modelrunner.versionmanagement` provides several methods that return lists of `DeepLearningVersion` objects filtered by framewoks or OS. For example the method `AvailableEngines.getAll()` reads the JSON file and returns a list containing all the engines supported by JDLL as `DeepLearningVersion` objects. The method 'AvailableEngines.getForCurrentOS()' returns the same but only considering the engines compatible with the OS where JDLL is running.
 * `engineDir`: directory where the engine will be installed. The directory where the engine folder will be downloaded.
@@ -63,19 +63,19 @@ JDLL is strongly is strongly integrated with the Bioimage.io. JDLL tries to simp
 
 There are several methods to install the DL frameworks needed by a Bioimage.io model directly:
 
-#### `EngineManagement.installEnginesinDirForModelInFolder(String modelFolder, String enginesDir)`
+#### `EngineInstall.installEnginesinDirForModelInFolder(String modelFolder, String enginesDir)`
 Installs the engines supported by JDLL that are required by the Bioimage.io model, as specified in the `weights`field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file.
 
 * `modelFolder`: folder of the Bioimage.io model. It is the parent directory of the rdf.yaml file
 * `enginesDir`: directory where the engines will be installed
 
-#### `EngineManagement.installEnginesForModelByNameinDir(String modelName, String enginesDir)`
+#### `EngineInstall.installEnginesForModelByNameinDir(String modelName, String enginesDir)`
 Installs the engines supported by JDLL that are required by the Bioimage.io model, as specified in the `weights`field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file. The model is identified by its name (the field `name` in the rdf.yaml file).
 
 * `modelName`: name of the model as defined in the field `name` of the rdf.yaml
 * `enginesDir`: directory where the engines will be installed
 
-#### `EngineManagement.installEnginesForModelByIDinDir(String modelID, String enginesDir)`
+#### `EngineInstall.installEnginesForModelByIDinDir(String modelID, String enginesDir)`
 Installs the engines supported by JDLL that are required by the Bioimage.io model, as specified in the `weights`field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file. The model is identified by its name (the field `id` in the rdf.yaml file).
 
 * `modelID`: model id of the model as defined in the field `id` of the rdf.yaml
@@ -84,7 +84,7 @@ Installs the engines supported by JDLL that are required by the Bioimage.io mode
 
 Instances of JDLL classes, such as [`ModelDescriptor`](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#rdfyaml-file-in-jdll) can also be used for the sam purpose, as it is explained below.
 
-#### `EngineManagement.installEnginesForModelInDir(ModelDescriptor descriptor, String enginesDir)`
+#### `EngineInstall.installEnginesForModelInDir(ModelDescriptor descriptor, String enginesDir)`
 Installs the engines supported by JDLL that are required by the Bioimage.io model, as specified in the `weights`field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file. The model is identified by the [ModelDescriptor](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io-models#rdfyaml-file-in-jdll) object that contains the rdf.yaml info.
 
 * `descriptor`: [ModelDescriptor](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io-models#rdfyaml-file-in-jdll) object containing all the info of the rdf.yaml file
@@ -143,10 +143,10 @@ Installing a version per one of the frameworks supported (Tensorflow 1, Tensorfl
 
 In order to avoid the complexity of installing several engines for each particular model, the **basic engine installation** can set up one engine per framework to be compatible with the majority of models, reducing not only complexity for the user, but the amount of disk space used by all the extra engines.
 
-JDLL provides direct methods to install the basic engines with just one or a couple of lines. First, the creation of an `EngineManager` instance from the package `io.bioimage.modelrunner.engine.installation` is necessary. It can be done like the following:
+JDLL provides direct methods to install the basic engines with just one or a couple of lines. First, the creation of an `EngineInstall` instance from the package `io.bioimage.modelrunner.engine.installation` is necessary. It can be done like the following:
 ```
 String installationDir = "/path/where/we/want/to/install/the/engines";
-EngineManagement manager = EngineManagement.createManager(installationDir);
+EngineInstall manager = EngineInstall.createInstaller(installationDir);
 ``` 
 
 Once created, the following methods are available
