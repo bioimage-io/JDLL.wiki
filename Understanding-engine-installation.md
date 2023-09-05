@@ -42,27 +42,27 @@ Certain pairs of DL frameworks cannot be loaded in the same classloader due to s
       boolean cpu = true;
       boolean gpu = true;
       String dir = "/path/to/wanted/engines/dir";
-      EngineManagement.installEngineWithArgsInDir(framework, version, cpu, gpu, dir);
+      EngineInstall.installEngineWithArgsInDir(framework, version, cpu, gpu, dir);
       ```
       
    * If we have a certain [Bioimage.io](https://bioimage.io/#/) model and we want to install the engines compatible with it:
       ```
       String modelName = "Neuron Segmentation in EM (Membrane Prediction)";
       String dir = "/path/to/wanted/engines/dir";
-      EngineManagement.installEnginesForModelByNameinDir(modelName, dir);
+      EngineInstall.installEnginesForModelByNameinDir(modelName, dir);
       ```
       we can also use the model ID:
       ```
       String modelID = "10.5281/zenodo.5874741/5874742";
       String dir = "/path/to/wanted/engines/dir";
-      EngineManagement.installEnginesForModelByNameinDir(modelID, dir);
+      EngineInstall.installEnginesForModelByNameinDir(modelID, dir);
       ```
       
       or directly provide the model folder and install the engines required for that model. Note that this only works for [Bioimage.io](https://bioimage.io/#/) models that contain the [rdf.yaml specs file](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) in the folder:
       ```
       String modelFolder = "/path/to/model/folder";
       String dir = "/path/to/wanted/engines/dir";
-      EngineManagement.installEnginesinDirForModelInFolder(modelFolder, dir);
+      EngineInstall.installEnginesinDirForModelInFolder(modelFolder, dir);
       ```
       
       In the explained examples, the engines installed will be specified by the weights in the rdf.yaml files of the selected models. However regard that only the [engines supported by JDLL](https://github.com/bioimage-io/JDLL/blob/main/README.md#supported-engines) will be installed. These are torchscript (pytorch), tensorflow_saved_model_bundled (tensorflow) and onnx.
@@ -88,4 +88,4 @@ A full list of all the available engines in JDLL can be found [here](https://git
 Note that the model runner will be in **constant development** and that it is open to community collaboration, so **pull requests** to the official repository of the model runner to improve functionality or to add new engines are **very welcomed**.
 
 
-A detailed explanation and description of the methods that JDLL provides to manage the engine installation is described [here](https://github.com/bioimage-io/JDLL/wiki/Engine-Installation-(EngineManagement)).
+A detailed explanation and description of the methods that JDLL provides to manage the engine installation is described [here](https://github.com/bioimage-io/JDLL/wiki/Engine-Installation-(EngineInstall)).
