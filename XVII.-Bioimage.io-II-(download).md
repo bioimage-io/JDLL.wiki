@@ -4,7 +4,7 @@ The thigh integration with the Bioimage.io model repo allows retrieving the mode
 
 # Download Bioimage.io models
 
-Similarly to how JDLL provides [methods to install easily Deep Learning frameworks](https://github.com/bioimage-io/JDLL/wiki/Engine-Management#installation-of-deep-learning-frameworks), it is also equiped with tools to download the models available in the Bioimage.io repo.
+Similarly to how JDLL provides [methods to install easily Deep Learning frameworks](https://github.com/bioimage-io/JDLL/wiki/VI.-Engine-Installation-(EngineInstall)), it is also equiped with tools to download the models available in the Bioimage.io repo.
 
 ## Non-static methods
 
