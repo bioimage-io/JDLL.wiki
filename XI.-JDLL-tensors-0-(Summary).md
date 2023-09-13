@@ -43,7 +43,7 @@ Once the ImgLib2 `RandomAccessibleInterval` or the ImgLib2 `Img` or `ArrayImg` h
 
 #### `Tensor.build(final String tensorName, final String axes, final RandomAccessibleInterval< T > data)`
 Builds a JDLL tensor using the `tensorName` which is in some DL frameworks used to identify the tensor in the model, the `axes` which are useful to convert the JDLL tensor into the corresponding DL framework tensor and the data stored in the `data` argument.
-* `tensorName`: name of the tensor as given in the model (among the [currently supported DL frameworks](https://github.com/bioimage-io/JDLL/wiki/Engine-Management#supported-deep-learning--frameworks) it is only important for Tensorflow).
+* `tensorName`: name of the tensor as given in the model (among the [currently supported DL frameworks](https://github.com/bioimage-io/JDLL/wiki/I.-List-of-supported-engines) it is only important for Tensorflow).
 * `axes`: String representing the order of the dimensions (axes) of the tensor. For example `axes = "bcyx"` means that the tensor has for dimensions. The first one, `b` is `batch_size`, `c` means `channels`, `y` means `height` and `x` is `width`. For more info about the axes click [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) and look for the word `axes`. 
 * `data`: data of the tensor as an ImgLib2 `Img`, `ArrayImg`, `RandomAccessibleInterval` or similar.
 
@@ -59,7 +59,7 @@ This method creates a completely empty tensor. The backend object that would con
 
 This output tensor will be able to adapt and digest any ouptut tensor of any size or any data type as long as it fulfils the `axes` contraint of the number of dimensions (it must be the same as the number of characters in the `axes` String).
 
-* `tensorName`: name of the tensor as given in the model (among the [currently supported DL frameworks](https://github.com/bioimage-io/JDLL/wiki/Engine-Management#supported-deep-learning--frameworks) it is only important for Tensorflow).
+* `tensorName`: name of the tensor as given in the model (among the [currently supported DL frameworks](https://github.com/bioimage-io/JDLL/wiki/I.-List-of-supported-engines) it is only important for Tensorflow).
 * `axes`: String representing the order of the dimensions (axes) of the tensor. For example `axes = "bcyx"` means that the tensor has for dimensions. The first one, `b` is `batch_size`, `c` means `channels`, `y` means `height` and `x` is `width`. For more info about the axes click [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) and look for the word `axes`. 
 
 
@@ -69,7 +69,7 @@ This method creates a blank JDLL tensor. The backend contains an ImgLib2 `Random
 
 The output tensor dimensions have to be equal to `shape` and the data type has to be the same as `dtype`.
 
-* `tensorName`: name of the tensor as given in the model (among the [currently supported DL frameworks](https://github.com/bioimage-io/JDLL/wiki/Engine-Management#supported-deep-learning--frameworks) it is only important for Tensorflow).
+* `tensorName`: name of the tensor as given in the model (among the [currently supported DL frameworks](https://github.com/bioimage-io/JDLL/wiki/I.-List-of-supported-engines) it is only important for Tensorflow).
 
 * `axes`: String representing the order of the dimensions (axes) of the tensor. For example `axes = "bcyx"` means that the tensor has for dimensions. The first one, `b` is `batch_size`, `c` means `channels`, `y` means `height` and `x` is `width`. For more info about the axes click [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) and look for the word `axes`. 
 
@@ -79,7 +79,7 @@ The output tensor dimensions have to be equal to `shape` and the data type has t
 
 #### `Tensor.build(final String tensorName, final String axes, final RandomAccessibleInterval< T > data)`
 
-The last option to build an output tensor allocating data is to create a JDLL tensor using [this method](https://github.com/bioimage-io/JDLL/wiki/Create-JDLL-tensors#tensorbuildfinal-string-tensorname-final-string-axes-final-randomaccessibleinterval-t--data) as long as the input argument `data` has the same dimensions and data type as the actual output tensor.
+The last option to build an output tensor allocating data is to create a JDLL tensor using [this method](https://github.com/bioimage-io/JDLL/wiki/XII.-JDLL-tensors-I-(Tensor)#tensor-tensorbuild-final-string-tensorname-final-string-axes-final-randomaccessibleinterval-data-) as long as the input argument `data` has the same dimensions and data type as the actual output tensor.
 
 
 # Set data
