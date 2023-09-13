@@ -108,7 +108,7 @@ Below there is an example using the method.
 
 ```
 String framework = "tensorflow";
-List<DeepLearningVersion> allVersions = AvailableEngines.filterByFrameworkForOS();
+List<DeepLearningVersion> allVersions = AvailableEngines.filterByFrameworkForOS(framework);
 
 System.out.println(allVersions .get(0).getFramework());
 System.out.println(allVersions.size());
