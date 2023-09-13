@@ -9,13 +9,13 @@ The examples for JDLL use Jython because it supports Java and uses Python syntax
 In addition, Jython scripts can be then used in softwares such as Icy or Fiji to create Image Processing tasks together with the tools they have available.
 
 The following subsections provide essential instructions to use JDLL in Jyhton scripts:
-- [0. Setting Up JDLL](https://github.com/bioimage-io/JDLL#0-setting-up-jdll-1)
-- [1. Downloading a model (optional)](https://github.com/bioimage-io/JDLL#1-getting-a-model-optional-1)
-- [2. Installing DL engines](https://github.com/bioimage-io/JDLL#2-installing-dl-engines-1)
-- [3. Creating the tensors](https://github.com/bioimage-io/JDLL#3-creating-the-tensors-1)
-- [4. Loading the model](https://github.com/bioimage-io/JDLL#4-loading-the-model-1)
-- [5. Running the model](https://github.com/bioimage-io/JDLL#5-running-the-model-1)
-- [6. Closing the model and the tensors](https://github.com/bioimage-io/JDLL#6-closing-the-model-and-the-tensors-1)
+- [0. Setting Up JDLL](https://github.com/bioimage-io/JDLL/wiki/III.-Quickstart-for-analysts-scripting#0-setting-up-jdll)
+- [1. Downloading a model (optional)](https://github.com/bioimage-io/JDLL/wiki/III.-Quickstart-for-analysts-scripting#1-downloading-a-model-optional)
+- [2. Installing DL engines](https://github.com/bioimage-io/JDLL/wiki/III.-Quickstart-for-analysts-scripting#2-installing-dl-engines)
+- [3. Creating the tensors](https://github.com/bioimage-io/JDLL/wiki/III.-Quickstart-for-analysts-scripting#3-creating-the-tensors)
+- [4. Loading the model](https://github.com/bioimage-io/JDLL/wiki/III.-Quickstart-for-analysts-scripting#4-loading-the-model)
+- [5. Running the model](https://github.com/bioimage-io/JDLL/wiki/III.-Quickstart-for-analysts-scripting#5-running-the-model)
+- [6. Closing the model and the tensors](https://github.com/bioimage-io/JDLL/wiki/III.-Quickstart-for-analysts-scripting#6-closing-the-model-and-the-tensors)
 
 Note that the [JDLL Wiki](https://github.com/bioimage-io/JDLL/wiki) contains an extensive documentation of the JDLL API. The API methods can be used with Jython. Consider going over the API to get a more in-depth idea of the scripting possibilities of JDLL.
 
@@ -68,7 +68,7 @@ Output:
 ```
 Great success!
 ```
-More information on how to download  Bioimage.io models can be found [here](https://github.com/bioimage-io/JDLL/wiki/Engine-Installation-(EngineInstall)). Note that all the methods decribed in JAva can be used in a pythonic way with Jytho. The static ones do not need the instantiation of a class and the non-static ones do require it.
+More information on how to download  Bioimage.io models can be found [here](https://github.com/bioimage-io/JDLL/wiki/XVII.-Bioimage.io-II-(download)). Note that all the methods decribed in JAva can be used in a pythonic way with Jytho. The static ones do not need the instantiation of a class and the non-static ones do require it.
 
 
 
@@ -115,7 +115,7 @@ Output:
 ```
 Great success!
 ```
-The Wiki covers extensively engine installation ([here](https://github.com/bioimage-io/JDLL/wiki/Understanding-engine-installation) and [here](https://github.com/bioimage-io/JDLL/wiki/Engine-Installation-(EngineInstall))). In addtion JDLL also includes methods to manage the engines and know: [the information about each engine](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-I-(DeepLearningVersion)), [which engines are supported](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-II-(AvailableEngines)) and [which engines have already been installed](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-III-(InstalledEngines)) Again, not that the methods explained in the Wiki can easily be used in Jython scripts.
+The Wiki covers extensively engine installation ([here](https://github.com/bioimage-io/JDLL/wiki/V.-Understanding-engine-installation) and [here](https://github.com/bioimage-io/JDLL/wiki/VI.-Engine-Installation-(EngineInstall))). In addtion JDLL also includes methods to manage the engines and know: [the information about each engine](https://github.com/bioimage-io/JDLL/wiki/VIII.-Engine-Management-I-(DeepLearningVersion)), [which engines are supported](https://github.com/bioimage-io/JDLL/wiki/VIV.-Engine-Management-II-(AvailableEngines)) and [which engines have already been installed](https://github.com/bioimage-io/JDLL/wiki/X.-Engine-Management-III-(InstalledEngines)) Again, not that the methods explained in the Wiki can easily be used in Jython scripts.
 
 In addition, a more detailed Jython script with an example on how to install an engine can be found [here](https://github.com/bioimage-io/JDLL/blob/main/scripts/example-download-engine.py).
 
@@ -152,7 +152,7 @@ outputBlankTensor = Tensor.buildBlankTensor("conv2d_19",
 
 ```
 
-More information about tensors can be found in the [JDLL wiki](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)).
+More information about tensors can be found in the [JDLL wiki](https://github.com/bioimage-io/JDLL/wiki/XII.-JDLL-tensors-I-(Tensor)).
 
 Another option is to create the tensors directly from images are open on the software. The next example shows how an `ImagePlus` opened by Fiji can be converted into a tensor.
 ```python
@@ -202,13 +202,13 @@ A complete example that contains tensor creation from Fiji ImagePlus images can 
 
 
 ## 4. Loading the model
-Before making inference with a model, it needs to be loaded. Similar to [tensor creation](https://github.com/bioimage-io/JDLL#3-creating-the-tensors) JDLL provides an unified way to load models from any DL framework.
+Before making inference with a model, it needs to be loaded. Similar to [tensor creation](https://github.com/bioimage-io/JDLL/wiki/III.-Quickstart-for-analysts-scripting#3-creating-the-tensors) JDLL provides an unified way to load models from any DL framework.
 
-Loading a model implies first defining which engine is going to be used for the model and then loading the model. The engine is defined as an instance of the class `io.bioimage.modelrunner.engine.EngineInfo`. The engine used to load a model can be either the exact same version wanted, or a [compatible](https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions) one. Using the exact same version guarantees that the model loading and inference are going to be smooth but implies that many more engines will have to be installed.
+Loading a model implies first defining which engine is going to be used for the model and then loading the model. The engine is defined as an instance of the class `io.bioimage.modelrunner.engine.EngineInfo`. The engine used to load a model can be either the exact same version wanted, or a [compatible](https://github.com/bioimage-io/JDLL/wiki/IV.-Potential-errors#compatible-versions) one. Using the exact same version guarantees that the model loading and inference are going to be smooth but implies that many more engines will have to be installed.
 
 An example of defining the `EngineInfo` instance needed to load a model is shown below. The engine required in this code is required to be the exact engine wanted.
 
-Note that `enginesDir` is the directory where the wanted engines have been installed. [Click here and look at the example in the redirected section](https://github.com/bioimage-io/JDLL#2-installing-dl-engines).
+Note that `enginesDir` is the directory where the wanted engines have been installed. [Click here and look at the example in the redirected section](https://github.com/bioimage-io/JDLL/wiki/III.-Quickstart-for-analysts-scripting#2-installing-dl-engines).
 ```python
 from io.bioimage.modelrunner.engine import EngineInfo
 
@@ -235,7 +235,7 @@ enginesDir = "/path/to/wanted/engines/dir"
 enigneInfoCompat = EngineInfo.defineCompatibleDLEngine(framework, version, cpu, gpu, enginesDir)
 ```
 
-The developer acknowledges that the class `io.bioimage.modelrunner.engine.EngineInfo` can be difficult to understand. This is why the [wiki contains a detailed sections trying to explain it in an understandable manner with several examples](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-I-(EngineInfo)).
+The developer acknowledges that the class `io.bioimage.modelrunner.engine.EngineInfo` can be difficult to understand. This is why the [wiki contains a detailed sections trying to explain it in an understandable manner with several examples](https://github.com/bioimage-io/JDLL/wiki/XIV.-Load-and-run-models-I-(EngineInfo)).
 
 Once the `EngineInfo` instance has been created, loading the model is easy. The only parameters needed now are the path to the `model folder` and the path to the `source file`.
 The model folder is the folder that contains the `.pb` file in Tensorflow, the `.pt` file in Pytorch and the `.onnx` file in Onnx. The source file is not needed for Tensorflow, is the path to the `.pt` file in Pytorch and the path to the `.onnx` file in Onnx.
@@ -282,7 +282,7 @@ Output:
 Great sucess!
 ```
 
-More information about loading models and models in general can be found in [this Wiki page](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-II-(Model)).
+More information about loading models and models in general can be found in [this Wiki page](https://github.com/bioimage-io/JDLL/wiki/XV.-Load-and-run-models-II-(Model)).
 
 In addition, a complete example showing how to load a Bioimage.io model can be found [here](https://github.com/bioimage-io/JDLL/blob/c037809a3695632487cc024bcefe93b529cc89fe/scripts/example-run-model-in-fiji.py#L87).
 
