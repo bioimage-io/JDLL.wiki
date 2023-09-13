@@ -77,8 +77,29 @@ Again it can be observed that JDLL considers Tensorflow 2.7.2 and 2.7.4 equivale
 | tensorflow | 2.7.4 |  |
 | tensorflow | 2.7.1 |  |
 | tensorflow | 2.7.0 |  |
-| tensorflow | 2.7.4 |  |
-| tensorflow | 2.7.4 |  |
-| tensorflow | 2.7.4 |  |
-| tensorflow | 2.7.4 |  |
-| tensorflow | 2.7.4 |  |
+| tensorflow | 2.4.1 |  |
+| tensorflow | 2.3.1 |  |
+| tensorflow | 1.15.0 |  |
+| tensorflow | 1.14.0 |  |
+| tensorflow | 1.13.1 |  |
+| tensorflow | 1.12.0 |  |
+| pytorch| 2.0.0 |  |
+| pytorch| 1.13.0 |  |
+| pytorch| 1.12.1 |  |
+| pytorch| 1.11.0 |  |
+| pytorch| 1.10.0 |  |
+| pytorch| 1.9.1 |  |
+| pytorch| 1.9.0 |  |
+| pytorch| 1.8.1 |  |
+| pytorch| 1.7.1 |  |
+| onnx| 18(1.13.1) |  |
+| onnx| 17(1.12.1) |  |
+| onnx| 16(1.11.0) |  |
+| onnx| 15(1.10.0) |  |
+| onnx| 14(1.9.0) |  |
+| onnx| 13(1.8.1) |  |
+| onnx| 12(1.7.0) |  |
+| onnx| 11(1.6.0) |  |
+| onnx| 10(1.5.2) |  |
+| onnx| 9(1.4.0) |  |
+| onnx| 8(1.3.1) |  |
