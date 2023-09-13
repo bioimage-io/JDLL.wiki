@@ -82,12 +82,12 @@ Installs the engines supported by JDLL that are required by the Bioimage.io mode
 * `enginesDir`: directory where the engines will be installed
 
 
-Instances of JDLL classes, such as [`ModelDescriptor`](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#rdfyaml-file-in-jdll) can also be used for the sam purpose, as it is explained below.
+Instances of JDLL classes, such as [`ModelDescriptor`](https://github.com/bioimage-io/JDLL/wiki/XVI.-Bioimage.io-I-(spec)#rdfyaml-file-in-jdll) can also be used for the sam purpose, as it is explained below.
 
 #### `EngineInstall.installEnginesForModelInDir(ModelDescriptor descriptor, String enginesDir)`
-Installs the engines supported by JDLL that are required by the Bioimage.io model, as specified in the `weights`field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file. The model is identified by the [ModelDescriptor](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io-models#rdfyaml-file-in-jdll) object that contains the rdf.yaml info.
+Installs the engines supported by JDLL that are required by the Bioimage.io model, as specified in the `weights`field of the [rdf.yaml](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md) file. The model is identified by the [ModelDescriptor](https://github.com/bioimage-io/JDLL/wiki/XVI.-Bioimage.io-I-(spec)#rdfyaml-file-in-jdll) object that contains the rdf.yaml info.
 
-* `descriptor`: [ModelDescriptor](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io-models#rdfyaml-file-in-jdll) object containing all the info of the rdf.yaml file
+* `descriptor`: [ModelDescriptor](https://github.com/bioimage-io/JDLL/wiki/XVI.-Bioimage.io-I-(spec)#rdfyaml-file-in-jdll) object containing all the info of the rdf.yaml file
 * `enginesDir`: directory where the engines will be installed
 
 
@@ -162,7 +162,7 @@ Regard that if any of the basic engines has already been installed, it will not 
 In order to keep track of the installation, this mehtod can be called before `manager.basicEngineInstallation()`. The method will return a map, where each key is the framework name plus the major version of the engine (pytorch1, tensorflow2...) and the value is a `DownloadTracker.TwoParameterConsumer<String, Double>` from the package `io.bioimage.modelrunner.bioimageio.download` that contains another `LinkedHashMap` internally where the key is the directory is the file being installed and the value is the progress of the installation over 1. 
 Regard that the map will only contain the engines that have not been installed, if any of the main engines has already been installed, it will not have a consumer to track its download, as tehre will be no download.
 
-The `Map` of `DownloadTracker.TwoParameterConsumer<String, Double>` can beused to track the download of the different engines in another thread. For more info similar to this, click [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#trackig-the-model-download-progress).
+The `Map` of `DownloadTracker.TwoParameterConsumer<String, Double>` can beused to track the download of the different engines in another thread. For more info similar to this, click [here](https://github.com/bioimage-io/JDLL/wiki/XVII.-Bioimage.io-II-(download)#tracking-the-model-download-progress).
 
 ### Auxiliary methods
 
