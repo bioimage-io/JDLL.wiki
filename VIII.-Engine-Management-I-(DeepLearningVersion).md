@@ -1,5 +1,5 @@
 # Introduction
-When JDLL is first installed it is "empty". To be able to run models, the corresponding Deep Learning (DL) frameworks (engines) have to be downloaded and setup ([explained here](https://github.com/bioimage-io/JDLL/wiki/Engine-Installation-(EngineInstall))).
+When JDLL is first installed it is "empty". To be able to run models, the corresponding Deep Learning (DL) frameworks (engines) have to be downloaded and setup ([explained here](https://github.com/bioimage-io/JDLL/wiki/VI.-Engine-Installation-(EngineInstall))).
 
 Each model might need a different DL framework and version, thus for several models the user might end up with many new engines installed. JDLL offers tools to keep track of what is available and what has been installed to minimize conflicts and improve user experience.
 
@@ -47,9 +47,9 @@ AvailableEngines availableEngines = g.fromJson(br, AvailableEngines.class);
 List<DeepLearningVersion> enginesList = availableEngines.getVersions();
 ```
 
-The `enginesList` variable will contain a `List` of all the engines that JDLL supports. However, the classes  [`io.bioimage.modelrunner.versionmanagement.AvailableEngines`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-II-(AvailableEngines)) or [`io.bioimage.modelrunner.versionmanagement.InstalledEngines`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-III-(InstalledEngines)) beter helpful methods to get the engines supported by JDLL and installed in the system respectively. These methods allow retrieving lists of `DeepLearningVesion` instances filtered by certain fields using methods such as [`InstalledEngines.checkEngineWithArgsInstalled(String framework, String version, Boolean cpu, Boolean gpu, Boolean rosetta, Integer minJavaVersion, String enginesDir)`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-III-(InstalledEngines)).
+The `enginesList` variable will contain a `List` of all the engines that JDLL supports. However, the classes  [`io.bioimage.modelrunner.versionmanagement.AvailableEngines`](https://github.com/bioimage-io/JDLL/wiki/VIV.-Engine-Management-II-(AvailableEngines)) or [`io.bioimage.modelrunner.versionmanagement.InstalledEngines`](https://github.com/bioimage-io/JDLL/wiki/X.-Engine-Management-III-(InstalledEngines)) beter helpful methods to get the engines supported by JDLL and installed in the system respectively. These methods allow retrieving lists of `DeepLearningVesion` instances filtered by certain fields using methods such as [`InstalledEngines.checkEngineWithArgsInstalled(String framework, String version, Boolean cpu, Boolean gpu, Boolean rosetta, Integer minJavaVersion, String enginesDir)`](https://github.com/bioimage-io/JDLL/wiki/X.-Engine-Management-III-(InstalledEngines)#listdeeplearningversion-installedenginescheckenginewithargsinstalledstring-framework-string-version-boolean-cpu-boolean-gpu-boolean-rosetta-integer-minjavaversion-string-enginesdir).
 
-The other way to create a `DeepLearningVersion` object is to use a method from its class [`DeepLearningVersion.fromFile(File engineDir)`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-I-(DeepLearningVersion)#deeplearningversion-deeplearningversionfromfilefile-enginedir).
+The other way to create a `DeepLearningVersion` object is to use a method from its class [`DeepLearningVersion.fromFile(File engineDir)`](https://github.com/bioimage-io/JDLL/wiki/VIII.-Engine-Management-I-(DeepLearningVersion)#deeplearningversion-deeplearningversionfromfilefile-enginedir).
 
 #### `DeepLearningVersion DeepLearningVersion.fromFile(File engineDir)`
 Method that creates a `DeepLearningVesion` instance contain all the information about an engine from its folder name when installed.
@@ -145,7 +145,7 @@ that corresponds to the engine defined by: Pytorch-10000-10000-windows-x86_64-CP
 
 #### `List<String> checkMissingJars()`
 
-Method that returns all the missing jars of an installed engine. If the `DeepLearningVersion` instance was created with the [`DeepLearningVersion.fromFile(File engineDir)`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-I-(DeepLearningVersion)#deeplearningversion-deeplearningversionfromfilefile-enginedir) method and `engineDir` argument did not exist, all the jars will be undestood as missing JARs.
+Method that returns all the missing jars of an installed engine. If the `DeepLearningVersion` instance was created with the [`DeepLearningVersion.fromFile(File engineDir)`](https://github.com/bioimage-io/JDLL/wiki/VIII.-Engine-Management-I-(DeepLearningVersion)#deeplearningversion-deeplearningversionfromfilefile-enginedir) method and `engineDir` argument did not exist, all the jars will be undestood as missing JARs.
 
 However, if the engine referenced by the object is correctly installed, an empty list will be returned.
 
