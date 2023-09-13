@@ -65,9 +65,9 @@ Certain pairs of DL frameworks cannot be loaded in the same classloader due to s
       EngineInstall.installEnginesinDirForModelInFolder(modelFolder, dir);
       ```
       
-      In the explained examples, the engines installed will be specified by the weights in the rdf.yaml files of the selected models. However regard that only the [engines supported by JDLL](https://github.com/bioimage-io/JDLL/blob/main/README.md#supported-engines) will be installed. These are torchscript (pytorch), tensorflow_saved_model_bundled (tensorflow) and onnx.
+      In the explained examples, the engines installed will be specified by the weights in the rdf.yaml files of the selected models. However regard that only the [engines supported by JDLL](https://github.com/bioimage-io/JDLL/wiki/I.-List-of-supported-engines) will be installed. These are torchscript (pytorch), tensorflow_saved_model_bundled (tensorflow) and onnx.
       
-      For more information, please read the wiki page about [engine management and installation](TODO add link)
+      For more information, please read the wiki page about [engine management and installation](https://github.com/bioimage-io/JDLL/wiki/VI.-Engine-Installation-(EngineInstall))
 
 ### Supported engines
 
@@ -83,9 +83,9 @@ Currently, the following DLframeworks are supported:
 
 The information about the engines supported currently by the model runner, for which OS and architectures and which JAR files are required for each of the engines is stored in [this json file](https://github.com/bioimage-io/model-runner-java/blob/main/src/main/resources/availableDLVersions.json).
 
-A full list of all the available engines in JDLL can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines).
+A full list of all the available engines in JDLL can be found [here](https://github.com/bioimage-io/JDLL/wiki/I.-List-of-supported-engines).
 
 Note that the model runner will be in **constant development** and that it is open to community collaboration, so **pull requests** to the official repository of the model runner to improve functionality or to add new engines are **very welcomed**.
 
 
-A detailed explanation and description of the methods that JDLL provides to manage the engine installation is described [here](https://github.com/bioimage-io/JDLL/wiki/Engine-Installation-(EngineInstall)).
+A detailed explanation and description of the methods that JDLL provides to manage the engine installation is described [here](https://github.com/bioimage-io/JDLL/wiki/VI.-Engine-Installation-(EngineInstall)).
