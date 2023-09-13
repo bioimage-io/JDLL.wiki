@@ -1,12 +1,12 @@
 # Quickstart
 The next section (~10 min read) provides essential instructions for using JDLL divided in the following subsections:
-- [0. Setting Up JDLL](https://github.com/bioimage-io/JDLL#0-setting-up-jdll)
-- [1. Downloading a model (optional)](https://github.com/bioimage-io/JDLL#1-getting-a-model-optional)
-- [2. Installing DL engines](https://github.com/bioimage-io/JDLL#2-installing-dl-engines)
-- [3. Creating the tensors](https://github.com/bioimage-io/JDLL#3-creating-the-tensors)
-- [4. Loading the model](https://github.com/bioimage-io/JDLL#4-loading-the-model)
-- [5. Running the model](https://github.com/bioimage-io/JDLL#5-running-the-model)
-- [6. Closing the model and the tensors](https://github.com/bioimage-io/JDLL#6-closing-the-model-and-the-tensors)
+- [0. Setting Up JDLL](https://github.com/bioimage-io/JDLL/wiki/II.-Quickstart-for-developers#0-setting-up-jdll)
+- [1. Downloading a model (optional)](https://github.com/bioimage-io/JDLL/wiki/II.-Quickstart-for-developers#1-downloading-a-model-optional)
+- [2. Installing DL engines](https://github.com/bioimage-io/JDLL/wiki/II.-Quickstart-for-developers#2-installing-dl-engines)
+- [3. Creating the tensors](https://github.com/bioimage-io/JDLL/wiki/II.-Quickstart-for-developers#3-creating-the-tensors)
+- [4. Loading the model](https://github.com/bioimage-io/JDLL/wiki/II.-Quickstart-for-developers#4-loading-the-model)
+- [5. Running the model](https://github.com/bioimage-io/JDLL/wiki/II.-Quickstart-for-developers#5-running-the-model)
+- [6. Closing the model and the tensors](https://github.com/bioimage-io/JDLL/wiki/II.-Quickstart-for-developers#6-closing-the-model-and-the-tensors)
 
 ## 0. Setting Up JDLL
 
@@ -31,7 +31,7 @@ Download the dependency and include it in your project
    </repository>
    ```
 ## 1. Downloading a model (optional)
-If a model from the supported by JDLL is already available you can skip this step. Note that for Tensorflow the models need to be saved in the [`SavdModel`](https://www.tensorflow.org/guide/saved_model) format.
+If a model from the supported by JDLL is already available you can skip this step. Note that for Tensorflow the models need to be saved in the [`SavedModel`](https://www.tensorflow.org/guide/saved_model) format.
 
 If no model is available, a good starting point is downloading any of the models of the [Bioimage.io respository](https://bioimage.io/#/). The download can be done manually or using JDLL. Bioimag.io is seamlessly integrated into JDLL, offering multiple methods to effortlessly mange and use its models.
 
@@ -58,7 +58,7 @@ Output:
 ```
 Great success!
 ```
-More information on how to download  Bioimage.io models can be found [here](https://github.com/bioimage-io/JDLL/wiki/Engine-Installation-(EngineManagement)).
+More information on how to download  Bioimage.io models can be found [here](https://github.com/bioimage-io/JDLL/wiki/XVII.-Bioimage.io-II-(download)).
 
 
 
@@ -101,7 +101,7 @@ Output:
 ```
 Great success!
 ```
-The Wiki convers extensively engine installation ([here](https://github.com/bioimage-io/JDLL/wiki/Understanding-engine-installation) and [here](https://github.com/bioimage-io/JDLL/wiki/Engine-Installation-(EngineManagement))). In addtion JDLL also includes methods to manage the engines and know: [the information about each engine](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-I-(DeepLearningVersion)), [which engines are supported](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-II-(AvailableEngines)) and [which engines have already been installed](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-III-(InstalledEngines))
+The Wiki convers extensively engine installation ([here](https://github.com/bioimage-io/JDLL/wiki/V.-Understanding-engine-installation) and [here](https://github.com/bioimage-io/JDLL/wiki/VI.-Engine-Installation-(EngineInstall))). In addtion JDLL also includes methods to manage the engines and know: [the information about each engine](https://github.com/bioimage-io/JDLL/wiki/VIII.-Engine-Management-I-(DeepLearningVersion)), [which engines are supported](https://github.com/bioimage-io/JDLL/wiki/VIV.-Engine-Management-II-(AvailableEngines)) and [which engines have already been installed](https://github.com/bioimage-io/JDLL/wiki/X.-Engine-Management-III-(InstalledEngines))
 
 
 
@@ -131,17 +131,17 @@ Tensor<FloatType> ouptutBlankTensor = Tensor.buildBlankTensor("conv2d_19",
 
 ```
 
-More information about tensors can be found in the [JDLL wiki](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)).
+More information about tensors can be found in the [JDLL wiki](https://github.com/bioimage-io/JDLL/wiki/XII.-JDLL-tensors-I-(Tensor)).
 
 
 ## 4. Loading the model
-Before making inference with a model, it needs to be loaded. Similar to [tensor creation](https://github.com/bioimage-io/JDLL#3-creating-the-tensors) JDLL provides an unified way to load models from any DL framework.
+Before making inference with a model, it needs to be loaded. Similar to [tensor creation](https://github.com/bioimage-io/JDLL/wiki/II.-Quickstart-for-developers#3-creating-the-tensors) JDLL provides an unified way to load models from any DL framework.
 
-Loading a model implies first defining which engine is going to be used for the model and then loading the model. The engine is defined as an instance of the class `io.bioimage.modelrunner.engine.EngineInfo`. The engine used to load a model can be either the exact same version wanted, or a [compatible](https://github.com/bioimage-io/JDLL/wiki/Potential-errors#compatible-versions) one. Using the exact same version guarantees that the model loading and inference are going to be smooth but implies that many more engines will have to be installed.
+Loading a model implies first defining which engine is going to be used for the model and then loading the model. The engine is defined as an instance of the class `io.bioimage.modelrunner.engine.EngineInfo`. The engine used to load a model can be either the exact same version wanted, or a [compatible](https://github.com/bioimage-io/JDLL/wiki/IV.-Potential-errors#compatible-versions) one. Using the exact same version guarantees that the model loading and inference are going to be smooth but implies that many more engines will have to be installed.
 
 An example of defining the `EngineInfo` instance needed to load a model is shown below. The engine required in this code is required to be the exact engine wanted.
 
-Note that `String enginesDir` is the directory where the wanted engines have been installed. [Click here and look at the example in the redirected section](https://github.com/bioimage-io/JDLL#2-installing-dl-engines).
+Note that `String enginesDir` is the directory where the wanted engines have been installed. [Click here and look at the example in the redirected section](https://github.com/bioimage-io/JDLL/wiki/II.-Quickstart-for-developers#2-installing-dl-engines).
 ```java
 String framework = "tensorflow";
 String version = "2.11.0";
@@ -164,7 +164,7 @@ String enginesDir = "/path/to/wanted/engines/dir";
 EngineInfo enigneInfoCompat = EngineInfo.defineCompatibleDLEngine(framework, version, cpu, gpu, enginesDir);
 ```
 
-The developer acknowledges that the class `io.bioimage.modelrunner.engine.EngineInfo` can be difficult to understand. This is why the [wiki contains a detailed sections trying to explain it in an understandable manner with several examples](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-I-(EngineInfo)).
+The developer acknowledges that the class `io.bioimage.modelrunner.engine.EngineInfo` can be difficult to understand. This is why the [wiki contains a detailed sections trying to explain it in an understandable manner with several examples](https://github.com/bioimage-io/JDLL/wiki/XIV.-Load-and-run-models-I-(EngineInfo)).
 
 Once the `EngineInfo` instance has been created, loading the model is easy. The only parameters needed now are the path to the `model folder` and the path to the `source file`.
 The model folder is the folder that contains the `.pb` file in Tensorflow, the `.pt` file in Pytorch and the `.onnx` file in Onnx. The source file is not needed for Tensorflow, is the path to the `.pt` file in Pytorch and the path to the `.onnx` file in Onnx.
@@ -207,7 +207,7 @@ Output:
 Great sucess!
 ```
 
-More information about loading models and models in general can be found in [this Wiki page](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-II-(Model)).
+More information about loading models and models in general can be found in [this Wiki page](https://github.com/bioimage-io/JDLL/wiki/XV.-Load-and-run-models-II-(Model)).
 
 
 
