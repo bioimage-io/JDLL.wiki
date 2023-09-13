@@ -37,11 +37,11 @@ In order to ensure the maximum coverage of models running smoothly while trying 
 When trying to load a model which requires Tensorflow 2.7.0, JDLL will look for a compatible version installed and if there is no version installed it will not load the model. This means that as long as there exists any Tensorflow 2 installed, JDLL will try to load the model.
 Same happens with Pytorch 1 or Tensorflow 1. **Note that trying to load it does not guarantee that it will be able to load well**. The only guarantee to load correctly a DL model, is to use the engine of the exact same version as the one it was trained with.
 
-For more information about loading a model with acompatible installed version or with the exact required version please click [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#load-bioimageio-models) or [here](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models#loading-a-model).
+For more information about loading a model with acompatible installed version or with the exact required version please click [here](https://github.com/bioimage-io/JDLL/wiki/XIV.-Load-and-run-models-I-(EngineInfo)) or [here](https://github.com/bioimage-io/JDLL/wiki/XV.-Load-and-run-models-II-(Model)).
 
-**The safest approach is always to try to load the models with the exact engine version that was used for training. The next safest approach is to install the most recent version of every framework and major version and run all the models with them.** With this the vast majority of models will be covered and the engines installed will be very few, saving memory. JDLL provides methods ready-to-go methods for directly installing the newest engine for every framework and major version. For more info click [here](https://github.com/bioimage-io/JDLL/wiki/Engine-Management#basic-engine-installation).
+**The safest approach is always to try to load the models with the exact engine version that was used for training. The next safest approach is to install the most recent version of every framework and major version and run all the models with them.** With this the vast majority of models will be covered and the engines installed will be very few, saving memory. JDLL provides methods ready-to-go methods for directly installing the newest engine for every framework and major version. For more info click [here](https://github.com/bioimage-io/JDLL/wiki/V.-Understanding-engine-installation).
 
-If you find that loading and running a model fails, one of the approaches to try to solve the error is to try to load the model with the exact version needed for training using either [`EngineInfo.defineDLEngine( String engine, String version, String jarsDirectory, boolean cpu, boolean gpu)`](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models#loading-a-model) or [`Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)`](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#modelcreatebioimageiomodelwithexactweigthsstring-bmzmodelfolder-string-enginesfolder).
+If you find that loading and running a model fails, one of the approaches to try to solve the error is to try to load the model with the exact version needed for training using either [`EngineInfo.defineDLEngine( String engine, String version, String jarsDirectory, boolean cpu, boolean gpu)`](https://github.com/bioimage-io/JDLL/wiki/XIV.-Load-and-run-models-I-(EngineInfo)#engineinfodefinedlenginestring-framework-string-version-boolean-cpu-boolean-gpu-string-jarsdirectory) or [`Model.createBioimageioModelWithExactWeigths(String bmzModelFolder, String enginesFolder)`](https://github.com/bioimage-io/JDLL/wiki/XV.-Load-and-run-models-II-(Model)#modelcreatebioimageiomodelwithexactweigthsstring-bmzmodelfolder-string-enginesfolder).
 
 On a side note, the degree of compatibility in JDLL depends ontwo factors. First, newer versions are more compatible, and second in importance, closer subversions are more compatible.
 
@@ -71,7 +71,7 @@ This issue will be addressed in the future with the adoption of interprocessing.
 
 ## Needed engine is missing
 
-If the engine required to load a model have not been installed, the model will not be able to load. In order to be able to load a model, please first install the engine required. For more information, please click [here](https://github.com/bioimage-io/JDLL/wiki/Engine-Management), [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#load-bioimageio-models) or [here](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models).
+If the engine required to load a model have not been installed, the model will not be able to load. In order to be able to load a model, please first install the engine required. For more information, please click [here](https://github.com/bioimage-io/JDLL/wiki/VI.-Engine-Installation-(EngineInstall)), [here](https://github.com/bioimage-io/JDLL/wiki/X.-Engine-Management-III-(InstalledEngines)) or [here](https://github.com/bioimage-io/JDLL/wiki/XV.-Load-and-run-models-II-(Model)).
 
 ## Classloading problem
 
@@ -80,7 +80,7 @@ JDLL uses an engineered system of classloaders to avoid conflicts among Deep Lea
 
 In order to avoid this problem, JDLL provides an special method that allows setting the parent classloader of the engine classloader. The methods just require an extra argument, which should be a ClassLoader, when creating a model.
 
-For more complete information on how to do this click [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#providing-a-classloader) or [here](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models#providing-a-classloader).
+For more complete information on how to do this click [here](https://github.com/bioimage-io/JDLL/wiki/XV.-Load-and-run-models-II-(Model)#modelcreatedeeplearningmodel-string-modelfolder-string-modelsource-engineinfo-engineinfo-classloader-classloader) or [here](https://github.com/bioimage-io/JDLL/wiki/XVIII.-Bioimage.io-III-(load-models)#providing-a-classloader).
 
 
 # Loading Onnx models
