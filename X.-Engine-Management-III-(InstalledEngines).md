@@ -1,6 +1,6 @@
 # Introduction
 
-When JDLL is first installed it is "empty", to be able to run models, the corresponding Deep Learning (DL) frameworks (engines) are need to be downloaded and setup ([explained here](https://github.com/bioimage-io/JDLL/wiki/Engine-Installation-(EngineInstall))).
+When JDLL is first installed it is "empty", to be able to run models, the corresponding Deep Learning (DL) frameworks (engines) are need to be downloaded and setup ([explained here](https://github.com/bioimage-io/JDLL/wiki/VI.-Engine-Installation-(EngineInstall))).
 
 Each model might need a different DL framework and version, thus for several models the user might end up with many new engines installed. JDLL offers tools to keep track of what is available and what has been installed to minimize conflicts and improve user experience.
 
@@ -16,7 +16,7 @@ Class that contains a collection of methods to get information about the already
 
 All the information about all the engines that can be installed and used by JDLL can be found in the [engines JSON file](https://github.com/bioimage-io/JDLL/blob/main/src/main/resources/availableDLVersions.json). This file enumerates all the engines available in JDLL together with the name of their DL framework, the version number in Python, the version number in Java, the operating system that supports it, the minimum Java version required to use it, whether it supports GPU or not, whether it supports CPU or not, whether it supports [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) or not and all the JAR files that are needed to run the engine.
 
-The information of each of the engines can be instantiated as a `DeepLearningVersion` object to easily access each of its fields. This is better described in the JDLL Wiki page [Engine Management I (DeepLearningVersion)](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-I-(DeepLearningVersion)).
+The information of each of the engines can be instantiated as a `DeepLearningVersion` object to easily access each of its fields. This is better described in the JDLL Wiki page [Engine Management I (DeepLearningVersion)](https://github.com/bioimage-io/JDLL/wiki/VIII.-Engine-Management-I-(DeepLearningVersion)).
 
 ![alt text](https://raw.githubusercontent.com/bioimage-io/model-runner-java/main/wiki/engines_folders.png)
 
@@ -25,9 +25,9 @@ The information of each of the engines can be instantiated as a `DeepLearningVer
 ## Static methods
 
 #### `List<DeepLearningVersion> InstalledEngines.getAll(String enginesPath)`
-Method that returns a list of all the DL engines installed on the wanted directory. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
+Method that returns a list of all the DL engines installed on the wanted directory. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/VIII.-Engine-Management-I-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
 
-The method returns all the engines installed, even if they are not supported by the operating system or the Java version. To return only the engines installed completely compatible use [`InstalledEngines.getDownloadedForOS(String enginesPath)`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-(organization)#listdeeplearningversion-installedenginesgetdownloadedforosstring-enginespath).
+The method returns all the engines installed, even if they are not supported by the operating system or the Java version. To return only the engines installed completely compatible use [`InstalledEngines.getDownloadedForOS(String enginesPath)`](https://github.com/bioimage-io/JDLL/wiki/X.-Engine-Management-III-(InstalledEngines)#listdeeplearningversion-installedenginesgetdownloadedforosstring-enginespath).
 
 * enginesPath: directory where the engines are installed.
 
@@ -51,7 +51,7 @@ pytorch
 
 
 #### `List<DeepLearningVersion> InstalledEngines.getDownloadedForOS(String enginesPath)`
-Method that returns a list of all the DL engines installed on the wanted directory for the OS and Java version used. In addition, in the case the computer is using [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) the engines that do not support it are filtered too. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
+Method that returns a list of all the DL engines installed on the wanted directory for the OS and Java version used. In addition, in the case the computer is using [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) the engines that do not support it are filtered too. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/VIII.-Engine-Management-I-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
 
 * enginesPath: directory where the engines are installed.
 
@@ -75,10 +75,10 @@ pytorch
 
 
 #### `List<DeepLearningVersion> InstalledEngines.getDownloadedForFramework(String enginesPath, String framework)`
-Method that returns a list of all the DL engines installed on the wanted directory for a specific DL framework for the OS and Java version used. In addition, in the case the computer is using [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) the engines that do not support it are filtered too. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
+Method that returns a list of all the DL engines installed on the wanted directory for a specific DL framework for the OS and Java version used. In addition, in the case the computer is using [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) the engines that do not support it are filtered too. The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/VIII.-Engine-Management-I-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
 
 * enginesPath: directory where the engines are installed.
-* framework: DL framework for which the engines want to be retrieved. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines).
+* framework: DL framework for which the engines want to be retrieved. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/I.-List-of-supported-engines).
 
 Below there is an example using the method. The engine installation for the example is the one depicted in the image above:
 
@@ -121,7 +121,7 @@ Output:
 #### `boolean InstalledEngines.checkFrameworkVersionInstalled(String framework, String version, String enginesDir)`
 Method that searches if a DL engine from the wanted DL framework and version has been installed or not and returns `true` if it has or `false` otherwise. note that this method only looks for engines compatible with the OS and Java version used. In addition, in the case the computer is using [Rosetta](https://developer.apple.com/documentation/apple-silicon/about-the-rosetta-translation-environment) the engines that do not support it are filtered too.
 
-* framework: DL framework of interest. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines).
+* framework: DL framework of interest. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/I.-List-of-supported-engines).
 * version: version of the DL framework of interest
 * enginesDir: directory where the engines are installed.
 
@@ -151,9 +151,9 @@ false
 
 Method to find and engine among the ones installed by setting the wanted parameters. The engines filtered are only the ones from the system OS (either Windows, Linux or MacOS).
 
-The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
+The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/VIII.-Engine-Management-I-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
 
-* framework: name of the DL framework, if `null` it will look for any DL framework. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines).
+* framework: name of the DL framework, if `null` it will look for any DL framework. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/I.-List-of-supported-engines).
 * version: version of the DL framework of interest, if `null` it will look for any version
 * cpu: whether it supports CPU or not, if `null` it will look for both
 * gpu: whether it supports GPU or not, if `null` it will look for both
@@ -321,11 +321,11 @@ Output (no engine is retrieved because all the engines require at least Java 8, 
 
 #### `List<DeepLearningVersion> InstalledEngines.checkEngineWithArgsInstalledForOS(String framework, String version, Boolean cpu, Boolean gpu, String enginesDir)`
 
-Method similar to [`InstalledEngines.checkEngineWithArgsInstalled(String framework, String version, Boolean cpu, Boolean gpu, Boolean rosetta, Integer minJavaVersion, String enginesDir)`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-III-(InstalledEngines)#listdeeplearningversion-installedenginescheckenginewithargsinstalledstring-framework-string-version-boolean-cpu-boolean-gpu-boolean-rosetta-integer-minjavaversion-string-enginesdir). The difference is that this method has the arguments defining the system (`rosetta` and `minJavaVersion`) set automatically. They cannot be set to `null` or any other value, their value will be the value of the system that is running the software. Thus this method will be equivalent to the other when the values for the arguments `rosetta` and `minJavaVersion` align with the reality of the process. For example, in a process where Rosetta is being used and the Java version of the JVM is 8, `InstalledEngines.checkEngineWithArgsInstalledForOS(null, null, null, null, enginesDir)` and `InstalledEngines.checkEngineWithArgsInstalled(null, null, null, null, true, 8, enginesDir)` are equivalent.
+Method similar to [`InstalledEngines.checkEngineWithArgsInstalled(String framework, String version, Boolean cpu, Boolean gpu, Boolean rosetta, Integer minJavaVersion, String enginesDir)`](https://github.com/bioimage-io/JDLL/wiki/X.-Engine-Management-III-(InstalledEngines)#listdeeplearningversion-installedenginescheckenginewithargsinstalledstring-framework-string-version-boolean-cpu-boolean-gpu-boolean-rosetta-integer-minjavaversion-string-enginesdir). The difference is that this method has the arguments defining the system (`rosetta` and `minJavaVersion`) set automatically. They cannot be set to `null` or any other value, their value will be the value of the system that is running the software. Thus this method will be equivalent to the other when the values for the arguments `rosetta` and `minJavaVersion` align with the reality of the process. For example, in a process where Rosetta is being used and the Java version of the JVM is 8, `InstalledEngines.checkEngineWithArgsInstalledForOS(null, null, null, null, enginesDir)` and `InstalledEngines.checkEngineWithArgsInstalled(null, null, null, null, true, 8, enginesDir)` are equivalent.
 
-The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/Engine-Management-Extra-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
+The output is a `List` of instances of [`DeepLearningVersion`](https://github.com/bioimage-io/JDLL/wiki/VIII.-Engine-Management-I-(DeepLearningVersion)) from which the wanted information about the engine can be obtained.
 
-* framework: name of the DL framework, if `null` it will look for any DL framework. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/List-of-supported-engines).
+* framework: name of the DL framework, if `null` it will look for any DL framework. The list of possible frameworks can be found [here](https://github.com/bioimage-io/JDLL/wiki/I.-List-of-supported-engines).
 * version: version of the DL framework of interest, if `null` it will look for any version
 * cpu: whether it supports CPU or not, if `null` it will look for both
 * gpu: whether it supports GPU or not, if `null` it will look for both
