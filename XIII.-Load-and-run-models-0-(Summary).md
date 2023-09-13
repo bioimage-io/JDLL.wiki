@@ -66,7 +66,7 @@ In order to load a model and avoid conflicts with other engines, JDLL creates a 
 
 However, there are some examples in which the application or software using JDLL might have designed their custom approach to handle classloading. For those cases the methods used to create Deep Learning models can digest one argument more at the end: `ClassLoader classLoader`.
 
-The new call to the method would be the same as in the [begining of the section](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#load-bioimageio-models) but with one more arg:
+The new call to the method would be the same as in the [begining of the section](https://github.com/bioimage-io/JDLL/wiki/XIII.-Load-and-run-models-0-(Summary)#loading-a-model) but with one more arg:
 ```
 Model model = Model.createBioimageioModel(modelFolder , enginesFolder, classloader);
 ```
@@ -97,6 +97,6 @@ model.runModel(inputTensors, outputTensors);
 
 # Easy way to load Bioimage.io models
 
-Please click [here](https://github.com/bioimage-io/JDLL/wiki/Bioimage.io#load-bioimageio-models) to more information about how to load Bioiamge.io models more easily.
+Please click [here](https://github.com/bioimage-io/JDLL/wiki/XVIII.-Bioimage.io-III-(load-models)) to more information about how to load Bioiamge.io models more easily.
 
 **Note that making inference with Bioimage.io models requires the same steps as with standard models.** There is no easier way to do it as with loading.
