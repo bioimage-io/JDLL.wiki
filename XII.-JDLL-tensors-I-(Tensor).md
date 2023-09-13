@@ -33,7 +33,7 @@ Tensors can be created with the data inside or empty.
 
 Input tensors need to be created with the actual tensor data (ImgLib2 image) that is going to be processed by the DL model.
 
-On the other hand, output tensors can be created "empty". JDLL requires that the input and output JDLL tensors [have been declared in advanced](https://github.com/bioimage-io/JDLL/wiki/Load-and-run-models-II-(Model)#modelrunmodel-list-tensor-----intensors-list-tensor-----outtensors-). But it is impossible to have the data (ImgLib2 image) for the output tensor before making inference with the model on the input tensors. This is why JDLL allows creating "empty tensors" where only the name and the axes order have already been defined.
+On the other hand, output tensors can be created "empty". JDLL requires that the input and output JDLL tensors [have been declared in advance](https://github.com/bioimage-io/JDLL/wiki/XV.-Load-and-run-models-II-(Model)#modelrunmodel-list-tensor-----intensors-list-tensor-----outtensors-). But it is impossible to have the data (ImgLib2 image) for the output tensor before making inference with the model on the input tensors. This is why JDLL allows creating "empty tensors" where only the name and the axes order have already been defined.
 
 
 #### `Tensor Tensor.build( final String tensorName, final String axes, final RandomAccessibleInterval data )`
@@ -64,7 +64,7 @@ Method that creates an empty JDLL tensor. Empty referes that it does not contain
 
 When running a DL model in JDLL, the information (name and axes order) required to reconstruct tensors need to be predefined in advance, both for inputs and outputs. This method was developed to allow the creation JDLL tensors witht he information required to retrieve the output but without contianing the actual DL tensor output.
 
-Once the model is executed, the JDLL tensor is "filled" with the model output using [`tensor.setData(RandomAccessibleInterval data)`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#void-setdata-final-randomaccessibleinterval-data-).
+Once the model is executed, the JDLL tensor is "filled" with the model output using [`tensor.setData(RandomAccessibleInterval data)`](https://github.com/bioimage-io/JDLL/wiki/XII.-JDLL-tensors-I-(Tensor)#void-setdata-final-randomaccessibleinterval-data-).
 
 * tensorName: name of the tensor, has to be unique.
 * axes: String representing the axes order of the tensor. The possible dimensions are: `batch` or `b`, `depth` or `z`, `witdh` or `x`, `height` or `y` and `channels` or `c`. One possible tensor axes order for a 4D tensor is `bcyx`. This parameter is equivalent to the one described in the Bioimage.io rdf.yaml file, find another explanation for it [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md).
@@ -90,7 +90,7 @@ Great success 2!
 #### `Tensor Tensor.buildBlankTensor( final String tensorName, final String axes, final long[] shape, final T dtype)`
 Method that builds a blank tensor pre-allocating the memory that the tensor is expected to need. A blank tensor is a tensor of the shape and size of the wanted tensor but all the entries of it are 0
 
-The reasoning behind this method is the same as for [`Tensor Tensor.buildEmptyTensor( final String tensorName, final String axes )`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#tensor-tensorbuildemptytensor-final-string-tensorname-final-string-axes-). It is useful to pre define the outputs of a DL model.
+The reasoning behind this method is the same as for [`Tensor Tensor.buildEmptyTensor( final String tensorName, final String axes )`](https://github.com/bioimage-io/JDLL/wiki/XII.-JDLL-tensors-I-(Tensor)#tensor-tensorbuildemptytensor-final-string-tensorname-final-string-axes-). It is useful to pre define the outputs of a DL model.
 * tensorName: name of the tensor, has to be unique.
 * axes: String representing the axes order of the tensor. The possible dimensions are: `batch` or `b`, `depth` or `z`, `witdh` or `x`, `height` or `y` and `channels` or `c`. One possible tensor axes order for a 4D tensor is `bcyx`. This parameter is equivalent to the one described in the Bioimage.io rdf.yaml file, find another explanation for it [here](https://github.com/bioimage-io/spec-bioimage-io/blob/gh-pages/model_spec_latest.md).
 ** shape: dimensions of the tensor. The length of the shape must be the same as the length of the axes string.
@@ -145,13 +145,13 @@ Method to get a specific tensor by its unique name from a list of the input tens
 #### `void setData( final RandomAccessibleInterval data )`
 Sets the data of the tensor to the one provided by the `RadomAccessibleInterval` argument.
 
-If the `Tensor` has been created using the method [`Tensor Tensor.buildEmptyTensor( final String tensorName, final String axes )`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#tensor-tensorbuildemptytensor-final-string-tensorname-final-string-axes-) or if ot returns `true` when calling [`tensor.isEmpty()`](), any `RandomAccessibleInterval` can be used.
+If the `Tensor` has been created using the method [`Tensor Tensor.buildEmptyTensor( final String tensorName, final String axes )`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#tensor-tensorbuildemptytensor-final-string-tensorname-final-string-axes-) or if ot returns `true` when calling [`tensor.isEmpty()`](https://github.com/bioimage-io/JDLL/wiki/XII.-JDLL-tensors-I-(Tensor)#boolean-isempty), any `RandomAccessibleInterval` can be used.
 
-On the other hand, if the method [`tensor.isEmpty()`]() returns `false` the data of the `RandomAccessibleInterval` has to be of the same data type as the tensor and the dimensions of the `Tensor` have to coinide with the dimensions of the `RandomAccessibleInterval`.
+On the other hand, if the method [`tensor.isEmpty()`](https://github.com/bioimage-io/JDLL/wiki/XII.-JDLL-tensors-I-(Tensor)#boolean-isempty) returns `false` the data of the `RandomAccessibleInterval` has to be of the same data type as the tensor and the dimensions of the `Tensor` have to coinide with the dimensions of the `RandomAccessibleInterval`.
 
 * data: a `RandomAccessibleInterval` that will contain the numerical data of the tensor. 
 
-Example below on how to use the method properly after the tensor is created with [`Tensor Tensor.buildEmptyTensor( final String tensorName, final String axes )`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#tensor-tensorbuildemptytensor-final-string-tensorname-final-string-axes-):
+Example below on how to use the method properly after the tensor is created with [`Tensor Tensor.buildEmptyTensor( final String tensorName, final String axes )`](https://github.com/bioimage-io/JDLL/wiki/XII.-JDLL-tensors-I-(Tensor)#tensor-tensorbuildemptytensor-final-string-tensorname-final-string-axes-):
 ```
 Tensor tensor = Tensor.buildEmptyTensor("name", "bcyx");
 System.out.println("Great success!")
@@ -244,9 +244,9 @@ Set whether the tensor is representing an image or other object. When `Tensor`s 
 
 
 #### `boolean isEmpty()`
-Whether a tensor has memory allocated for the tensor of a given dimensions or not. Empty tensors are created with [`Tensor Tensor.buildEmptyTensor( final String tensorName, final String axes )`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#tensor-tensorbuildemptytensor-final-string-tensorname-final-string-axes-). 
+Whether a tensor has memory allocated for the tensor of a given dimensions or not. Empty tensors are created with [`Tensor Tensor.buildEmptyTensor( final String tensorName, final String axes )`](https://github.com/bioimage-io/JDLL/wiki/XII.-JDLL-tensors-I-(Tensor)#tensor-tensorbuildemptytensor-final-string-tensorname-final-string-axes-). 
 
-The methods [`Tensor.build( final String tensorName, final String axes, final RandomAccessibleInterval data )`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#tensor-tensorbuild-final-string-tensorname-final-string-axes-final-randomaccessibleinterval-data-) and [`Tensor.buildBlankTensor( final String tensorName, final String axes, final long[] shape, final T dtype)`](https://github.com/bioimage-io/JDLL/wiki/JDLL-tensors-I-(Tensor)#tensor-buildBlankTensor-final-string-tensorname-final-string-axes-final-long-shape-final-t-dtype) both create non-empty tensors and allocate the memory needed for a tensor of certain dimensions and a certain data type.
+The methods [`Tensor.build( final String tensorName, final String axes, final RandomAccessibleInterval data )`](https://github.com/bioimage-io/JDLL/wiki/XII.-JDLL-tensors-I-(Tensor)#tensor-tensorbuild-final-string-tensorname-final-string-axes-final-randomaccessibleinterval-data-) and [`Tensor.buildBlankTensor( final String tensorName, final String axes, final long[] shape, final T dtype)`](https://github.com/bioimage-io/JDLL/wiki/XII.-JDLL-tensors-I-(Tensor)#tensor-tensorbuildblanktensor-final-string-tensorname-final-string-axes-final-long-shape-final-t-dtype) both create non-empty tensors and allocate the memory needed for a tensor of certain dimensions and a certain data type.
 
 Here are a couple examples of empty and non-empty tensors:
 
